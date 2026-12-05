@@ -1,0 +1,8 @@
+# Local context and planning, not part of the repository
+CONTEXT.md
+docs/implementation-plan.md
+
+# Generated reports are never pushed
+reports/
+
+.DS_Store
