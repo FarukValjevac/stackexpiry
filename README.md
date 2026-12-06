@@ -79,6 +79,8 @@ Basic commands:
 stackexpiry scan                     # scan the current folder
 stackexpiry scan ~/my-project        # scan another folder
 stackexpiry scan --offline .         # no network: use the end-of-life data built into stackexpiry
+stackexpiry scan --lookahead 6m      # only what ends within 6 months (default 1y; all = everything)
+stackexpiry scan --fail              # exit code 1 if something has ended or ends within the window
 stackexpiry lookup nodejs            # every release cycle of a product, with its end of life
 stackexpiry lookup python 3.11       # one release cycle
 stackexpiry help                     # all commands and flags
@@ -89,18 +91,26 @@ A scan looks like this:
 
 ```
 $ stackexpiry scan
-End of life  Status  Uses     Found               Where           Confidence
-2026-02-10   ended   Go 1.24  go 1.24.0           go.mod:3        range
-2026-08-19   ended   Go 1.25  toolchain go1.25.3  go.mod:5        exact
-no date yet          Go 1.27  go 1.27             tools/go.mod:3  range
+End of life  Status  Uses     Found               Where     Confidence
+2026-02-10   ended   Go 1.24  go 1.24.0           go.mod:3  range
+2026-08-19   ended   Go 1.25  toolchain go1.25.3  go.mod:5  exact
 
 Sources:
   Go  https://endoflife.date/go
+
+1 more version ends after 2027-12-06 or has no date yet; --lookahead all lists them.
 ```
 
-Soonest end of life first. `range` means the file allows several versions and the row shows the lowest
+Soonest end of life first. A scan lists what has ended or ends within the next year (`--lookahead` changes the
+window) and counts the rest in the last line; `no date yet` means the vendor has not announced an end date. `range` means the file allows several versions and the row shows the lowest
 (`go 1.24.0` in `go.mod` is a minimum); `exact` means the file pins one. A version that matches no release cycle is
 listed as `unknown` with the reason.
+
+In CI, `--fail` makes the job fail when something is due. For GitHub Actions, after installing stackexpiry:
+
+```yaml
+- run: stackexpiry scan --fail --lookahead 90d
+```
 
 Supported files:
 
