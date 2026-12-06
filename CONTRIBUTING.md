@@ -103,6 +103,13 @@ endoflife.date directly, so everyone benefits, not only stackexpiry users.
 - Every pull request needs green CI and the maintainer's approval before it can be merged. A push after the
   approval needs a new approval.
 
+## Releases
+
+The maintainer tags a release: `git tag -a v0.2.0 -m v0.2.0 && git push origin v0.2.0`. The release workflow then
+builds the binaries with GoReleaser (`.goreleaser.yaml`) and attaches them to the GitHub release. To try the build
+locally: `go run github.com/goreleaser/goreleaser/v2@v2.20.5 release --snapshot --clean` (output in `dist/`, which
+is ignored).
+
 ## Good first pull requests
 
 Start with an issue labelled [good first issue](https://github.com/FarukValjevac/stackexpiry/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22). Each one names the files to change, an example to copy
