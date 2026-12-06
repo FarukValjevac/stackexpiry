@@ -30,12 +30,12 @@ type File struct {
 
 // Entry is one dated deadline of a product version.
 type Entry struct {
-	Version      string    `yaml:"version"`
-	Date         Date      `yaml:"date"`
-	Status       string    `yaml:"status"`
-	Source       string    `yaml:"source"`
-	Fix          string    `yaml:"fix"`
-	LastVerified Date      `yaml:"last_verified"`
+	Version      string `yaml:"version"`
+	Date         Date   `yaml:"date"`
+	Status       string `yaml:"status"`
+	Source       string `yaml:"source"`
+	Fix          string `yaml:"fix"`
+	LastVerified Date   `yaml:"last_verified"`
 }
 
 // Date is a calendar date written as YYYY-MM-DD, with or without quotes.
