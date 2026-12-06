@@ -1,0 +1,70 @@
+// Package cli is the stackexpiry command line: it parses arguments, calls the internal packages and prints results.
+package cli
+
+import (
+	"fmt"
+	"io"
+	"runtime/debug"
+	"time"
+)
+
+// Version is the build version; cmd/stackexpiry sets it from -ldflags.
+var Version = "dev"
+
+// now is the current time; tests replace it.
+var now = time.Now
+
+const usage = `Usage:
+  stackexpiry scan [path]                         list what expires in the project at path (default: .)
+  stackexpiry lookup [--offline] <product> [cycle]  show end-of-life dates from endoflife.date
+  stackexpiry registry check [dir]                validate the deadline files (default: registry)
+  stackexpiry --version                           print the version
+`
+
+// Run executes the command line and returns the exit code: 0 success, 1 failure, 2 usage error.
+func Run(args []string, stdout, stderr io.Writer) int {
+	if len(args) == 0 {
+		fmt.Fprint(stderr, usage)
+		return 2
+	}
+	switch args[0] {
+	case "--version", "-version", "version":
+		fmt.Fprintln(stdout, "stackexpiry", currentVersion())
+		return 0
+	case "-h", "--help", "help":
+		fmt.Fprint(stdout, usage)
+		return 0
+	case "registry":
+		if len(args) < 2 || args[1] != "check" || len(args) > 3 {
+			fmt.Fprint(stderr, usage)
+			return 2
+		}
+		dir := "registry"
+		if len(args) == 3 {
+			dir = args[2]
+		}
+		return registryCheck(dir, stdout, stderr)
+	case "lookup":
+		return lookup(args[1:], stdout, stderr)
+	case "scan":
+		if len(args) > 2 {
+			fmt.Fprint(stderr, usage)
+			return 2
+		}
+		fmt.Fprintln(stdout, "scan is not implemented yet")
+		return 0
+	}
+	fmt.Fprintf(stderr, "unknown command %q\n\n%s", args[0], usage)
+	return 2
+}
+
+// currentVersion prefers the build-time version, then the module version from "go install ...@vX".
+func currentVersion() string {
+	if Version != "dev" {
+		return Version
+	}
+	if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" && info.Main.Version != "(devel)" {
+		return info.Main.Version
+	}
+	return Version
+}

@@ -48,7 +48,7 @@ Every pull request should include a test and keep `go test ./...` green.
   change, rewrite them with `UPDATE_GOLDEN=1 go test ./...` and review the diff before you commit.
 - **Recorded data** goes in the `testdata/` folder of the package that uses it, never fetched in a test:
   - `internal/eol/testdata/`: recorded endoflife.date API responses.
-  - `cmd/stackexpiry/testdata/`: golden files and sample registries for the command.
+  - `internal/cli/testdata/`: golden files and sample registries for the commands.
   - `internal/detect/testdata/<detector>/<sample>/`: a small sample project per detector, plus `expected.json` with
     the findings it must produce *(coming with the first detector)*.
 
