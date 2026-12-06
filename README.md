@@ -72,6 +72,7 @@ then to the built-in data by itself.
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md): setup takes one tool (Go), and there is no database, server or API key.
+New here? Pick an issue labelled [good first issue](https://github.com/FarukValjevac/stackexpiry/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22).
 Found a bug or a wrong date? [Open an issue](https://github.com/FarukValjevac/stackexpiry/issues/new/choose) and
 pick a form. CI runs every check on your pull request. Working with a coding agent? Give it the
 [agent skills](https://github.com/FarukValjevac/agent-skills) this project is built with; the guide explains which.
