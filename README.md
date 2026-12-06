@@ -1,5 +1,8 @@
 # stackexpiry
 
+[![ci](https://github.com/FarukValjevac/stackexpiry/actions/workflows/ci.yml/badge.svg)](https://github.com/FarukValjevac/stackexpiry/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/FarukValjevac/stackexpiry/badge)](https://scorecard.dev/viewer/?uri=github.com/FarukValjevac/stackexpiry)
+
 **What in your project stops working, or stops being safe, in the next 12 months?**
 
 stackexpiry will scan a project and list everything with a known end date, each with the date, the source of

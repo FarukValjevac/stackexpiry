@@ -24,7 +24,8 @@ go run ./cmd/stackexpiry lookup nodejs 18  # try the command
 ```
 
 CI checks every pull request: tests with the race detector, a linter for Go best practices (`.golangci.yml`),
-known vulnerabilities and a tidy `go.mod`. You do not have to run these yourself before pushing; if a check fails,
+known vulnerabilities and a tidy `go.mod`. GitHub's CodeQL scans the code, and dependency review blocks new
+dependencies with known vulnerabilities. You do not have to run these yourself before pushing; if a check fails,
 its log says what to fix. `go tool golangci-lint fmt ./...` fixes formatting in one go.
 
 If Go reports `go.mod requires go >= ...`, your environment sets `GOTOOLCHAIN=local` (the official `golang` Docker
