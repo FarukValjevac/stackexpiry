@@ -29,8 +29,9 @@ returning errors on that date, although the code that calls it has not changed. 
 breaks, or by reading changelogs by hand.
 
 Other tools cover parts of this. endoflife.date publishes the dates but does not read your project.
-[xeol](https://github.com/xeol-io/xeol) finds end-of-life software in container images and SBOMs. Renovate and
-Dependabot update packages without saying when the old version loses support. We know of no tool that reads a
+[xeol](https://github.com/xeol-io/xeol) finds end-of-life packages in container images, folders and SBOMs, from a
+database it downloads, but it covers software only. Renovate and Dependabot update packages without saying when the
+old version loses support. We know of no tool that reads a
 project's code and configuration and lists every known deadline in one place.
 
 stackexpiry reads the project and puts each deadline on one timeline, with the date, the file and line where the
@@ -40,7 +41,23 @@ no account, and works offline.
 Today it covers Go, Node.js and Python versions. AI model IDs, CI runners, container images and cloud runtimes come
 next: that is where most of the deadlines no other tool reports are.
 
-## Status
+## Where the dates come from
+
+- **[endoflife.date](https://endoflife.date)** for runtimes and frameworks. It is an open, community-maintained
+  dataset of more than 400 products, each linked to the vendor's support policy. stackexpiry asks its API and
+  caches each answer for 24 hours.
+- **A copy of endoflife.date built into stackexpiry**, used with `--offline` and whenever the API cannot be reached.
+  The output says how old that copy is. Maintainers refresh it with `go generate ./internal/eol`.
+- **The [registry](registry/) in this repository** for deadlines endoflife.date does not cover, such as AI model
+  retirements and GitHub runner images. Each entry is a YAML file with the date, a link to the vendor's own
+  announcement and the date someone last checked it, and CI rejects entries without a source. The registry is new:
+  it has no entries yet, and `scan` does not read it yet.
+
+stackexpiry never estimates a date. When the vendor has not announced one, the row says `no date yet`.
+
+For comparison, xeol builds its database from endoflife.date, package registries (npm, PyPI, Maven, NuGet, Cargo,
+RubyGems), vendor lifecycle pages and browser release data, and serves it as a SQLite file from its own server.
+
 
 Early. What works today: scanning a project for its Go, Node.js and Python versions, and looking up end-of-life dates from
 endoflife.date. Container images, CI and AI models come next. This README describes only what works.
