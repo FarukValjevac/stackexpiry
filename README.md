@@ -16,6 +16,30 @@ that date and the fix:
 Dates come from [endoflife.date](https://endoflife.date) where it covers a product, and from a small, sourced
 registry in this repository for everything else.
 
+## Why stackexpiry
+
+Dependabot and Renovate tell you when a newer version of a package exists and open a pull request for it. They do
+not tell you the date on which the version you run stops getting security fixes, or stops working at all.
+
+Those dates sit in many places: [endoflife.date](https://endoflife.date) for runtimes and frameworks, vendor
+deprecation pages for AI models, the GitHub changelog for runner images, cloud provider docs for Lambda runtimes,
+browser root programs for certificate distrust, and API changelogs for version shutdowns. Many of them never show up
+as an update, because there is no newer package to install. When a provider retires an AI model ID, the API starts
+returning errors on that date, although the code that calls it has not changed. Teams find out when something
+breaks, or by reading changelogs by hand.
+
+Other tools cover parts of this. endoflife.date publishes the dates but does not read your project.
+[xeol](https://github.com/xeol-io/xeol) finds end-of-life software in container images and SBOMs. Renovate and
+Dependabot update packages without saying when the old version loses support. We know of no tool that reads a
+project's code and configuration and lists every known deadline in one place.
+
+stackexpiry reads the project and puts each deadline on one timeline, with the date, the file and line where the
+version is declared, and a link to the source of the date, so you can check it yourself. It only reads files, needs
+no account, and works offline.
+
+Today it covers Go, Node.js and Python versions. AI model IDs, CI runners, container images and cloud runtimes come
+next: that is where most of the deadlines no other tool reports are.
+
 ## Status
 
 Early. What works today: scanning a project for its Go, Node.js and Python versions, and looking up end-of-life dates from
