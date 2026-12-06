@@ -1,0 +1,10 @@
+[
+  {
+    "product": "python",
+    "value": ">=3.10,<4",
+    "version": "3.10",
+    "confidence": "range",
+    "file": "pyproject.toml",
+    "line": 7
+  }
+]
