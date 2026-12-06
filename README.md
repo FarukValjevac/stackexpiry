@@ -72,7 +72,8 @@ then to the built-in data by itself.
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md): setup takes one tool (Go), and there is no database, server or API key.
-CI runs every check on your pull request. Working with a coding agent? Give it the
+Found a bug or a wrong date? [Open an issue](https://github.com/FarukValjevac/stackexpiry/issues/new/choose) and
+pick a form. CI runs every check on your pull request. Working with a coding agent? Give it the
 [agent skills](https://github.com/FarukValjevac/agent-skills) this project is built with; the guide explains which.
 
 ## Related

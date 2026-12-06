@@ -1,0 +1,39 @@
+name: Bug report
+description: stackexpiry crashed, missed something, or reported something it should not.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `stackexpiry --version`.
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      description: The command you ran.
+      placeholder: stackexpiry scan --offline .
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: File that was scanned
+      description: The file stackexpiry read, or a minimal copy of it. Leave out anything private.
+      render: text
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: The output, or what went wrong.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true

@@ -137,6 +137,9 @@ unexplained diffs, dates without sources, tests that do not run) will get change
 
 ## Reporting issues
 
-The most useful bug reports include the stackexpiry version (`stackexpiry --version`), the file that was scanned
-(or a minimal copy of it), what stackexpiry reported and what you expected. For a wrong date, link the source that
-shows the correct one.
+[Open an issue](https://github.com/FarukValjevac/stackexpiry/issues/new/choose) and pick a form:
+
+- **Bug report**: the version (`stackexpiry --version`), the command, the scanned file or a minimal copy of it, what
+  happened and what you expected.
+- **Wrong date**: the date shown, the correct one, and its primary source.
+- **New deadline**: product, versions, date, primary source and the fix.
