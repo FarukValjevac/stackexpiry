@@ -18,8 +18,29 @@ registry in this repository for everything else.
 
 ## Status
 
-Early. The project skeleton, CI and test conventions are in place; scanning is not implemented yet. This README
-describes only what works.
+Early. Scanning is not implemented yet. What works today: looking up end-of-life dates from endoflife.date.
+This README describes only what works.
+
+## How to use
+
+Install with Go 1.21 or newer:
+
+```bash
+go install github.com/FarukValjevac/stackexpiry/cmd/stackexpiry@latest
+```
+
+Look up a product, or one release cycle of it, on [endoflife.date](https://endoflife.date):
+
+```
+$ stackexpiry lookup nodejs 18
+Node.js  Released    End of life
+18       2022-04-19  2025-04-30  ended
+Source: https://endoflife.date/nodejs
+```
+
+Answers are cached for 24 hours in your user cache folder. With `--offline`, stackexpiry uses only the
+endoflife.date data built into it and says how old that data is. Without network, it falls back to the cache and
+then to the built-in data by itself.
 
 ## Contributing
 
