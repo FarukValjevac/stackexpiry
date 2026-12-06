@@ -1,0 +1,46 @@
+name: New deadline
+description: Something stops working or stops being safe on a known date, and stackexpiry does not know it yet.
+labels: [data]
+body:
+  - type: input
+    id: product
+    attributes:
+      label: Product
+      placeholder: GitHub-hosted runner images
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions affected
+      placeholder: ubuntu-22.04
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: As YYYY-MM-DD, as the source states it.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary source
+      description: The vendor's own deprecation page or changelog, or a standards body.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What to do
+      description: The fix, in one or two sentences.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        If the product fits [endoflife.date](https://endoflife.date), add it there instead: stackexpiry reads it
+        directly. You can also add the deadline yourself as one YAML file; see
+        [CONTRIBUTING.md](https://github.com/FarukValjevac/stackexpiry/blob/main/CONTRIBUTING.md#deadlines).
