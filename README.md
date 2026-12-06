@@ -18,9 +18,18 @@ registry in this repository for everything else.
 
 ## Status
 
-Early planning. Nothing is implemented yet; this README will describe only what works.
+Early. The project skeleton, CI and test conventions are in place; scanning is not implemented yet. This README
+describes only what works.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md): setup takes one tool (Go), and there is no database, server or API key.
 
 ## Related
 
 - [pq-readiness](https://github.com/FarukValjevac/pq-readiness): post-quantum readiness checks for domains and
   code, where the "fine today, must change soon" idea started.
+
+## License
+
+[MIT](LICENSE) © Faruk Valjevac
