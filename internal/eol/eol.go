@@ -15,6 +15,8 @@ import (
 	"time"
 )
 
+//go:generate go run ./gen
+
 // ErrUnknownProduct means endoflife.date has no product with that name.
 var ErrUnknownProduct = errors.New("unknown product")
 
@@ -83,6 +85,7 @@ type Client struct {
 	BaseURL  string        // API root, without a trailing slash
 	CacheDir string        // one JSON file per product; empty disables the cache
 	TTL      time.Duration // how long a cached product counts as fresh
+	Offline  bool          // use only the snapshot built into the binary
 }
 
 // New returns a client for the public API, caching in the user cache folder for 24 hours.
@@ -94,11 +97,15 @@ func New() *Client {
 	return c
 }
 
-// Product returns a product by name or alias: from a fresh cache entry, else the API, else a stale cache entry.
+// Product returns a product by name or alias: from a fresh cache entry, else the API, else a stale cache entry,
+// else the snapshot built into the binary. With Offline set, only the snapshot is used.
 func (c *Client) Product(ctx context.Context, name string) (*Product, error) {
 	name = strings.ToLower(strings.TrimSpace(name))
 	if !validName.MatchString(name) {
 		return nil, fmt.Errorf("%w %q: not a valid product name", ErrUnknownProduct, name)
+	}
+	if c.Offline {
+		return fromSnapshot(name)
 	}
 	cached, age, cacheErr := c.readCache(name)
 	if cacheErr == nil && age < c.TTL {
@@ -109,40 +116,49 @@ func (c *Client) Product(ctx context.Context, name string) (*Product, error) {
 		c.writeCache(name, p)
 		return p, nil
 	}
-	if cacheErr == nil && !errors.Is(err, ErrUnknownProduct) {
+	if errors.Is(err, ErrUnknownProduct) {
+		return nil, err
+	}
+	if cacheErr == nil {
 		return cached, nil // offline or API down: stale data beats none
+	}
+	if p, snapErr := fromSnapshot(name); snapErr == nil {
+		return p, nil
 	}
 	return nil, err
 }
 
-// apiProduct is the shape of /products/<name>/ in the v1 API.
-type apiProduct struct {
-	Result struct {
-		Name     string                `json:"name"`
-		Label    string                `json:"label"`
-		Aliases  []string              `json:"aliases"`
-		Links    struct{ HTML string } `json:"links"`
-		Releases []struct {
-			Release
-			Latest *struct{ Name string } `json:"latest"`
-		} `json:"releases"`
-	} `json:"result"`
+// APIProduct is one product as the v1 API returns it, in /products/<name>/ and /products/full/.
+type APIProduct struct {
+	Name     string                `json:"name"`
+	Label    string                `json:"label"`
+	Aliases  []string              `json:"aliases"`
+	Links    struct{ HTML string } `json:"links"`
+	Releases []struct {
+		Release
+		Latest *struct{ Name string } `json:"latest"`
+	} `json:"releases"`
 }
 
-// Decode reads a v1 API product response.
-func Decode(r io.Reader) (*Product, error) {
-	var a apiProduct
-	if err := json.NewDecoder(r).Decode(&a); err != nil {
-		return nil, fmt.Errorf("decode endoflife.date response: %w", err)
-	}
-	p := &Product{Name: a.Result.Name, Label: a.Result.Label, Aliases: a.Result.Aliases, Link: a.Result.Links.HTML}
-	for _, r := range a.Result.Releases {
+// Product trims an API product to what stackexpiry uses.
+func (a APIProduct) Product() *Product {
+	p := &Product{Name: a.Name, Label: a.Label, Aliases: a.Aliases, Link: a.Links.HTML}
+	for _, r := range a.Releases {
 		if r.Latest != nil {
 			r.Release.Latest = r.Latest.Name
 		}
 		p.Releases = append(p.Releases, r.Release)
 	}
-	return p, nil
+	return p
+}
+
+// Decode reads a v1 API product response.
+func Decode(r io.Reader) (*Product, error) {
+	var a struct{ Result APIProduct }
+	if err := json.NewDecoder(r).Decode(&a); err != nil {
+		return nil, fmt.Errorf("decode endoflife.date response: %w", err)
+	}
+	return a.Result.Product(), nil
 }
 
 func (c *Client) fetch(ctx context.Context, name string) (*Product, error) {
