@@ -22,7 +22,7 @@ func (r *recorder) Fatalf(f string, a ...any) { r.msg = fmt.Sprintf(f, a...) }
 func TestGoldenMatches(t *testing.T) {
 	t.Setenv(UpdateEnv, "") // compare mode, even when the suite runs with UPDATE_GOLDEN=1
 	path := filepath.Join(t.TempDir(), "out.golden")
-	if err := os.WriteFile(path, []byte("a\nb\n"), 0o644); err != nil {
+	if err := os.WriteFile(path, []byte("a\nb\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	r := &recorder{TB: t}
@@ -35,7 +35,7 @@ func TestGoldenMatches(t *testing.T) {
 func TestGoldenMismatchShowsDiff(t *testing.T) {
 	t.Setenv(UpdateEnv, "") // compare mode, even when the suite runs with UPDATE_GOLDEN=1
 	path := filepath.Join(t.TempDir(), "out.golden")
-	if err := os.WriteFile(path, []byte("a\nb\n"), 0o644); err != nil {
+	if err := os.WriteFile(path, []byte("a\nb\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	r := &recorder{TB: t}
@@ -67,7 +67,10 @@ func TestGoldenUpdateWritesFile(t *testing.T) {
 }
 
 func TestNetworkIsBlocked(t *testing.T) {
-	_, err := http.Get("https://endoflife.date/api/nodejs.json")
+	resp, err := http.Get("https://endoflife.date/api/nodejs.json")
+	if err == nil {
+		_ = resp.Body.Close()
+	}
 	if err == nil || !strings.Contains(err.Error(), "tests must not use the network") {
 		t.Errorf("err = %v, want the offline message", err)
 	}

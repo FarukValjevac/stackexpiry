@@ -32,10 +32,10 @@ func (c *Client) readCache(name string) (*Product, time.Duration, error) {
 
 // writeCache stores p under the name asked for, so aliases hit the cache too. Failures only cost a refetch.
 func (c *Client) writeCache(name string, p *Product) {
-	if c.CacheDir == "" || os.MkdirAll(c.CacheDir, 0o755) != nil {
+	if c.CacheDir == "" || os.MkdirAll(c.CacheDir, 0o750) != nil {
 		return
 	}
 	if b, err := json.Marshal(p); err == nil {
-		_ = os.WriteFile(c.cachePath(name), b, 0o644)
+		_ = os.WriteFile(c.cachePath(name), b, 0o600)
 	}
 }

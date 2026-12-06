@@ -11,6 +11,7 @@ import (
 // Confidence says how precisely a finding names a version.
 type Confidence string
 
+// Confidence levels.
 const (
 	Exact Confidence = "exact" // the file pins a version, such as 20.11.0 in .nvmrc
 	Range Confidence = "range" // the file allows a range; Version is its lowest version, such as 18 for >=18

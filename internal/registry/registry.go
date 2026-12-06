@@ -41,6 +41,7 @@ type Entry struct {
 // Date is a calendar date written as YYYY-MM-DD, with or without quotes.
 type Date struct{ time.Time }
 
+// UnmarshalYAML reads YYYY-MM-DD, quoted or not.
 func (d *Date) UnmarshalYAML(n *yaml.Node) error {
 	t, err := time.Parse(time.DateOnly, n.Value)
 	if err != nil {
