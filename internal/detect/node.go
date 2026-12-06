@@ -16,11 +16,7 @@ func (nodeVersionFile) Detect(file string, data []byte) ([]Finding, error) {
 	if value == "" {
 		return nil, nil
 	}
-	f := Finding{Product: "nodejs", Value: value, Version: Pinned(value), File: file, Line: line}
-	if f.Version != "" {
-		f.Confidence = Exact
-	}
-	return []Finding{f}, nil
+	return []Finding{pinnedFinding("nodejs", value, Pinned(value), file, line)}, nil
 }
 
 // packageJSON reads engines.node in package.json: the Node.js versions a package supports.
