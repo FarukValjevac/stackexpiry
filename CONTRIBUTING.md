@@ -145,3 +145,5 @@ unexplained diffs, dates without sources, tests that do not run) will get change
   happened and what you expected.
 - **Wrong date**: the date shown, the correct one, and its primary source.
 - **New deadline**: product, versions, date, primary source and the fix.
+
+Security problems go through private reporting, not a public issue: see [SECURITY.md](SECURITY.md).
