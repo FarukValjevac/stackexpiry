@@ -1,0 +1,8 @@
+End of life  Status       Uses     Found               Where     Confidence
+2026-02-10   ended        Go 1.24  go 1.24.0           go.mod:3  range
+2027-08-19   in 256 days  Go 1.25  toolchain go1.25.3  go.mod:5  exact
+no date yet               Go 1.27  go 1.27             go.mod:3  range
+unknown                   Go       go 1.11             go.mod:3  no Go release cycle matches 1.11
+
+Sources:
+  Go  https://endoflife.date/go

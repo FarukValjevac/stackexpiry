@@ -18,8 +18,8 @@ registry in this repository for everything else.
 
 ## Status
 
-Early. Scanning is not implemented yet. What works today: looking up end-of-life dates from endoflife.date.
-This README describes only what works.
+Early. What works today: scanning a project for its Go version, and looking up end-of-life dates from
+endoflife.date. Node.js and Python versions come next. This README describes only what works.
 
 ## How to use
 
@@ -28,6 +28,23 @@ Install with Go 1.21 or newer:
 ```bash
 go install github.com/FarukValjevac/stackexpiry/cmd/stackexpiry@latest
 ```
+
+Scan a project folder (default: the current folder):
+
+```
+$ stackexpiry scan
+End of life  Status  Uses     Found               Where           Confidence
+2026-02-10   ended   Go 1.24  go 1.24.0           go.mod:3        range
+2026-08-19   ended   Go 1.25  toolchain go1.25.3  go.mod:5        exact
+no date yet          Go 1.27  go 1.27             tools/go.mod:3  range
+
+Sources:
+  Go  https://endoflife.date/go
+```
+
+Soonest end of life first. `range` means the file allows several versions and the row shows the lowest
+(`go 1.24.0` in `go.mod` is a minimum); `exact` means the file pins one. A version that matches no release cycle is
+listed as `unknown` with the reason. Supported files: `go.mod`.
 
 Look up a product, or one release cycle of it, on [endoflife.date](https://endoflife.date):
 
@@ -38,7 +55,7 @@ Node.js  Released    End of life
 Source: https://endoflife.date/nodejs
 ```
 
-Answers are cached for 24 hours in your user cache folder. With `--offline`, stackexpiry uses only the
+Both commands take `--offline`. Answers are cached for 24 hours in your user cache folder. With `--offline`, stackexpiry uses only the
 endoflife.date data built into it and says how old that data is. Without network, it falls back to the cache and
 then to the built-in data by itself.
 
