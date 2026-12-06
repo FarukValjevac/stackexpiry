@@ -5,20 +5,6 @@
 
 **What in your project stops working, or stops being safe, in the next 12 months?**
 
-stackexpiry will scan a project and list everything with a known end date, each with the date, the source of
-that date and the fix:
-
-- runtimes and frameworks (Node.js, Python, Django, Spring Boot …)
-- container base images (`FROM ubuntu:20.04`, `node:18-alpine` …)
-- CI (retired GitHub runners, actions on retired Node.js versions)
-- cloud and infrastructure as code (Lambda runtimes, database engines, Kubernetes versions)
-- AI model IDs in code and configuration, including cloud-hosted variants
-- cryptography and certificates (for example Chrome's distrust of P-256 CA keys on 15 March 2027)
-- third-party API versions with announced end dates
-
-Dates come from [endoflife.date](https://endoflife.date) where it covers a product, and from a small, sourced
-registry in this repository for everything else.
-
 ## Why stackexpiry
 
 Dependabot and Renovate tell you that a newer version exists. [endoflife.date](https://endoflife.date) lists when
@@ -26,13 +12,16 @@ versions lose support, but does not read your project. None of them tells you wh
 supported, and when.
 
 stackexpiry reads your project and lists each deadline with its date, the file and line, and the source of the date.
-Today it covers Go, Node.js and Python versions. AI model IDs, CI runners, container images and cloud runtimes come
-next.
+
+## What it covers
+
+Today: Go, Node.js and Python versions. Next: container images, CI runners, cloud runtimes, AI model IDs,
+certificates and API versions. Dates come from endoflife.date and from a sourced [registry](registry/) in this
+repository.
 
 ## Status
 
-Early. What works today: scanning a project for its Go, Node.js and Python versions, and looking up end-of-life dates from
-endoflife.date. Container images, CI and AI models come next. This README describes only what works.
+Early, and in active development. This README describes only what works today.
 
 ## How to use
 
