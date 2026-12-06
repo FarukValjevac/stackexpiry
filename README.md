@@ -29,7 +29,23 @@ Install with Go 1.21 or newer:
 go install github.com/FarukValjevac/stackexpiry/cmd/stackexpiry@latest
 ```
 
-Scan a project folder (default: the current folder):
+The binary lands in `$(go env GOPATH)/bin`, usually `~/go/bin`. If your shell then says `command not found`, add
+that folder to your `PATH` (for zsh: `echo 'export PATH="$HOME/go/bin:$PATH"' >> ~/.zshrc`, then open a new
+terminal). To try it without installing, run `go run ./cmd/stackexpiry <command>` in a clone of this repository.
+
+Basic commands:
+
+```bash
+stackexpiry scan                     # scan the current folder
+stackexpiry scan ~/my-project        # scan another folder
+stackexpiry scan --offline .         # no network: use the end-of-life data built into stackexpiry
+stackexpiry lookup nodejs            # every release cycle of a product, with its end of life
+stackexpiry lookup python 3.11       # one release cycle
+stackexpiry help                     # all commands and flags
+stackexpiry --version                # the installed version
+```
+
+A scan looks like this:
 
 ```
 $ stackexpiry scan
