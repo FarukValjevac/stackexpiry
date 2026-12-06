@@ -1,0 +1,9 @@
+[
+  {
+    "product": "nodejs",
+    "value": "lts/iron",
+    "version": "",
+    "file": ".nvmrc",
+    "line": 2
+  }
+]

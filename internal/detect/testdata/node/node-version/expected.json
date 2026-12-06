@@ -1,0 +1,10 @@
+[
+  {
+    "product": "nodejs",
+    "value": "v22",
+    "version": "22",
+    "confidence": "exact",
+    "file": ".node-version",
+    "line": 1
+  }
+]

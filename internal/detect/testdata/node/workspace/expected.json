@@ -1,0 +1,26 @@
+[
+  {
+    "product": "nodejs",
+    "value": "20",
+    "version": "20",
+    "confidence": "exact",
+    "file": ".nvmrc",
+    "line": 1
+  },
+  {
+    "product": "nodejs",
+    "value": ">=20",
+    "version": "20",
+    "confidence": "range",
+    "file": "package.json",
+    "line": 4
+  },
+  {
+    "product": "nodejs",
+    "value": "20.x",
+    "version": "20",
+    "confidence": "range",
+    "file": "packages/web/package.json",
+    "line": 4
+  }
+]

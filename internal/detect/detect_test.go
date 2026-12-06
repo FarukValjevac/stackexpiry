@@ -1,6 +1,7 @@
 package detect
 
 import (
+	"bytes"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -26,18 +27,26 @@ func TestSamples(t *testing.T) {
 			if len(problems) > 0 {
 				t.Fatalf("problems: %v", problems)
 			}
-			got, err := json.MarshalIndent(findings, "", "  ")
-			if err != nil {
+			if findings == nil {
+				findings = []Finding{}
+			}
+			var got bytes.Buffer
+			enc := json.NewEncoder(&got)
+			enc.SetEscapeHTML(false) // keep >= and < readable
+			enc.SetIndent("", "  ")
+			if err := enc.Encode(findings); err != nil {
 				t.Fatal(err)
 			}
-			testkit.Golden(t, filepath.Join(dir, "expected.json"), append(got, '\n'))
+			testkit.Golden(t, filepath.Join(dir, "expected.json"), got.Bytes())
 		})
 	}
 }
 
 func TestBroken(t *testing.T) {
-	findings, problems := Find(os.DirFS("testdata/go/broken"))
-	if len(findings) != 0 || len(problems) != 1 || !strings.Contains(problems[0].Error(), "go.mod") {
-		t.Errorf("findings %v, problems %v; want one problem naming go.mod", findings, problems)
+	for dir, file := range map[string]string{"testdata/go/broken": "go.mod", "testdata/node/broken": "package.json"} {
+		findings, problems := Find(os.DirFS(dir))
+		if len(findings) != 0 || len(problems) != 1 || !strings.Contains(problems[0].Error(), file) {
+			t.Errorf("%s: findings %v, problems %v; want one problem naming %s", dir, findings, problems, file)
+		}
 	}
 }
