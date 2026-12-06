@@ -51,27 +51,25 @@ endoflife.date. Container images, CI and AI models come next. This README descri
 
 ## How to use
 
-Download a binary for Linux, macOS or Windows from the
+Install it the way you install other tools:
+
+| System | Command |
+| --- | --- |
+| macOS, Linux | `brew install --cask FarukValjevac/tap/stackexpiry` |
+| Windows | `winget install FarukValjevac.stackexpiry` |
+| Any, with Go 1.21 or newer | `go install github.com/FarukValjevac/stackexpiry/cmd/stackexpiry@latest` |
+
+Each new release reaches Homebrew right away. winget takes a little longer, because Microsoft reviews every version
+before it appears.
+
+You can also download a binary for Linux, macOS or Windows from the
 [latest release](https://github.com/FarukValjevac/stackexpiry/releases/latest), unpack it and put `stackexpiry` in a
-folder on your `PATH`. For example, on a Mac with Apple silicon:
+folder on your `PATH`. `checksums.txt` on the release page lists the SHA-256 of every file.
 
-```bash
-curl -sL https://github.com/FarukValjevac/stackexpiry/releases/latest/download/stackexpiry_<version>_darwin_arm64.tar.gz | tar xz stackexpiry
-sudo mv stackexpiry /usr/local/bin/
-```
-
-Replace `<version>` with the release number without the `v`, such as `0.1.0`. `checksums.txt` on the release page
-lists the SHA-256 of every file.
-
-Or install with Go 1.21 or newer:
-
-```bash
-go install github.com/FarukValjevac/stackexpiry/cmd/stackexpiry@latest
-```
-
-The binary lands in `$(go env GOPATH)/bin`, usually `~/go/bin`. If your shell then says `command not found`, add
-that folder to your `PATH` (for zsh: `echo 'export PATH="$HOME/go/bin:$PATH"' >> ~/.zshrc`, then open a new
-terminal). To try it without installing, run `go run ./cmd/stackexpiry <command>` in a clone of this repository.
+With `go install`, the binary lands in `$(go env GOPATH)/bin`, usually `~/go/bin`. If your shell then says
+`command not found`, add that folder to your `PATH` (for zsh: `echo 'export PATH="$HOME/go/bin:$PATH"' >> ~/.zshrc`,
+then open a new terminal). To try it without installing, run `go run ./cmd/stackexpiry <command>` in a clone of this
+repository.
 
 Basic commands:
 
