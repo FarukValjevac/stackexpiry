@@ -74,9 +74,30 @@ func TestLookupGolden(t *testing.T) {
 
 func TestScanGolden(t *testing.T) {
 	now = func() time.Time { return time.Date(2026, 12, 6, 12, 0, 0, 0, time.UTC) }
-	var stdout, stderr bytes.Buffer
-	if code := Run([]string{"scan", "--offline", "testdata/scan-project"}, &stdout, &stderr); code != 0 {
-		t.Fatalf("exit code %d: %s", code, stderr.String())
+	for _, tt := range []struct {
+		name, golden string
+		args         []string
+		code         int
+	}{
+		{"default window", "scan-project.golden", []string{"testdata/scan-project"}, 0},
+		{"no limit", "scan-project-all.golden", []string{"--lookahead", "all", "testdata/scan-project"}, 0},
+		{"fail on ended versions", "scan-project.golden", []string{"--fail", "testdata/scan-project"}, 1},
+		{"nothing due", "scan-later.golden", []string{"--fail", "testdata/scan-later"}, 0},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			var stdout, stderr bytes.Buffer
+			args := append([]string{"scan", "--offline"}, tt.args...)
+			if code := Run(args, &stdout, &stderr); code != tt.code {
+				t.Fatalf("exit code %d, want %d: %s", code, tt.code, stderr.String())
+			}
+			testkit.Golden(t, "testdata/"+tt.golden, stdout.Bytes())
+		})
 	}
-	testkit.Golden(t, "testdata/scan-project.golden", stdout.Bytes())
+}
+
+func TestScanBadLookahead(t *testing.T) {
+	var stdout, stderr bytes.Buffer
+	if code := Run([]string{"scan", "--lookahead", "soon", "."}, &stdout, &stderr); code != 2 || !strings.Contains(stderr.String(), "--lookahead") {
+		t.Errorf("exit code %d, stderr %q; want 2 and a --lookahead message", code, stderr.String())
+	}
 }
