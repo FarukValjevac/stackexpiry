@@ -32,6 +32,12 @@ func TestRun(t *testing.T) {
 		{"lookup unknown cycle", []string{"lookup", "--offline", "nodejs", "99"}, 1, "", `Node.js has no release cycle "99"`},
 		{"lookup unknown product", []string{"lookup", "--offline", "nosuchproduct"}, 1, "", "unknown product"},
 		{"lookup without product", []string{"lookup"}, 2, "", "Usage:"},
+		{"registry valid", []string{"registry", "check", "testdata/registry-valid"}, 0, "1 deadline files OK", ""},
+		{"registry problem line", []string{"registry", "check", "testdata/registry-broken"}, 1,
+			"testdata/registry-broken/api/example-api.yaml: entries[0].source: must be an https link", ""},
+		{"registry problem count", []string{"registry", "check", "testdata/registry-broken"}, 1, "2 problems", ""},
+		{"registry missing folder", []string{"registry", "check", "testdata/nothing-here"}, 1, "", "no registry folder"},
+		{"registry without check", []string{"registry"}, 2, "", "Usage:"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

@@ -17,6 +17,7 @@ jobs:
         with:
           go-version-file: go.mod
       - run: go vet ./...
+      - run: go run ./cmd/stackexpiry registry check
       - name: go test ./... with the network turned off
         run: |
           go test -count=1 -run '^$' ./...  # download modules and build the tests while online

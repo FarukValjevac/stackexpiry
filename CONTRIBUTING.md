@@ -6,8 +6,8 @@ type, improving how findings are matched to products, adding an output format, o
 
 Setup should never be the hard part. There is no database, no server, no API key and no `.env` file.
 
-The project is early: the skeleton, CI and test conventions are in place, scanning is not yet. Parts of this guide
-marked *(coming)* describe how things will work once the matching story is done.
+The project is early: end-of-life lookups and the deadline registry work, scanning does not yet. Parts of this
+guide marked *(coming)* describe how things will work once the story behind them is done.
 
 ## Development loop
 
@@ -19,7 +19,8 @@ git clone https://github.com/FarukValjevac/stackexpiry
 cd stackexpiry
 go test ./...                          # all tests, offline, a few seconds
 go tool golangci-lint run ./...        # lint, same as CI
-go run ./cmd/stackexpiry --version     # run the command
+go run ./cmd/stackexpiry registry check  # validate every deadline file
+go run ./cmd/stackexpiry lookup nodejs 18  # try the command
 ```
 
 If Go reports `go.mod requires go >= ...`, your environment sets `GOTOOLCHAIN=local` (the official `golang` Docker
@@ -30,8 +31,9 @@ extension. The `.devcontainer/` folder gives you a ready environment in one clic
 
 ### What you do not need
 
-- **No database.** Deadlines will be YAML files in `registry/`, and data from endoflife.date will be cached as
-  plain files in your user cache folder *(coming)*.
+- **No database.** Deadlines are YAML files in `registry/`. Data from endoflife.date is cached as plain files in
+  your user cache folder, under `stackexpiry/eol/`; deleting it is always safe. A snapshot of all endoflife.date
+  products is built into the binary (`internal/eol/snapshot.json.gz`); refresh it with `go generate ./internal/eol`.
 - **No network for tests.** Tests run offline. Any test that tries to reach the network fails with
   "tests must not use the network", and CI runs the whole suite with the network turned off.
 - **No accounts or tokens.** Nothing in development needs a secret.
@@ -44,18 +46,20 @@ Every pull request should include a test and keep `go test ./...` green.
   client, so a stray request fails with a clear message.
 - **Golden files** hold expected output. Compare with `testkit.Golden(t, path, got)`. After an intended output
   change, rewrite them with `UPDATE_GOLDEN=1 go test ./...` and review the diff before you commit.
-- **Recorded data** goes in `testdata/`, never fetched in a test. Layout:
-  - `testdata/<detector>/<sample>/`: a small sample project with the files a detector reads, plus `expected.json`
-    with the findings it must produce *(coming with the first detector)*.
-  - `testdata/eol/`: recorded endoflife.date responses *(coming with the endoflife.date client)*.
+- **Recorded data** goes in the `testdata/` folder of the package that uses it, never fetched in a test:
+  - `internal/eol/testdata/`: recorded endoflife.date API responses.
+  - `cmd/stackexpiry/testdata/`: golden files and sample registries for the command.
+  - `internal/detect/testdata/<detector>/<sample>/`: a small sample project per detector, plus `expected.json` with
+    the findings it must produce *(coming with the first detector)*.
 
-## Deadlines *(coming)*
+## Deadlines
 
-Every deadline stackexpiry knows about will be one small YAML file in `registry/<area>/<product>.yaml`, with no
-code change needed to add one. You will be able to add or fix one in the GitHub web editor, and CI will check it
-and tell you which field is wrong and why.
+Every deadline stackexpiry keeps itself is one small YAML file in `registry/<area>/<product>.yaml`, with no code
+change needed to add one. You can add or fix one in the GitHub web editor; CI checks it and tells you which field
+is wrong and why. Locally: `go run ./cmd/stackexpiry registry check`. Scans use these files once the detectors
+exist *(coming)*.
 
-The planned shape:
+The shape:
 
 ```yaml
 product: example-api            # short, lowercase, unique in its area
@@ -70,6 +74,9 @@ entries:
     fix: Move to v2. See the migration guide in the source link.
     last_verified: 2026-12-05
 ```
+
+Every field is required. Dates are `YYYY-MM-DD`, with or without quotes. A misspelled field is an error, not
+ignored.
 
 Rules for every entry:
 
@@ -94,7 +101,7 @@ endoflife.date directly, so everyone benefits, not only stackexpiry users.
 ## Good first pull requests
 
 - **Tests and docs**: clearer steps, more examples, fixes to unclear wording.
-- **Deadlines** *(coming)*: add one to `registry/`, with a primary source.
+- **Deadlines**: add one to `registry/`, with a primary source.
 - **Detectors** *(coming)*: support a file type that is not covered yet.
 
 Issues labelled `good first issue` are a good place to start.
