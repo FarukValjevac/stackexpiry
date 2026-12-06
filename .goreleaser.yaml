@@ -1,0 +1,32 @@
+# Builds the release binaries when a v* tag is pushed (see .github/workflows/release.yml).
+# Check locally: go run github.com/goreleaser/goreleaser/v2@v2.20.5 release --snapshot --clean
+version: 2
+
+builds:
+  - main: ./cmd/stackexpiry
+    env:
+      - CGO_ENABLED=0
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X main.version=v{{ .Version }}
+
+archives:
+  - formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files:
+      - LICENSE
+      - README.md
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  use: github-native
+
+release:
+  draft: false
