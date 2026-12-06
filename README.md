@@ -29,8 +29,9 @@ returning errors on that date, although the code that calls it has not changed. 
 breaks, or by reading changelogs by hand.
 
 Other tools cover parts of this. endoflife.date publishes the dates but does not read your project.
-[xeol](https://github.com/xeol-io/xeol) finds end-of-life software in container images and SBOMs. Renovate and
-Dependabot update packages without saying when the old version loses support. We know of no tool that reads a
+[xeol](https://github.com/xeol-io/xeol) finds end-of-life packages in container images, folders and SBOMs, from a
+database it downloads, but it covers software only. Renovate and Dependabot update packages without saying when the
+old version loses support. We know of no tool that reads a
 project's code and configuration and lists every known deadline in one place.
 
 stackexpiry reads the project and puts each deadline on one timeline, with the date, the file and line where the
