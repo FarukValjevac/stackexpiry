@@ -23,19 +23,9 @@ go run ./cmd/stackexpiry registry check  # validate every deadline file
 go run ./cmd/stackexpiry lookup nodejs 18  # try the command
 ```
 
-Before you push, run what CI runs:
-
-```bash
-go test -race ./...                    # tests with the race detector
-go tool golangci-lint run ./...        # lint (go tool golangci-lint fmt ./... fixes formatting)
-go tool govulncheck ./...              # known vulnerabilities in Go and the dependencies
-go mod tidy -diff                      # go.mod and go.sum match the code
-```
-
-The linter enforces Go best practices beyond what the compiler checks: documented exported names, Go naming,
-errors wrapped with `%w` and compared with `errors.Is`, closed HTTP bodies, security checks, `gofumpt` and
-`goimports` formatting. A `//nolint` comment must name the linter and say why. The full list is in
-`.golangci.yml`.
+CI checks every pull request: tests with the race detector, a linter for Go best practices (`.golangci.yml`),
+known vulnerabilities and a tidy `go.mod`. You do not have to run these yourself before pushing; if a check fails,
+its log says what to fix. `go tool golangci-lint fmt ./...` fixes formatting in one go.
 
 If Go reports `go.mod requires go >= ...`, your environment sets `GOTOOLCHAIN=local` (the official `golang` Docker
 images do). Run `export GOTOOLCHAIN=auto` and try again.
@@ -124,6 +114,17 @@ Issues labelled `good first issue` are a good place to start.
 
 AI-assisted pull requests are welcome. The bar is the same as for any other pull request: you are responsible for
 what you submit.
+
+If you work with a coding agent, give it the [agent skills](https://github.com/FarukValjevac/agent-skills) this
+project is built with:
+
+- [github-story-to-merge](https://github.com/FarukValjevac/agent-skills/tree/main/skills/github-story-to-merge):
+  one issue, one branch, prefixed commits, a pull request that closes the issue, green CI. This is how changes to
+  stackexpiry are made.
+- [agents-md-from-codebase](https://github.com/FarukValjevac/agent-skills/tree/main/skills/agents-md-from-codebase):
+  gives your agent the project's real commands and conventions before it starts.
+
+Installation for each agent is in the [skills README](https://github.com/FarukValjevac/agent-skills#installation).
 
 - **Understand your diff.** If a reviewer asks why a line is there, you should be able to answer.
 - **Test it for real.** Run the scanner on a real project, not only the generated tests.
