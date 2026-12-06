@@ -4,9 +4,13 @@ import (
 	"bytes"
 	"strings"
 	"testing"
+	"time"
+
+	"github.com/FarukValjevac/stackexpiry/internal/testkit"
 )
 
 func TestRun(t *testing.T) {
+	now = func() time.Time { return time.Date(2026, 12, 6, 12, 0, 0, 0, time.UTC) }
 	tests := []struct {
 		name   string
 		args   []string
@@ -21,6 +25,13 @@ func TestRun(t *testing.T) {
 		{"scan with two paths", []string{"scan", "a", "b"}, 2, "", "Usage:"},
 		{"no command", nil, 2, "", "Usage:"},
 		{"unknown command", []string{"frobnicate"}, 2, "", `unknown command "frobnicate"`},
+		{"lookup source", []string{"lookup", "--offline", "node", "18"}, 0, "Source: https://endoflife.date/nodejs", ""},
+		{"lookup data date", []string{"lookup", "--offline", "nodejs", "18"}, 0, "Data: built into stackexpiry", ""},
+		{"lookup all cycles", []string{"lookup", "--offline", "python"}, 0, "Python", ""},
+		{"lookup future date", []string{"lookup", "--offline", "nodejs", "26"}, 0, "2029-04-30  in 876 days", ""},
+		{"lookup unknown cycle", []string{"lookup", "--offline", "nodejs", "99"}, 1, "", `Node.js has no release cycle "99"`},
+		{"lookup unknown product", []string{"lookup", "--offline", "nosuchproduct"}, 1, "", "unknown product"},
+		{"lookup without product", []string{"lookup"}, 2, "", "Usage:"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -40,4 +51,13 @@ func check(t *testing.T, stream, got, want string) {
 	if want == "" && got != "" || !strings.Contains(got, want) {
 		t.Errorf("%s = %q, want it to contain %q", stream, got, want)
 	}
+}
+
+func TestLookupGolden(t *testing.T) {
+	now = func() time.Time { return time.Date(2026, 12, 6, 12, 0, 0, 0, time.UTC) }
+	var stdout, stderr bytes.Buffer
+	if code := run([]string{"lookup", "--offline", "nodejs", "18"}, &stdout, &stderr); code != 0 {
+		t.Fatalf("exit code %d: %s", code, stderr.String())
+	}
+	testkit.Golden(t, "testdata/lookup-nodejs-18.golden", stdout.Bytes())
 }
