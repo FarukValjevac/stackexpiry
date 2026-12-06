@@ -18,8 +18,8 @@ registry in this repository for everything else.
 
 ## Status
 
-Early. What works today: scanning a project for its Go version, and looking up end-of-life dates from
-endoflife.date. Node.js and Python versions come next. This README describes only what works.
+Early. What works today: scanning a project for its Go and Node.js versions, and looking up end-of-life dates from
+endoflife.date. Python versions come next. This README describes only what works.
 
 ## How to use
 
@@ -44,7 +44,16 @@ Sources:
 
 Soonest end of life first. `range` means the file allows several versions and the row shows the lowest
 (`go 1.24.0` in `go.mod` is a minimum); `exact` means the file pins one. A version that matches no release cycle is
-listed as `unknown` with the reason. Supported files: `go.mod`.
+listed as `unknown` with the reason.
+
+Supported files:
+
+| Runtime | Files |
+| --- | --- |
+| Go | `go.mod` (`go` line as a minimum, `toolchain` line as exact) |
+| Node.js | `.nvmrc`, `.node-version` (exact), `package.json` `engines.node` (range: `>=18`, `^20.1`, `18.x \|\| 20.x`) |
+
+Folders with other people's code are skipped: `node_modules`, `vendor`, `.git`, virtualenvs and `testdata`.
 
 Look up a product, or one release cycle of it, on [endoflife.date](https://endoflife.date):
 
