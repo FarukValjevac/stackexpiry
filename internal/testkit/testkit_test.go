@@ -20,6 +20,7 @@ func (r *recorder) Errorf(f string, a ...any) { r.msg = fmt.Sprintf(f, a...) }
 func (r *recorder) Fatalf(f string, a ...any) { r.msg = fmt.Sprintf(f, a...) }
 
 func TestGoldenMatches(t *testing.T) {
+	t.Setenv(UpdateEnv, "") // compare mode, even when the suite runs with UPDATE_GOLDEN=1
 	path := filepath.Join(t.TempDir(), "out.golden")
 	if err := os.WriteFile(path, []byte("a\nb\n"), 0o644); err != nil {
 		t.Fatal(err)
@@ -32,6 +33,7 @@ func TestGoldenMatches(t *testing.T) {
 }
 
 func TestGoldenMismatchShowsDiff(t *testing.T) {
+	t.Setenv(UpdateEnv, "") // compare mode, even when the suite runs with UPDATE_GOLDEN=1
 	path := filepath.Join(t.TempDir(), "out.golden")
 	if err := os.WriteFile(path, []byte("a\nb\n"), 0o644); err != nil {
 		t.Fatal(err)
@@ -46,6 +48,7 @@ func TestGoldenMismatchShowsDiff(t *testing.T) {
 }
 
 func TestGoldenMissingFile(t *testing.T) {
+	t.Setenv(UpdateEnv, "") // compare mode, even when the suite runs with UPDATE_GOLDEN=1
 	r := &recorder{TB: t}
 	Golden(r, filepath.Join(t.TempDir(), "missing.golden"), []byte("x"))
 	if !strings.Contains(r.msg, UpdateEnv+"=1 to create it") {
