@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"io"
 	"text/tabwriter"
-	"time"
 
 	"github.com/FarukValjevac/stackexpiry/internal/eol"
+	"github.com/FarukValjevac/stackexpiry/internal/report"
 )
 
 // lookup prints the release cycles of a product, or one cycle, with their end-of-life dates and the source.
@@ -40,7 +40,7 @@ func lookup(args []string, stdout, stderr io.Writer) int {
 	fmt.Fprintf(tw, "%s\tReleased\tEnd of life\n", p.Label)
 	for _, r := range releases {
 		row := r.Name + "\t" + r.ReleaseDate.String() + "\t" + r.EOL.String()
-		if st := status(r.EOL); st != "" {
+		if st := report.Status(r.EOL, now()); st != "" {
 			row += "\t" + st
 		}
 		fmt.Fprintln(tw, row)
@@ -53,16 +53,4 @@ func lookup(args []string, stdout, stderr io.Writer) int {
 		}
 	}
 	return 0
-}
-
-// status says whether an end-of-life date has passed, and if not, how far away it is.
-func status(d eol.Date) string {
-	if d.IsZero() {
-		return ""
-	}
-	today := now().Truncate(24 * time.Hour)
-	if !d.After(today) {
-		return "ended"
-	}
-	return fmt.Sprintf("in %d days", int(d.Sub(today).Hours()/24))
 }

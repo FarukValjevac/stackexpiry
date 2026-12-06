@@ -15,7 +15,7 @@ var Version = "dev"
 var now = time.Now
 
 const usage = `Usage:
-  stackexpiry scan [path]                         list what expires in the project at path (default: .)
+  stackexpiry scan [--offline] [path]             list what the project at path uses and when it ends (default: .)
   stackexpiry lookup [--offline] <product> [cycle]  show end-of-life dates from endoflife.date
   stackexpiry registry check [dir]                validate the deadline files (default: registry)
   stackexpiry --version                           print the version
@@ -47,12 +47,7 @@ func Run(args []string, stdout, stderr io.Writer) int {
 	case "lookup":
 		return lookup(args[1:], stdout, stderr)
 	case "scan":
-		if len(args) > 2 {
-			fmt.Fprint(stderr, usage)
-			return 2
-		}
-		fmt.Fprintln(stdout, "scan is not implemented yet")
-		return 0
+		return scanCmd(args[1:], stdout, stderr)
 	}
 	fmt.Fprintf(stderr, "unknown command %q\n\n%s", args[0], usage)
 	return 2

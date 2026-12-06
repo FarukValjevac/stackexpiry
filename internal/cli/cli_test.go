@@ -20,9 +20,9 @@ func TestRun(t *testing.T) {
 	}{
 		{"version", []string{"--version"}, 0, "stackexpiry dev\n", ""},
 		{"help", []string{"--help"}, 0, "Usage:", ""},
-		{"scan default path", []string{"scan"}, 0, "not implemented yet", ""},
-		{"scan with path", []string{"scan", "."}, 0, "not implemented yet", ""},
+		{"scan without findings", []string{"scan", "--offline"}, 0, "No runtime versions found.", ""},
 		{"scan with two paths", []string{"scan", "a", "b"}, 2, "", "Usage:"},
+		{"scan missing folder", []string{"scan", "testdata/nothing-here"}, 1, "", "no folder at testdata/nothing-here"},
 		{"no command", nil, 2, "", "Usage:"},
 		{"unknown command", []string{"frobnicate"}, 2, "", `unknown command "frobnicate"`},
 		{"lookup source", []string{"lookup", "--offline", "node", "18"}, 0, "Source: https://endoflife.date/nodejs", ""},
@@ -70,4 +70,13 @@ func TestLookupGolden(t *testing.T) {
 		t.Fatalf("exit code %d: %s", code, stderr.String())
 	}
 	testkit.Golden(t, "testdata/lookup-nodejs-18.golden", stdout.Bytes())
+}
+
+func TestScanGolden(t *testing.T) {
+	now = func() time.Time { return time.Date(2026, 12, 6, 12, 0, 0, 0, time.UTC) }
+	var stdout, stderr bytes.Buffer
+	if code := Run([]string{"scan", "--offline", "testdata/scan-project"}, &stdout, &stderr); code != 0 {
+		t.Fatalf("exit code %d: %s", code, stderr.String())
+	}
+	testkit.Golden(t, "testdata/scan-project.golden", stdout.Bytes())
 }
