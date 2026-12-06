@@ -30,3 +30,56 @@ changelog:
 
 release:
   draft: false
+
+# Homebrew cask in FarukValjevac/homebrew-tap, for macOS and Linux: brew install --cask FarukValjevac/tap/stackexpiry
+homebrew_casks:
+  - name: stackexpiry
+    binaries: [stackexpiry]
+    repository:
+      owner: FarukValjevac
+      name: homebrew-tap
+      token: "{{ .Env.PACKAGES_TOKEN }}"
+    homepage: https://github.com/FarukValjevac/stackexpiry
+    description: Find what in your project loses support soon, with dates and sources
+    commit_author:
+      name: FarukValjevac
+      email: 37333217+FarukValjevac@users.noreply.github.com
+    commit_msg_template: "chore: stackexpiry {{ .Tag }}"
+    # The binaries are not signed by Apple; without this, macOS refuses to run a downloaded one.
+    hooks:
+      post:
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/stackexpiry"]
+          end
+
+# winget manifest, proposed to microsoft/winget-pkgs from the FarukValjevac/winget-pkgs fork; Microsoft reviews it.
+winget:
+  - name: stackexpiry
+    package_identifier: FarukValjevac.stackexpiry
+    publisher: Faruk Valjevac
+    publisher_url: https://github.com/FarukValjevac
+    short_description: Find what in your project loses support soon, with dates and sources
+    description: |
+      stackexpiry scans a project for runtime versions (Go, Node.js, Python) and lists when each loses support,
+      with the date, the file and line, and the source of the date.
+    homepage: https://github.com/FarukValjevac/stackexpiry
+    license: MIT
+    license_url: https://github.com/FarukValjevac/stackexpiry/blob/main/LICENSE
+    release_notes_url: https://github.com/FarukValjevac/stackexpiry/releases/tag/{{ .Tag }}
+    tags: [end-of-life, eol, deprecation, cli]
+    commit_author:
+      name: FarukValjevac
+      email: 37333217+FarukValjevac@users.noreply.github.com
+    commit_msg_template: "New version: FarukValjevac.stackexpiry {{ .Version }}"
+    repository:
+      owner: FarukValjevac
+      name: winget-pkgs
+      branch: "stackexpiry-{{ .Version }}"
+      token: "{{ .Env.PACKAGES_TOKEN }}"
+      pull_request:
+        enabled: true
+        base:
+          owner: microsoft
+          name: winget-pkgs
+          branch: master
