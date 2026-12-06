@@ -1,4 +1,4 @@
-package main
+package cli
 
 import (
 	"bytes"
@@ -42,7 +42,7 @@ func TestRun(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			var stdout, stderr bytes.Buffer
-			if code := run(tt.args, &stdout, &stderr); code != tt.code {
+			if code := Run(tt.args, &stdout, &stderr); code != tt.code {
 				t.Errorf("exit code = %d, want %d", code, tt.code)
 			}
 			check(t, "stdout", stdout.String(), tt.stdout)
@@ -62,7 +62,7 @@ func check(t *testing.T, stream, got, want string) {
 func TestLookupGolden(t *testing.T) {
 	now = func() time.Time { return time.Date(2026, 12, 6, 12, 0, 0, 0, time.UTC) }
 	var stdout, stderr bytes.Buffer
-	if code := run([]string{"lookup", "--offline", "nodejs", "18"}, &stdout, &stderr); code != 0 {
+	if code := Run([]string{"lookup", "--offline", "nodejs", "18"}, &stdout, &stderr); code != 0 {
 		t.Fatalf("exit code %d: %s", code, stderr.String())
 	}
 	testkit.Golden(t, "testdata/lookup-nodejs-18.golden", stdout.Bytes())
