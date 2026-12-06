@@ -1,0 +1,11 @@
+product: example-api
+title: Example API
+match:
+  - "example-api@v1"
+entries:
+  - version: "v1"
+    date: 2027-01-31
+    status: gone
+    source: http://example.com/changelog/v1-sunset
+    fix: Move to v2.
+    last_verified: 2026-12-05
