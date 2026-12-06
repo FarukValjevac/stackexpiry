@@ -1,6 +1,5 @@
 # Local context and planning, not part of the repository
-CONTEXT.md
-docs/implementation-plan.md
+docs/
 
 # Generated reports are never pushed
 reports/
