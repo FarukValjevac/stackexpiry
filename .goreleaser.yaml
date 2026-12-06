@@ -53,7 +53,8 @@ homebrew_casks:
             run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/stackexpiry"]
           end
 
-# winget manifest, proposed to microsoft/winget-pkgs from the FarukValjevac/winget-pkgs fork; Microsoft reviews it.
+# winget manifest, pushed to the FarukValjevac/winget-pkgs fork; from there it is proposed to microsoft/winget-pkgs,
+# where Microsoft reviews it.
 winget:
   - name: stackexpiry
     package_identifier: FarukValjevac.stackexpiry
@@ -77,9 +78,7 @@ winget:
       name: winget-pkgs
       branch: "stackexpiry-{{ .Version }}"
       token: "{{ .Env.PACKAGES_TOKEN }}"
+      # A fine-grained token cannot open pull requests in Microsoft's repository, so the maintainer opens it by hand:
+      # https://github.com/microsoft/winget-pkgs/compare/master...FarukValjevac:winget-pkgs:stackexpiry-<version>
       pull_request:
-        enabled: true
-        base:
-          owner: microsoft
-          name: winget-pkgs
-          branch: master
+        enabled: false
