@@ -104,11 +104,13 @@ endoflife.date directly, so everyone benefits, not only stackexpiry users.
 
 ## Good first pull requests
 
-- **Tests and docs**: clearer steps, more examples, fixes to unclear wording.
-- **Deadlines**: add one to `registry/`, with a primary source.
-- **Detectors** *(coming)*: support a file type that is not covered yet.
+Start with an issue labelled [good first issue](https://github.com/FarukValjevac/stackexpiry/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22). Each one names the files to change, an example to copy
+and how to test. Most are one of these:
 
-Issues labelled `good first issue` are a good place to start.
+- **Detectors**: read a version file that is not covered yet, such as `.tool-versions` or `.ruby-version`. Copy a
+  detector in `internal/detect/`, add a sample project, write its expected findings with `UPDATE_GOLDEN=1`.
+- **Deadlines**: add one to `registry/`, with a primary source. No Go code needed.
+- **Tests and docs**: clearer steps, more examples, fixes to unclear wording.
 
 ## AI-assisted contributions
 
