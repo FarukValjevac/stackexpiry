@@ -28,7 +28,7 @@ func TestRun(t *testing.T) {
 		{"lookup source", []string{"lookup", "--offline", "node", "18"}, 0, "Source: https://endoflife.date/nodejs", ""},
 		{"lookup data date", []string{"lookup", "--offline", "nodejs", "18"}, 0, "Data: built into stackexpiry", ""},
 		{"lookup all cycles", []string{"lookup", "--offline", "python"}, 0, "Python", ""},
-		{"lookup future date", []string{"lookup", "--offline", "nodejs", "26"}, 0, "2029-04-30   in 876 days", ""},
+		{"lookup future date", []string{"lookup", "--offline", "nodejs", "26"}, 0, "2029-04-30  in 876 days", ""},
 		{"lookup unknown cycle", []string{"lookup", "--offline", "nodejs", "99"}, 1, "", `Node.js has no release cycle "99"`},
 		{"lookup unknown product", []string{"lookup", "--offline", "nosuchproduct"}, 1, "", "unknown product"},
 		{"lookup without product", []string{"lookup"}, 2, "", "Usage:"},
