@@ -18,11 +18,11 @@ jobs:
           go-version-file: go.mod
       - run: go vet ./...
       - run: go run ./cmd/stackexpiry registry check
-      - name: go test ./... with the network turned off
+      - name: go test -race ./... with the network turned off
         run: |
-          go test -count=1 -run '^$' ./...  # download modules and build the tests while online
+          go test -race -count=1 -run '^$' ./...  # download modules and build the tests while online
           sudo unshare --net -- sudo -u "$USER" env "PATH=$PATH" "HOME=$HOME" GOTOOLCHAIN=local \
-            "GOCACHE=$(go env GOCACHE)" "GOMODCACHE=$(go env GOMODCACHE)" go test -count=1 ./...
+            "GOCACHE=$(go env GOCACHE)" "GOMODCACHE=$(go env GOMODCACHE)" go test -race -count=1 ./...
 
   lint:
     runs-on: ubuntu-latest
@@ -31,4 +31,8 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
+      - name: go.mod and go.sum are tidy
+        run: go mod tidy -diff
       - run: go tool golangci-lint run ./...
+      - name: known vulnerabilities in Go and the dependencies
+        run: go tool govulncheck ./...
