@@ -41,20 +41,6 @@ no account, and works offline.
 Today it covers Go, Node.js and Python versions. AI model IDs, CI runners, container images and cloud runtimes come
 next: that is where most of the deadlines no other tool reports are.
 
-## Where the dates come from
-
-- **[endoflife.date](https://endoflife.date)** for runtimes and frameworks. It is an open, community-maintained
-  dataset of more than 400 products, each linked to the vendor's support policy. stackexpiry asks its API and
-  caches each answer for 24 hours.
-- **A copy of endoflife.date built into stackexpiry**, used with `--offline` and whenever the API cannot be reached.
-  `lookup --offline` says how old that copy is. Maintainers refresh it with `go generate ./internal/eol`.
-- **The [registry](registry/) in this repository** for deadlines endoflife.date does not cover, such as AI model
-  retirements and GitHub runner images. Each entry is a YAML file with the date, a link to the vendor's own
-  announcement and the date someone last checked it, and CI rejects entries without a source. The registry is new:
-  it has no entries yet, and `scan` does not read it yet.
-
-stackexpiry never estimates a date. When the vendor has not announced one, the row says `no date yet`.
-
 ## Status
 
 Early. What works today: scanning a project for its Go, Node.js and Python versions, and looking up end-of-life dates from
