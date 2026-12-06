@@ -19,11 +19,11 @@ const (
 
 // Finding is one version found in one file.
 type Finding struct {
-	Product    string     `json:"product"`    // endoflife.date product, such as go, nodejs or python
-	Value      string     `json:"value"`      // as written in the file
-	Version    string     `json:"version"`    // the lowest version the value allows; empty when it names none
-	Confidence Confidence `json:"confidence"` // empty when Version is empty
-	File       string     `json:"file"`       // relative to the scanned folder, with forward slashes
+	Product    string     `json:"product"`              // endoflife.date product, such as go, nodejs or python
+	Value      string     `json:"value"`                // as written in the file
+	Version    string     `json:"version"`              // the lowest version the value allows; empty when it names none
+	Confidence Confidence `json:"confidence,omitempty"` // empty when Version is empty
+	File       string     `json:"file"`                 // relative to the scanned folder, with forward slashes
 	Line       int        `json:"line"`
 }
 
@@ -36,7 +36,7 @@ type Detector interface {
 }
 
 // Detectors are all detectors, in the order they run.
-var Detectors = []Detector{goMod{}}
+var Detectors = []Detector{goMod{}, nodeVersionFile{}, packageJSON{}}
 
 // skipDirs are folders that hold other people's code, generated files or test fixtures, never the project's own
 // versions.
