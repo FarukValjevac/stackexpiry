@@ -56,11 +56,11 @@ Install it the way you install other tools:
 | System | Command |
 | --- | --- |
 | macOS, Linux | `brew install --cask FarukValjevac/tap/stackexpiry` |
-| Windows | `winget install FarukValjevac.stackexpiry` |
+| Windows | `winget install FarukValjevac.stackexpiry` (waiting for Microsoft's [approval](https://github.com/microsoft/winget-pkgs/pull/498813); until then use `go install` or the `.zip` below) |
 | Any, with Go 1.21 or newer | `go install github.com/FarukValjevac/stackexpiry/cmd/stackexpiry@latest` |
 
-Each new release reaches Homebrew right away. winget takes a little longer, because Microsoft reviews every version
-before it appears.
+Each new release reaches Homebrew right away. winget takes longer, because Microsoft reviews every version before it
+appears.
 
 You can also download a binary for Linux, macOS or Windows from the
 [latest release](https://github.com/FarukValjevac/stackexpiry/releases/latest), unpack it and put `stackexpiry` in a
