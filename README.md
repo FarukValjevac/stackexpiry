@@ -47,7 +47,7 @@ next: that is where most of the deadlines no other tool reports are.
   dataset of more than 400 products, each linked to the vendor's support policy. stackexpiry asks its API and
   caches each answer for 24 hours.
 - **A copy of endoflife.date built into stackexpiry**, used with `--offline` and whenever the API cannot be reached.
-  The output says how old that copy is. Maintainers refresh it with `go generate ./internal/eol`.
+  `lookup --offline` says how old that copy is. Maintainers refresh it with `go generate ./internal/eol`.
 - **The [registry](registry/) in this repository** for deadlines endoflife.date does not cover, such as AI model
   retirements and GitHub runner images. Each entry is a YAML file with the date, a link to the vendor's own
   announcement and the date someone last checked it, and CI rejects entries without a source. The registry is new:
@@ -55,9 +55,7 @@ next: that is where most of the deadlines no other tool reports are.
 
 stackexpiry never estimates a date. When the vendor has not announced one, the row says `no date yet`.
 
-For comparison, xeol builds its database from endoflife.date, package registries (npm, PyPI, Maven, NuGet, Cargo,
-RubyGems), vendor lifecycle pages and browser release data, and serves it as a SQLite file from its own server.
-
+## Status
 
 Early. What works today: scanning a project for its Go, Node.js and Python versions, and looking up end-of-life dates from
 endoflife.date. Container images, CI and AI models come next. This README describes only what works.
