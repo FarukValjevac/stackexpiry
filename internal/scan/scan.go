@@ -1,0 +1,29 @@
+// Package scan runs the pipeline on a project: detect what it uses, match it to deadlines, sort by date.
+package scan
+
+import (
+	"cmp"
+	"context"
+	"io/fs"
+	"slices"
+
+	"github.com/FarukValjevac/stackexpiry/internal/detect"
+	"github.com/FarukValjevac/stackexpiry/internal/match"
+)
+
+// Scan returns every result in fsys, soonest end of life first, results without a date last. Problems are files
+// that could not be read; the scan goes on without them.
+func Scan(ctx context.Context, fsys fs.FS, products match.Products) ([]match.Result, []error) {
+	findings, problems := detect.Find(fsys)
+	results := match.Match(ctx, products, findings)
+	slices.SortStableFunc(results, func(a, b match.Result) int {
+		if a.EOL.IsZero() != b.EOL.IsZero() {
+			if a.EOL.IsZero() {
+				return 1
+			}
+			return -1
+		}
+		return cmp.Or(a.EOL.Compare(b.EOL.Time), cmp.Compare(a.File, b.File), cmp.Compare(a.Line, b.Line))
+	})
+	return results, problems
+}
