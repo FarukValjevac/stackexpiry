@@ -15,10 +15,20 @@ var Version = "dev"
 var now = time.Now
 
 const usage = `Usage:
-  stackexpiry scan [--offline] [path]             list what the project at path uses and when it ends (default: .)
-  stackexpiry lookup [--offline] <product> [cycle]  show end-of-life dates from endoflife.date
-  stackexpiry registry check [dir]                validate the deadline files (default: registry)
-  stackexpiry --version                           print the version
+  stackexpiry scan [--offline] [--lookahead 1y] [--fail] [path]
+      List what the project at path (default: .) uses that ends within the window.
+      --lookahead  30d, 8w, 6m, 1y (default) or all
+      --fail       exit with code 1 if something has ended or ends within the window
+      --offline    use only the endoflife.date data built into stackexpiry
+
+  stackexpiry lookup [--offline] <product> [cycle]
+      Show end-of-life dates from endoflife.date.
+
+  stackexpiry registry check [dir]
+      Validate the deadline files (default: registry).
+
+  stackexpiry --version
+      Print the version.
 `
 
 // Run executes the command line and returns the exit code: 0 success, 1 failure, 2 usage error.
