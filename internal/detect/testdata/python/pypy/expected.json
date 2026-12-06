@@ -1,0 +1,9 @@
+[
+  {
+    "product": "python",
+    "value": "pypy3.10-7.3.12",
+    "version": "",
+    "file": ".python-version",
+    "line": 1
+  }
+]
