@@ -107,8 +107,10 @@ endoflife.date directly, so everyone benefits, not only stackexpiry users.
 
 The maintainer tags a release: `git tag -a v0.2.0 -m v0.2.0 && git push origin v0.2.0`. The release workflow then
 builds the binaries with GoReleaser (`.goreleaser.yaml`), attaches them to the GitHub release, updates the
-Homebrew cask in [homebrew-tap](https://github.com/FarukValjevac/homebrew-tap) and opens a winget pull request to
-`microsoft/winget-pkgs`. Both use the `PACKAGES_TOKEN` secret, a token limited to the tap and the winget fork. To try the build
+Homebrew cask in [homebrew-tap](https://github.com/FarukValjevac/homebrew-tap) and pushes the winget manifests to
+[the winget-pkgs fork](https://github.com/FarukValjevac/winget-pkgs). The maintainer then opens the pull request to
+`microsoft/winget-pkgs` by hand (`compare/master...FarukValjevac:winget-pkgs:stackexpiry-<version>`), because a
+fine-grained token cannot open it there. Both use the `PACKAGES_TOKEN` secret, a token limited to the tap and the winget fork. To try the build
 locally: `go run github.com/goreleaser/goreleaser/v2@v2.20.5 release --snapshot --clean` (output in `dist/`, which
 is ignored).
 
