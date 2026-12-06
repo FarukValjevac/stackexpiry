@@ -1,5 +1,17 @@
 version: "2"
+
 linters:
+  # The standard set (errcheck, govet, ineffassign, staticcheck, unused) plus Go best practices.
+  enable:
+    - bodyclose    # HTTP response bodies are closed
+    - errorlint    # errors are wrapped with %w and compared with errors.Is / errors.As
+    - gocritic     # common mistakes and simpler forms
+    - gosec        # security problems
+    - misspell     # spelling in comments and strings
+    - nolintlint   # every //nolint names the linter and says why
+    - revive       # Go naming and documented exported names
+    - unconvert    # unneeded type conversions
+    - unparam      # parameters and results that never vary
   settings:
     errcheck:
       # A failed write to stdout or stderr cannot be reported anywhere useful.
@@ -7,6 +19,32 @@ linters:
         - fmt.Fprint
         - fmt.Fprintf
         - fmt.Fprintln
+    errorlint:
+      errorf: true
+      comparison: true
+      asserts: true
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+    revive:
+      rules:
+        - name: exported
+        - name: package-comments
+        - name: var-naming
+        - name: error-naming
+        - name: error-strings
+        - name: receiver-naming
+        - name: indent-error-flow
+        - name: unused-parameter
+
+  exclusions:
+    rules:
+      # Tests read their own fixtures by path; that is not file inclusion from user input.
+      - path: _test\.go
+        linters: [gosec]
+        text: G304
+
 formatters:
   enable:
-    - gofmt
+    - gofumpt   # stricter gofmt
+    - goimports # imports grouped and complete
