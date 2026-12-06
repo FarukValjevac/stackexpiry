@@ -23,6 +23,20 @@ go run ./cmd/stackexpiry registry check  # validate every deadline file
 go run ./cmd/stackexpiry lookup nodejs 18  # try the command
 ```
 
+Before you push, run what CI runs:
+
+```bash
+go test -race ./...                    # tests with the race detector
+go tool golangci-lint run ./...        # lint (go tool golangci-lint fmt ./... fixes formatting)
+go tool govulncheck ./...              # known vulnerabilities in Go and the dependencies
+go mod tidy -diff                      # go.mod and go.sum match the code
+```
+
+The linter enforces Go best practices beyond what the compiler checks: documented exported names, Go naming,
+errors wrapped with `%w` and compared with `errors.Is`, closed HTTP bodies, security checks, `gofumpt` and
+`goimports` formatting. A `//nolint` comment must name the linter and say why. The full list is in
+`.golangci.yml`.
+
 If Go reports `go.mod requires go >= ...`, your environment sets `GOTOOLCHAIN=local` (the official `golang` Docker
 images do). Run `export GOTOOLCHAIN=auto` and try again.
 

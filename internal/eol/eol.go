@@ -48,6 +48,7 @@ func (p *Product) Release(name string) (Release, bool) {
 // Date is a calendar date that decodes from "2006-01-02" or null.
 type Date struct{ time.Time }
 
+// UnmarshalJSON reads "2006-01-02" or null; null leaves the date zero.
 func (d *Date) UnmarshalJSON(b []byte) error {
 	var s *string
 	if err := json.Unmarshal(b, &s); err != nil || s == nil {
@@ -58,6 +59,7 @@ func (d *Date) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// MarshalJSON writes "2006-01-02", or null for a zero date.
 func (d Date) MarshalJSON() ([]byte, error) {
 	if d.IsZero() {
 		return []byte("null"), nil

@@ -33,15 +33,15 @@ func (offline) RoundTrip(r *http.Request) (*http.Response, error) {
 func Golden(t testing.TB, path string, got []byte) {
 	t.Helper()
 	if os.Getenv(UpdateEnv) != "" {
-		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		if err := os.MkdirAll(filepath.Dir(path), 0o750); err != nil {
 			t.Fatal(err)
 		}
-		if err := os.WriteFile(path, got, 0o644); err != nil {
+		if err := os.WriteFile(path, got, 0o600); err != nil {
 			t.Fatal(err)
 		}
 		return
 	}
-	want, err := os.ReadFile(path)
+	want, err := os.ReadFile(path) //nolint:gosec // the path comes from the test, not from user input
 	if err != nil {
 		t.Fatalf("%v\nrun with %s=1 to create it", err, UpdateEnv)
 		return
