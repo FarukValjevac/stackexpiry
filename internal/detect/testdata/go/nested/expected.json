@@ -1,0 +1,18 @@
+[
+  {
+    "product": "go",
+    "value": "go 1.23",
+    "version": "1.23",
+    "confidence": "range",
+    "file": "go.mod",
+    "line": 3
+  },
+  {
+    "product": "go",
+    "value": "go 1.21",
+    "version": "1.21",
+    "confidence": "range",
+    "file": "tools/go.mod",
+    "line": 3
+  }
+]
