@@ -7,11 +7,13 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 	"runtime/debug"
 	"text/tabwriter"
 	"time"
 
 	"github.com/FarukValjevac/stackexpiry/internal/eol"
+	"github.com/FarukValjevac/stackexpiry/internal/registry"
 )
 
 // now is the current time; tests replace it.
@@ -23,6 +25,7 @@ var version = "dev"
 const usage = `Usage:
   stackexpiry scan [path]                         list what expires in the project at path (default: .)
   stackexpiry lookup [--offline] <product> [cycle]  show end-of-life dates from endoflife.date
+  stackexpiry registry check [dir]                validate the deadline files (default: registry)
   stackexpiry --version                           print the version
 `
 
@@ -43,6 +46,16 @@ func run(args []string, stdout, stderr io.Writer) int {
 	case "-h", "--help", "help":
 		fmt.Fprint(stdout, usage)
 		return 0
+	case "registry":
+		if len(args) < 2 || args[1] != "check" || len(args) > 3 {
+			fmt.Fprint(stderr, usage)
+			return 2
+		}
+		dir := "registry"
+		if len(args) == 3 {
+			dir = args[2]
+		}
+		return registryCheck(dir, stdout, stderr)
 	case "lookup":
 		return lookup(args[1:], stdout, stderr)
 	case "scan":
@@ -98,6 +111,24 @@ func lookup(args []string, stdout, stderr io.Writer) int {
 			fmt.Fprintln(stdout, "Data: built into stackexpiry, from endoflife.date as of", s.GeneratedAt[:10])
 		}
 	}
+	return 0
+}
+
+// registryCheck validates every deadline file in dir and prints one line per problem.
+func registryCheck(dir string, stdout, stderr io.Writer) int {
+	if info, err := os.Stat(dir); err != nil || !info.IsDir() {
+		fmt.Fprintf(stderr, "no registry folder at %s\n", dir)
+		return 1
+	}
+	files, problems := registry.Load(os.DirFS(dir))
+	for _, p := range problems {
+		fmt.Fprintln(stdout, filepath.Join(dir, p.String()))
+	}
+	if len(problems) > 0 {
+		fmt.Fprintf(stdout, "%d problems; see CONTRIBUTING.md, section Deadlines\n", len(problems))
+		return 1
+	}
+	fmt.Fprintf(stdout, "%d deadline files OK\n", len(files))
 	return 0
 }
 
