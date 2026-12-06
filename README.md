@@ -18,8 +18,8 @@ registry in this repository for everything else.
 
 ## Status
 
-Early. What works today: scanning a project for its Go and Node.js versions, and looking up end-of-life dates from
-endoflife.date. Python versions come next. This README describes only what works.
+Early. What works today: scanning a project for its Go, Node.js and Python versions, and looking up end-of-life dates from
+endoflife.date. Container images, CI and AI models come next. This README describes only what works.
 
 ## How to use
 
@@ -52,6 +52,7 @@ Supported files:
 | --- | --- |
 | Go | `go.mod` (`go` line as a minimum, `toolchain` line as exact) |
 | Node.js | `.nvmrc`, `.node-version` (exact), `package.json` `engines.node` (range: `>=18`, `^20.1`, `18.x \|\| 20.x`) |
+| Python | `.python-version`, `runtime.txt` (exact), `pyproject.toml` `requires-python` or Poetry's `python` (range: `>=3.10,<4`, `^3.9`, `~=3.11`) |
 
 Folders with other people's code are skipped: `node_modules`, `vendor`, `.git`, virtualenvs and `testdata`.
 
