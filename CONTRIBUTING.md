@@ -110,6 +110,10 @@ builds the binaries with GoReleaser (`.goreleaser.yaml`) and attaches them to th
 locally: `go run github.com/goreleaser/goreleaser/v2@v2.20.5 release --snapshot --clean` (output in `dist/`, which
 is ignored).
 
+The endoflife.date data built into stackexpiry is refreshed by the `refresh-data` workflow on the 1st of every month,
+or on demand from the Actions tab. After the tests pass, it pushes the new data to a branch
+and opens a pull request, or links to one in the run summary when Actions may not open pull requests.
+
 ## Good first pull requests
 
 Start with an issue labelled [good first issue](https://github.com/FarukValjevac/stackexpiry/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22). Each one names the files to change, an example to copy

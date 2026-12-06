@@ -132,7 +132,7 @@ Source: https://endoflife.date/nodejs
 ```
 
 Both commands take `--offline`. Answers are cached for 24 hours in your user cache folder. With `--offline`, stackexpiry uses only the
-endoflife.date data built into it and says how old that data is. Without network, it falls back to the cache and
+endoflife.date data built into it (refreshed every month) and says how old that data is. Without network, it falls back to the cache and
 then to the built-in data by itself.
 
 ## Contributing
