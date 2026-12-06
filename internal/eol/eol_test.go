@@ -113,11 +113,46 @@ func TestUnknownProduct(t *testing.T) {
 	}
 }
 
-func TestAPIDownWithoutCache(t *testing.T) {
+func TestAPIDownWithoutCacheUsesSnapshot(t *testing.T) {
 	c, rt := testClient(t)
 	rt.down = true
-	if _, err := c.Product(context.Background(), "python"); err == nil || !strings.Contains(err.Error(), "network down") {
+	if p, err := c.Product(context.Background(), "python"); err != nil || p.Name != "python" {
+		t.Errorf("got %v, %v; want python from the snapshot", p, err)
+	}
+	// Not in the snapshot either: the network error explains what went wrong.
+	if _, err := c.Product(context.Background(), "not-a-real-product"); err == nil || !strings.Contains(err.Error(), "network down") {
 		t.Errorf("err = %v, want the network error", err)
+	}
+}
+
+func TestOffline(t *testing.T) {
+	c, rt := testClient(t)
+	c.Offline = true
+	p, err := c.Product(context.Background(), "node")
+	if err != nil || p.Name != "nodejs" {
+		t.Fatalf("got %v, %v; want nodejs from the snapshot", p, err)
+	}
+	if r, _ := p.Release("18"); r.EOL.String() != "2025-04-30" {
+		t.Errorf("Node.js 18 EOL = %s, want 2025-04-30", r.EOL)
+	}
+	if _, err := c.Product(context.Background(), "nosuchproduct"); !errors.Is(err, ErrUnknownProduct) {
+		t.Errorf("err = %v, want ErrUnknownProduct", err)
+	}
+	if rt.calls != 0 {
+		t.Errorf("API calls = %d, want 0", rt.calls)
+	}
+}
+
+func TestSnapshot(t *testing.T) {
+	s, err := LoadSnapshot()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(s.Products) < 400 || s.GeneratedAt == "" {
+		t.Errorf("snapshot: %d products, generated %q", len(s.Products), s.GeneratedAt)
+	}
+	if len(snapshotGz) > 512<<10 {
+		t.Errorf("snapshot is %d KB, keep it under 512 KB", len(snapshotGz)>>10)
 	}
 }
 
