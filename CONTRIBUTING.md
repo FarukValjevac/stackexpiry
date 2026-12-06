@@ -1,0 +1,120 @@
+# Contributing
+
+Contributions are welcome. stackexpiry answers one question: what in a project stops working, or stops being safe,
+in the next 12 months? Most contributions fall into a few groups: adding a deadline, adding a detector for a file
+type, improving how findings are matched to products, adding an output format, or fixing a bug.
+
+Setup should never be the hard part. There is no database, no server, no API key and no `.env` file.
+
+The project is early: the skeleton, CI and test conventions are in place, scanning is not yet. Parts of this guide
+marked *(coming)* describe how things will work once the matching story is done.
+
+## Development loop
+
+You need one thing: [Go](https://go.dev/dl/) 1.21 or newer. `go.mod` pins the exact Go version, and Go downloads it
+on first use. The linter is pinned in `go.mod` too, so there is nothing else to install.
+
+```bash
+git clone https://github.com/FarukValjevac/stackexpiry
+cd stackexpiry
+go test ./...                          # all tests, offline, a few seconds
+go tool golangci-lint run ./...        # lint, same as CI
+go run ./cmd/stackexpiry --version     # run the command
+```
+
+If Go reports `go.mod requires go >= ...`, your environment sets `GOTOOLCHAIN=local` (the official `golang` Docker
+images do). Run `export GOTOOLCHAIN=auto` and try again.
+
+Prefer not to install Go? Open the repository in GitHub Codespaces, or in VS Code with the Dev Containers
+extension. The `.devcontainer/` folder gives you a ready environment in one click.
+
+### What you do not need
+
+- **No database.** Deadlines will be YAML files in `registry/`, and data from endoflife.date will be cached as
+  plain files in your user cache folder *(coming)*.
+- **No network for tests.** Tests run offline. Any test that tries to reach the network fails with
+  "tests must not use the network", and CI runs the whole suite with the network turned off.
+- **No accounts or tokens.** Nothing in development needs a secret.
+
+## Tests
+
+Every pull request should include a test and keep `go test ./...` green.
+
+- **Shared helpers** live in `internal/testkit`. Importing it blocks network access through the default HTTP
+  client, so a stray request fails with a clear message.
+- **Golden files** hold expected output. Compare with `testkit.Golden(t, path, got)`. After an intended output
+  change, rewrite them with `UPDATE_GOLDEN=1 go test ./...` and review the diff before you commit.
+- **Recorded data** goes in `testdata/`, never fetched in a test. Layout:
+  - `testdata/<detector>/<sample>/`: a small sample project with the files a detector reads, plus `expected.json`
+    with the findings it must produce *(coming with the first detector)*.
+  - `testdata/eol/`: recorded endoflife.date responses *(coming with the endoflife.date client)*.
+
+## Deadlines *(coming)*
+
+Every deadline stackexpiry knows about will be one small YAML file in `registry/<area>/<product>.yaml`, with no
+code change needed to add one. You will be able to add or fix one in the GitHub web editor, and CI will check it
+and tell you which field is wrong and why.
+
+The planned shape:
+
+```yaml
+product: example-api            # short, lowercase, unique in its area
+title: Example API              # how it is shown in reports
+match:                          # what a detector must find for this to apply
+  - "example-api@v1"
+entries:
+  - version: "v1"
+    date: 2027-01-31            # the day it stops working or stops being supported
+    status: retirement          # announced | deprecation | retirement | distrust
+    source: https://example.com/changelog/v1-sunset
+    fix: Move to v2. See the migration guide in the source link.
+    last_verified: 2026-12-05
+```
+
+Rules for every entry:
+
+- **The source is a primary source**: the vendor's own deprecation page, changelog or a standards body. Not a blog
+  post, not a forum answer, not a model's memory.
+- **The date is the one the source states.** If the source only gives a month or a quarter, use the first day and
+  say so in `fix`.
+- **`fix` says what to do**, in one or two short sentences.
+
+If the product fits [endoflife.date](https://endoflife.date), contribute it there instead. stackexpiry reads
+endoflife.date directly, so everyone benefits, not only stackexpiry users.
+
+## Pull requests
+
+- Keep each pull request to one change. Small pull requests get reviewed and merged faster.
+- Use prefixed commit messages: `feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `ci:`, `chore:`.
+- Keep the code minimal. If the same result works with less code, prefer less code.
+- Run `go test ./...` and the linter before you push. CI runs the same commands.
+- Every pull request needs green CI and the maintainer's approval before it can be merged. A push after the
+  approval needs a new approval.
+
+## Good first pull requests
+
+- **Tests and docs**: clearer steps, more examples, fixes to unclear wording.
+- **Deadlines** *(coming)*: add one to `registry/`, with a primary source.
+- **Detectors** *(coming)*: support a file type that is not covered yet.
+
+Issues labelled `good first issue` are a good place to start.
+
+## AI-assisted contributions
+
+AI-assisted pull requests are welcome. The bar is the same as for any other pull request: you are responsible for
+what you submit.
+
+- **Understand your diff.** If a reviewer asks why a line is there, you should be able to answer.
+- **Test it for real.** Run the scanner on a real project, not only the generated tests.
+- **Keep it scoped.** Remove unrelated reformatting and renames before you open the pull request.
+- **No invented dates.** This matters more here than anywhere else. Every date and every model ID must be checked
+  against its primary source. A wrong date is a bug that ships to every user.
+
+You do not need to label a pull request as AI-assisted. Pull requests that are clearly unreviewed output (large
+unexplained diffs, dates without sources, tests that do not run) will get change requests or be closed.
+
+## Reporting issues
+
+The most useful bug reports include the stackexpiry version (`stackexpiry --version`), the file that was scanned
+(or a minimal copy of it), what stackexpiry reported and what you expected. For a wrong date, link the source that
+shows the correct one.
