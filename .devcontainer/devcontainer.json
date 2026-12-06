@@ -1,0 +1,10 @@
+{
+  "name": "stackexpiry",
+  "image": "mcr.microsoft.com/devcontainers/go:2-1.27-trixie",
+  "postCreateCommand": "go mod download && go build ./...",
+  "customizations": {
+    "vscode": {
+      "extensions": ["golang.go"]
+    }
+  }
+}
