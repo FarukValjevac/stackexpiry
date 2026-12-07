@@ -71,6 +71,32 @@ func (pyproject) Detect(file string, data []byte) ([]Finding, error) {
 	return []Finding{f}, nil
 }
 
+// pipfile reads the Python version of a Pipenv project from Pipfile: requires.python_full_version if set, else
+// requires.python_version.
+type pipfile struct{}
+
+func (pipfile) Match(name string) bool { return name == "Pipfile" }
+
+func (pipfile) Detect(file string, data []byte) ([]Finding, error) {
+	var p struct {
+		Requires struct {
+			Full  string `toml:"python_full_version"`
+			Short string `toml:"python_version"`
+		} `toml:"requires"`
+	}
+	if err := toml.Unmarshal(data, &p); err != nil {
+		return nil, err
+	}
+	value, key := p.Requires.Full, "python_full_version"
+	if value == "" {
+		value, key = p.Requires.Short, "python_version"
+	}
+	if value == "" {
+		return nil, nil
+	}
+	return []Finding{pinnedFinding("python", value, Pinned(value), file, keyLine(data, "[requires]", key))}, nil
+}
+
 // pinnedFinding is a finding for a value that pins one version; without a version it stays unknown.
 func pinnedFinding(product, value, version, file string, line int) Finding {
 	f := Finding{Product: product, Value: value, Version: version, File: file, Line: line}
