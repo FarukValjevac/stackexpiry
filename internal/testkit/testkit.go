@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"net/http/httptest"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -90,4 +91,18 @@ func GitRepo(t testing.TB, src string) string {
 		}
 	}
 	return dir
+}
+
+// Serve returns an HTTP client whose requests h answers in-process. CI runs the tests without any network,
+// loopback included, so tests use this instead of a local server.
+func Serve(h http.Handler) *http.Client {
+	return &http.Client{Transport: handler{h}}
+}
+
+type handler struct{ h http.Handler }
+
+func (t handler) RoundTrip(r *http.Request) (*http.Response, error) {
+	rec := httptest.NewRecorder()
+	t.h.ServeHTTP(rec, r)
+	return rec.Result(), nil
 }
