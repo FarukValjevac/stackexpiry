@@ -64,6 +64,7 @@ stackexpiry scan --format sarif      # alerts for GitHub code scanning
 stackexpiry scan --format markdown   # the table as Markdown, for issues and pull requests
 stackexpiry lookup nodejs            # every release cycle of a product, with its end of life
 stackexpiry lookup python 3.11       # one release cycle
+stackexpiry deadlines crypto         # crypto deadlines, such as Chrome's P-256 distrust, with the fix
 stackexpiry help                     # all commands and flags
 stackexpiry --version                # the installed version
 ```
@@ -102,6 +103,11 @@ repository list and clones; it never writes to GitHub.
 `version`, `confidence`, `location` (`file`, `line`), `end_of_life`, `days_left`, `source`, `note` and `state`:
 `ended`, `due` (ends within the window), `later`, `no-date` or `unmatched`. New fields may appear without a new
 `schema_version`, so ignore the ones you do not know.
+
+`deadlines crypto` lists the published dates after which today's cryptography stops being acceptable: what happens
+(distrust, deprecation, disallowed), how certain the date is (final, announced, draft), what it affects, the fix and
+the source. [pq-readiness](https://github.com/FarukValjevac/pq-readiness) maintains these dates and checks which of
+your domains and code are affected; stackexpiry ships a copy of its list.
 
 In CI, `--fail` makes the job fail when something is due. For GitHub Actions, after installing stackexpiry:
 
