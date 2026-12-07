@@ -1,0 +1,9 @@
+[
+  {
+    "product": "ruby",
+    "value": "jruby-9.4.5.0",
+    "version": "",
+    "file": ".ruby-version",
+    "line": 1
+  }
+]
