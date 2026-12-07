@@ -133,7 +133,8 @@ and how to test. Most are one of these:
 AI-assisted pull requests are welcome. The bar is the same as for any other pull request: you are responsible for
 what you submit.
 
-If you work with a coding agent, give it the [agent skills](https://github.com/FarukValjevac/agent-skills) this
+If you work with a coding agent, point it to [AGENTS.md](AGENTS.md): the commands, layout and checks it must pass.
+Also give it the [agent skills](https://github.com/FarukValjevac/agent-skills) this
 project is built with:
 
 - [github-story-to-merge](https://github.com/FarukValjevac/agent-skills/tree/main/skills/github-story-to-merge):
