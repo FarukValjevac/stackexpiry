@@ -55,6 +55,40 @@ Story numbers carry a prefix across the two repositories: "SE US-16" here, "PQ U
 Several small tools find retired AI model IDs or runtime end-of-life on their own. stackexpiry puts these deadlines,
 and the crypto deadlines, on one timeline with a source for every date.
 
+## Minimum complete product (v1.0)
+
+The two tools are complete for v1.0 when a security team can run both on a schedule and get one timeline with date,
+source and fix for every finding. Everything else stays under "Later".
+
+Together:
+
+- An example workflow runs both tools on a schedule and builds the joint report. One copy, in stackexpiry's README;
+  pq-readiness's README links to it.
+- A repository has the same name in both tools (C4), settled through the INTERFACES process.
+- The same `--exclude` and the same Action input names (C7).
+- Crypto deadlines checked every month, and reports show when each was last verified (PQ US-18).
+
+stackexpiry:
+
+- Runtimes and CI runner images (done).
+- AI model IDs ([SE US-16](https://github.com/FarukValjevac/stackexpiry/issues/134)).
+- A fix line for every finding (SE US-12).
+- GitHub Action (SE US-13).
+- `--exclude`, same as pq-readiness.
+- Tested on three real public repositories, false positives noted.
+- Homebrew and `go install` (done); winget after Microsoft's approval.
+
+pq-readiness:
+
+- Domains, code, CBOM, SARIF, baseline and Action (done).
+- JSON output and many domains in one run (`--json`, `--hosts-file`) (done, v1.4.0).
+- PyPI (done, v1.4.0).
+- Homebrew (PQ US-16).
+- `--exclude` ([#129](https://github.com/FarukValjevac/pq-readiness/issues/129)).
+- Tested on three real public repositories, false positives noted.
+
+After v1.0, under "Later": cloud runtimes, API sunsets, the public report, OpenSSF Scorecard and badge.
+
 ## Stories, in order
 
 ### [US-16] AI model and CI deadlines
