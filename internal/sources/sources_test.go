@@ -38,7 +38,7 @@ func TestFetch(t *testing.T) {
 
 func TestOrgRepos(t *testing.T) {
 	var auth []string
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	h := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		auth = append(auth, r.Header.Get("Authorization"))
 		switch r.URL.Path {
 		case "/orgs/acme/repos":
@@ -55,22 +55,31 @@ func TestOrgRepos(t *testing.T) {
 		default:
 			http.NotFound(w, r)
 		}
-	}))
-	defer srv.Close()
-	GitHubAPI = srv.URL
+	})
+	// CI runs the tests without any network, loopback included, so requests are answered in-process.
+	client := &http.Client{Transport: handler{h}}
 	ctx := context.Background()
 
-	got, err := OrgRepos(ctx, srv.Client(), "acme", "secret")
+	got, err := OrgRepos(ctx, client, "acme", "secret")
 	if err != nil || !slices.Equal(got, []string{"https://github.com/acme/api.git"}) {
 		t.Errorf("org: got %q, %v", got, err)
 	}
-	if auth[0] != "Bearer secret" {
+	if len(auth) == 0 || auth[0] != "Bearer secret" {
 		t.Errorf("Authorization = %q", auth[0])
 	}
-	if got, err := OrgRepos(ctx, srv.Client(), "someone", ""); err != nil || len(got) != 1 {
+	if got, err := OrgRepos(ctx, client, "someone", ""); err != nil || len(got) != 1 {
 		t.Errorf("user: got %q, %v", got, err)
 	}
-	if _, err := OrgRepos(ctx, srv.Client(), "nobody", ""); err == nil || !strings.Contains(err.Error(), "nobody") {
+	if _, err := OrgRepos(ctx, client, "nobody", ""); err == nil || !strings.Contains(err.Error(), "nobody") {
 		t.Errorf("unknown name: err = %v", err)
 	}
+}
+
+// handler is a RoundTripper that answers every request with h, without a network.
+type handler struct{ h http.Handler }
+
+func (t handler) RoundTrip(r *http.Request) (*http.Response, error) {
+	rec := httptest.NewRecorder()
+	t.h.ServeHTTP(rec, r)
+	return rec.Result(), nil
 }
