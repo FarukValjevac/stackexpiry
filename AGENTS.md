@@ -59,6 +59,8 @@ Go downloads the toolchain pinned in `go.mod`; the linter and govulncheck are pi
 - `registry/` files are checked by `registry check` but not yet used by `scan`; that comes with the workflow detector.
 - GitHub's GraphQL API (`gh project`, `gh pr checks`) has a secondary rate limit: don't move many board items in a
   burst; `gh api` REST calls and `gh run watch` keep working when it hits.
+- Never create or push a release tag (D21): a tag publishes the release. When one is ready, ask Faruk to push it and
+  wait.
 - `main` is protected: changes go through a pull request with green `test` and `lint` checks and an approval.
 
 ## Definition of done

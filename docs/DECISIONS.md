@@ -88,3 +88,8 @@ several outside contributors are active. Reports would then go through private r
 dedicated address.
 
 **D20, 7 Dec 2026: Decisions, interfaces and the plan live in the repository.** Decided by Faruk. Anyone who works on the project should have the same context, so this file, INTERFACES.md and the implementation plan (`docs/implementation-plan.md`) are public. They hold no secrets, tokens, access details or private contact data.
+
+**D21, 7 Dec 2026: Only Faruk pushes release tags.** Decided by Faruk. A tag publishes a release (in stackexpiry,
+`release.yml` builds it with GoReleaser and publishes the Homebrew cask and the winget manifests, and a published
+version cannot be taken back), so it is never automated or left to an agent. When a release is ready, the agent asks
+Faruk to push the tag and waits.
