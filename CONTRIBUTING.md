@@ -65,10 +65,6 @@ change needed to add one. You can add or fix one in the GitHub web editor; CI ch
 is wrong and why. Locally: `go run ./cmd/stackexpiry registry check`. Scans do not use these files yet; that
 comes with the detectors for CI runners and AI models.
 
-Crypto deadlines are not kept here: [pq-readiness](https://github.com/FarukValjevac/pq-readiness) maintains them in
-its `deadlines.yaml`, and stackexpiry imports a copy with `go generate ./internal/deadlines`. Fix or add a crypto
-deadline there.
-
 The shape:
 
 ```yaml
@@ -98,6 +94,55 @@ Rules for every entry:
 
 If the product fits [endoflife.date](https://endoflife.date), contribute it there instead. stackexpiry reads
 endoflife.date directly, so everyone benefits, not only stackexpiry users.
+
+## Crypto deadlines (kept in pq-readiness)
+
+A deadline is a published date after which cryptography that is acceptable today stops being acceptable: a browser
+distrusts a key type, a standards body deprecates or disallows an algorithm. Every crypto deadline is one entry in
+pq-readiness's [`src/pq_readiness/deadlines.yaml`](https://github.com/FarukValjevac/pq-readiness/blob/main/src/pq_readiness/deadlines.yaml),
+with no code change needed to add one. Add or fix one there, in the GitHub web editor if you like; its CI checks it
+against `src/pq_readiness/deadlines.schema.json` and tells you which field is wrong.
+
+stackexpiry imports this file from the latest pq-readiness release once a month into
+`internal/deadlines/crypto.yaml`, a generated copy that is never edited by hand, so an entry added in pq-readiness
+reaches both tools.
+
+The shape of an entry:
+
+```yaml
+schema_version: 1
+deadlines:
+  - id: example-rsa-2048-ca             # kebab-case, unique, never renamed or reused
+    title: Example browser stops trusting RSA-2048 CA keys
+    date: 2028-01-01                    # the day the change takes effect
+    status: announced                   # how certain the date is: final | announced | draft
+    kind: distrust                      # what happens on the date: distrust | deprecation | disallowed
+    applies_to:                         # at least one of the two
+      certificates: {role: ca, key_types: [RSA], key_details: [2048 bits]}  # role: ca | any
+      algorithms: [RSA]                 # algorithms found in code
+    fix: Get a certificate chain without RSA-2048 CA keys before the date.
+    source: https://example.com/announcement
+    last_verified: 2026-12-07           # the day you checked the source
+```
+
+Every field is required except `key_details` and one of the two `applies_to` keys. Dates are `YYYY-MM-DD`.
+
+Rules for every entry:
+
+- **The source is a primary source**: the browser's, vendor's or standards body's own announcement. Not a blog post
+  about it, not a forum answer, not a model's memory.
+- **The date is the one the source states.** "After 2030" means 2031-01-01. If the source only gives a month or a
+  quarter, use its first day and say so in `fix`.
+- **`status` follows the source**: `draft` for a draft or a proposal, `announced` for a stated plan, `final` for a
+  published standard or a shipped change.
+- **`fix` says what to do**, in one or two short sentences.
+- **`last_verified` is the day you read the source.** When you check an entry and nothing changed, update only this
+  date. When a draft is published as final, update `status`, `source` and anything that changed.
+
+What counts as a breaking change: renaming or removing a field, changing what a field or a value means, renaming or
+reusing an `id`. It needs an issue first, because stackexpiry reads the file, and it raises `schema_version`. Removing a
+withdrawn entry needs an issue too, but no version bump. Adding an entry, fixing a date or a source, extending
+`applies_to` and adding a new optional field are not breaking changes.
 
 ## Pull requests
 
