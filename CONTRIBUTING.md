@@ -6,9 +6,8 @@ type, improving how findings are matched to products, adding an output format, o
 
 Setup should never be the hard part. There is no database, no server, no API key and no `.env` file.
 
-The project is early. Scanning runtime versions, lookups, the crypto deadlines and the joint report work; the
-registry's own deadlines are checked but not yet used by scans, which comes with detectors for CI runners and AI
-models.
+The project is early. Scanning runtime versions and GitHub runner images, lookups, the crypto deadlines and the
+joint report work; AI model IDs come next.
 
 ## Picking an issue
 

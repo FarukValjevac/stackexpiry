@@ -13,9 +13,11 @@ import (
 
 	"github.com/FarukValjevac/stackexpiry/internal/eol"
 	"github.com/FarukValjevac/stackexpiry/internal/match"
+	"github.com/FarukValjevac/stackexpiry/internal/registry"
 	"github.com/FarukValjevac/stackexpiry/internal/report"
 	"github.com/FarukValjevac/stackexpiry/internal/scan"
 	"github.com/FarukValjevac/stackexpiry/internal/sources"
+	deadlinefiles "github.com/FarukValjevac/stackexpiry/registry"
 )
 
 // scanCmd scans one or more systems and prints what they use with the end-of-life dates, soonest first.
@@ -84,10 +86,15 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 
 	c := eol.New()
 	c.Offline = *offline
+	files, problems := registry.Load(deadlinefiles.Files)
+	for _, p := range problems { // the files are checked in CI; a problem here is a build mistake
+		fmt.Fprintln(stderr, "warning: registry:", p)
+	}
+	products := match.WithRegistry(files, c)
 	var systems []report.System
 	var all []match.Result
 	for _, src := range srcs {
-		results, problems := scan.Scan(ctx, os.DirFS(src.Dir), c)
+		results, problems := scan.Scan(ctx, os.DirFS(src.Dir), products)
 		for _, p := range problems {
 			fmt.Fprintln(stderr, "warning:", src.Name+":", p)
 		}

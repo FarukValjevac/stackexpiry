@@ -1,7 +1,10 @@
-End of life  Status  Uses     Found               Where           Confidence
-2026-02-10   ended   Go 1.24  go 1.24.0           go.mod:3        range
-2026-08-19   ended   Go 1.25  toolchain go1.25.3  go.mod:5        exact
-no date yet          Go 1.27  go 1.27             tools/go.mod:3  range
+End of life  Status  Uses                                     Found               Where                       Confidence
+2025-04-15   ended   GitHub-hosted runner image ubuntu-20.04  ubuntu-20.04        .github/workflows/ci.yml:4  exact
+2026-02-10   ended   Go 1.24                                  go 1.24.0           go.mod:3                    range
+2026-08-19   ended   Go 1.25                                  toolchain go1.25.3  go.mod:5                    exact
+no date yet          GitHub-hosted runner image ubuntu-24.04  ubuntu-24.04        .github/workflows/ci.yml:8  exact
+no date yet          Go 1.27                                  go 1.27             tools/go.mod:3              range
 
 Sources:
-  Go  https://endoflife.date/go
+  GitHub-hosted runner image  https://github.com/actions/runner-images/issues/11101
+  Go                          https://endoflife.date/go

@@ -1,0 +1,42 @@
+[
+  {
+    "product": "github-runners",
+    "value": "ubuntu-20.04",
+    "version": "ubuntu-20.04",
+    "confidence": "exact",
+    "file": ".github/workflows/ci.yml",
+    "line": 8
+  },
+  {
+    "product": "github-runners",
+    "value": "windows-2022",
+    "version": "windows-2022",
+    "confidence": "exact",
+    "file": ".github/workflows/ci.yml",
+    "line": 8
+  },
+  {
+    "product": "github-runners",
+    "value": "ubuntu-22.04",
+    "version": "ubuntu-22.04",
+    "confidence": "exact",
+    "file": ".github/workflows/ci.yml",
+    "line": 13
+  },
+  {
+    "product": "github-runners",
+    "value": "ubuntu-22.04-arm",
+    "version": "ubuntu-22.04-arm",
+    "confidence": "exact",
+    "file": ".github/workflows/ci.yml",
+    "line": 17
+  },
+  {
+    "product": "github-runners",
+    "value": "macos-15-xlarge",
+    "version": "macos-15-xlarge",
+    "confidence": "exact",
+    "file": ".github/workflows/ci.yml",
+    "line": 23
+  }
+]
