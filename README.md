@@ -55,6 +55,7 @@ stackexpiry scan                     # scan the current folder
 stackexpiry scan ~/my-project        # scan another folder
 stackexpiry scan api web worker      # several folders, one timeline
 stackexpiry scan --repos repos.txt   # every folder or Git URL listed in a file, one per line
+stackexpiry scan --org my-company    # every repository of a GitHub organisation or user
 stackexpiry scan --offline .         # no network: use the end-of-life data built into stackexpiry
 stackexpiry scan --lookahead 6m      # only what ends within 6 months (default 1y; all = everything)
 stackexpiry scan --fail              # exit code 1 if something has ended or ends within the window
@@ -90,6 +91,11 @@ With several systems, `Where` starts with the system, such as `api/go.mod:3`. Gi
 (`https://`, `git@`) are cloned with `git clone --depth 1` into a temporary folder that is removed afterwards; your
 Git credentials decide which private repositories work. A system that cannot be read is reported and skipped, and
 the scan exits with code 1 at the end.
+
+`--org` lists the repositories of a GitHub organisation or user, without archived repositories and forks, and
+scans them like a `--repos` file. Without a token it sees public repositories and GitHub allows 60 requests an hour;
+set `GITHUB_TOKEN` (or `GH_TOKEN`) to a token with read access to include private ones. stackexpiry only reads the
+repository list and clones; it never writes to GitHub.
 
 `--format json` writes every result, not only the window, with `schema_version`, `tool`, `version`, `generated`,
 `lookahead_until` and `items`. Each item has `system` (the folder or URL as given), `product`, `label`, `cycle`, `value`,

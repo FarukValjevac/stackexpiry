@@ -111,10 +111,10 @@ func daysLeft(d eol.Date, now time.Time) *int {
 }
 
 // Where names a file inside a system: the system and the file joined with a slash. URLs are joined as they are,
-// because cleaning would turn file:///x into file:/x.
+// because cleaning would turn file:///x into file:/x, and lose a trailing .git, so they read like the repository.
 func Where(system, file string) string {
 	if strings.Contains(system, "://") || strings.HasPrefix(system, "git@") {
-		return strings.TrimSuffix(system, "/") + "/" + file
+		return strings.TrimSuffix(strings.TrimSuffix(system, "/"), ".git") + "/" + file
 	}
 	return path.Join(filepath.ToSlash(system), file)
 }

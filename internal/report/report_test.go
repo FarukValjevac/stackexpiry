@@ -80,3 +80,16 @@ func TestState(t *testing.T) {
 		}
 	}
 }
+
+func TestWhere(t *testing.T) {
+	for _, tt := range [][3]string{
+		{"services/api", "go.mod", "services/api/go.mod"},
+		{"./api/", "go.mod", "api/go.mod"},
+		{"https://github.com/o/r.git", "go.mod", "https://github.com/o/r/go.mod"},
+		{"file:///tmp/r/", "a/go.mod", "file:///tmp/r/a/go.mod"},
+	} {
+		if got := Where(tt[0], tt[1]); got != tt[2] {
+			t.Errorf("Where(%q, %q) = %q, want %q", tt[0], tt[1], got, tt[2])
+		}
+	}
+}
