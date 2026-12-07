@@ -54,7 +54,7 @@ Go downloads the toolchain pinned in `go.mod`; the linter and govulncheck are pi
 
 - `go.mod requires go >= ...`: the environment sets `GOTOOLCHAIN=local`; run `export GOTOOLCHAIN=auto`.
 - CI runs the tests with the network switched off; a test that passes locally online can fail there.
-- `registry check` prints `0 deadline files OK` while `registry/` holds only its README; that is expected.
+- `registry/` files are checked by `registry check` but not yet used by `scan`; that comes with the workflow detector.
 - `main` is protected: changes go through a pull request with green `test` and `lint` checks and an approval.
 
 ## Definition of done
