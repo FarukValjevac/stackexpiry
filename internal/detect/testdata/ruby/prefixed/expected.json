@@ -1,0 +1,10 @@
+[
+  {
+    "product": "ruby",
+    "value": "ruby-3.2.2",
+    "version": "3.2.2",
+    "confidence": "exact",
+    "file": ".ruby-version",
+    "line": 1
+  }
+]
