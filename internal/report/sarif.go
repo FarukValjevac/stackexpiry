@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"path"
 	"path/filepath"
 	"time"
 )
@@ -97,7 +96,7 @@ func SARIF(w io.Writer, systems []System, until, now time.Time, version string) 
 			}
 			loc := sarifPhysical{ArtifactLocation: sarifArtifact{URI: r.File}}
 			if s.Name != "" && s.Name != "." && !filepath.IsAbs(s.Name) {
-				loc.ArtifactLocation.URI = path.Join(filepath.ToSlash(s.Name), r.File)
+				loc.ArtifactLocation.URI = Where(s.Name, r.File)
 			}
 			if r.Line > 0 {
 				loc.Region = &sarifRegion{StartLine: r.Line}

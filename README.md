@@ -53,6 +53,8 @@ Basic commands:
 ```bash
 stackexpiry scan                     # scan the current folder
 stackexpiry scan ~/my-project        # scan another folder
+stackexpiry scan api web worker      # several folders, one timeline
+stackexpiry scan --repos repos.txt   # every folder or Git URL listed in a file, one per line
 stackexpiry scan --offline .         # no network: use the end-of-life data built into stackexpiry
 stackexpiry scan --lookahead 6m      # only what ends within 6 months (default 1y; all = everything)
 stackexpiry scan --fail              # exit code 1 if something has ended or ends within the window
@@ -84,8 +86,13 @@ window) and counts the rest in the last line; `no date yet` means the vendor has
 (`go 1.24.0` in `go.mod` is a minimum); `exact` means the file pins one. A version that matches no release cycle is
 listed as `unknown` with the reason.
 
+With several systems, `Where` starts with the system, such as `api/go.mod:3`. Git URLs in a `--repos` file
+(`https://`, `git@`) are cloned with `git clone --depth 1` into a temporary folder that is removed afterwards; your
+Git credentials decide which private repositories work. A system that cannot be read is reported and skipped, and
+the scan exits with code 1 at the end.
+
 `--format json` writes every result, not only the window, with `schema_version`, `tool`, `version`, `generated`,
-`lookahead_until` and `items`. Each item has `system` (the scanned folder), `product`, `label`, `cycle`, `value`,
+`lookahead_until` and `items`. Each item has `system` (the folder or URL as given), `product`, `label`, `cycle`, `value`,
 `version`, `confidence`, `location` (`file`, `line`), `end_of_life`, `days_left`, `source`, `note` and `state`:
 `ended`, `due` (ends within the window), `later`, `no-date` or `unmatched`. New fields may appear without a new
 `schema_version`, so ignore the ones you do not know.
@@ -106,7 +113,7 @@ within the window):
     sarif_file: stackexpiry.sarif
 ```
 
-Exit codes: `0` done, `1` something has ended or ends within the window (only with `--fail`) or a folder could not
+Exit codes: `0` done, `1` something has ended or ends within the window (only with `--fail`) or a system could not
 be read, `2` wrong usage.
 
 Supported files:

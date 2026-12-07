@@ -2,6 +2,8 @@ package cli
 
 import (
 	"bytes"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -21,7 +23,8 @@ func TestRun(t *testing.T) {
 		{"version", []string{"--version"}, 0, "stackexpiry dev\n", ""},
 		{"help", []string{"--help"}, 0, "Usage:", ""},
 		{"scan without findings", []string{"scan", "--offline"}, 0, "No runtime versions found.", ""},
-		{"scan with two paths", []string{"scan", "a", "b"}, 2, "", "Usage:"},
+		{"scan with two missing folders", []string{"scan", "a", "b"}, 1, "", "no folder at b"},
+		{"scan with a missing repos file", []string{"scan", "--repos", "testdata/nothing-here"}, 1, "", "nothing-here"},
 		{"scan missing folder", []string{"scan", "testdata/nothing-here"}, 1, "", "no folder at testdata/nothing-here"},
 		{"no command", nil, 2, "", "Usage:"},
 		{"unknown command", []string{"frobnicate"}, 2, "", `unknown command "frobnicate"`},
@@ -86,6 +89,8 @@ func TestScanGolden(t *testing.T) {
 		{"json", "scan-project.json.golden", []string{"--format", "json", "testdata/scan-project"}, 0},
 		{"sarif", "scan-project.sarif.golden", []string{"--format", "sarif", "testdata/scan-project"}, 0},
 		{"markdown", "scan-project.md.golden", []string{"--format", "markdown", "testdata/scan-project"}, 0},
+		{"two systems", "scan-two.golden", []string{"testdata/scan-project", "testdata/scan-later"}, 0},
+		{"two systems json", "scan-two.json.golden", []string{"--format", "json", "testdata/scan-project", "testdata/scan-later"}, 0},
 		{"json fails like text", "scan-project.json.golden", []string{"--format", "json", "--fail", "testdata/scan-project"}, 1},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
@@ -110,5 +115,25 @@ func TestScanBadLookahead(t *testing.T) {
 	var stdout, stderr bytes.Buffer
 	if code := Run([]string{"scan", "--lookahead", "soon", "."}, &stdout, &stderr); code != 2 || !strings.Contains(stderr.String(), "--lookahead") {
 		t.Errorf("exit code %d, stderr %q; want 2 and a --lookahead message", code, stderr.String())
+	}
+}
+
+func TestScanRepos(t *testing.T) {
+	now = func() time.Time { return time.Date(2026, 12, 6, 12, 0, 0, 0, time.UTC) }
+	repo := testkit.GitRepo(t, "testdata/scan-project")
+	list := filepath.Join(t.TempDir(), "repos.txt")
+	content := "# our systems\n\nfile://" + filepath.ToSlash(repo) + "\ntestdata/scan-later\nfile:///nothing-here\n"
+	if err := os.WriteFile(list, []byte(content), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	var stdout, stderr bytes.Buffer
+	code := Run([]string{"scan", "--offline", "--lookahead", "all", "--repos", list}, &stdout, &stderr)
+	if code != 1 || !strings.Contains(stderr.String(), "cannot clone file:///nothing-here") {
+		t.Errorf("exit code %d, stderr %q: want 1 and the failed clone named", code, stderr.String())
+	}
+	for _, want := range []string{"file://" + filepath.ToSlash(repo) + "/go.mod:3", "testdata/scan-later/"} {
+		if !strings.Contains(stdout.String(), want) {
+			t.Errorf("stdout lacks %q:\n%s", want, stdout.String())
+		}
 	}
 }

@@ -13,9 +13,10 @@ import (
 	"github.com/FarukValjevac/stackexpiry/internal/match"
 	"github.com/FarukValjevac/stackexpiry/internal/report"
 	"github.com/FarukValjevac/stackexpiry/internal/scan"
+	"github.com/FarukValjevac/stackexpiry/internal/sources"
 )
 
-// scanCmd scans a project folder and prints what it uses with the end-of-life dates, soonest first.
+// scanCmd scans one or more systems and prints what they use with the end-of-life dates, soonest first.
 func scanCmd(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("scan", flag.ContinueOnError)
 	fs.SetOutput(stderr)
@@ -23,7 +24,8 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 	lookahead := fs.String("lookahead", "1y", "list what ends within this window: 30d, 8w, 6m, 1y or all")
 	fail := fs.Bool("fail", false, "exit with code 1 when something has ended or ends within the window")
 	format := fs.String("format", "text", "output format: text, json, sarif or markdown")
-	if err := fs.Parse(args); err != nil || fs.NArg() > 1 {
+	repos := fs.String("repos", "", "file with one folder or Git URL per line to scan as well")
+	if err := fs.Parse(args); err != nil {
 		fmt.Fprint(stderr, usage)
 		return 2
 	}
@@ -36,25 +38,56 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintf(stderr, "--format must be text, json, sarif or markdown, not %q\n", *format)
 		return 2
 	}
-	dir := "."
-	if fs.NArg() == 1 {
-		dir = fs.Arg(0)
+	entries := fs.Args()
+	if *repos != "" {
+		listed, err := readList(*repos)
+		if err != nil {
+			fmt.Fprintln(stderr, err)
+			return 1
+		}
+		entries = append(entries, listed...)
 	}
-	if info, err := os.Stat(dir); err != nil || !info.IsDir() {
-		fmt.Fprintf(stderr, "no folder at %s\n", dir)
+	if len(entries) == 0 {
+		entries = []string{"."}
+	}
+
+	ctx := context.Background()
+	tmp, err := os.MkdirTemp("", "stackexpiry-")
+	if err != nil {
+		fmt.Fprintln(stderr, err)
 		return 1
 	}
+	defer func() { _ = os.RemoveAll(tmp) }()
+	srcs, errs := sources.Fetch(ctx, entries, tmp)
+	for _, e := range errs {
+		fmt.Fprintln(stderr, "warning:", e)
+	}
+	if len(srcs) == 0 {
+		return 1
+	}
+
 	c := eol.New()
 	c.Offline = *offline
-	results, problems := scan.Scan(context.Background(), os.DirFS(dir), c)
-	for _, p := range problems {
-		fmt.Fprintln(stderr, "warning:", p)
+	var systems []report.System
+	var all []match.Result
+	for _, src := range srcs {
+		results, problems := scan.Scan(ctx, os.DirFS(src.Dir), c)
+		for _, p := range problems {
+			fmt.Fprintln(stderr, "warning:", src.Name+":", p)
+		}
+		systems = append(systems, report.System{Name: src.Name, Results: results})
+		for _, r := range results {
+			if len(srcs) > 1 {
+				r.File = report.Where(src.Name, r.File)
+			}
+			all = append(all, r)
+		}
 	}
-	shown, later := results, []match.Result(nil)
+	scan.Sort(all)
+	shown, later := all, []match.Result(nil)
 	if !until.IsZero() {
-		shown, later = report.Window(results, until)
+		shown, later = report.Window(all, until)
 	}
-	systems := []report.System{{Name: dir, Results: results}}
 	switch *format {
 	case "json":
 		err = report.JSON(stdout, systems, until, now(), currentVersion())
@@ -69,10 +102,20 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintln(stderr, err)
 		return 1
 	}
-	if *fail && report.Due(shown) {
+	if len(errs) > 0 || *fail && report.Due(shown) {
 		return 1
 	}
 	return 0
+}
+
+// readList reads the --repos file.
+func readList(name string) ([]string, error) {
+	f, err := os.Open(name) //nolint:gosec // the user names the file to read
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = f.Close() }() // read only
+	return sources.ReadList(f)
 }
 
 // write prints the rows in the window, then one line for the rest.

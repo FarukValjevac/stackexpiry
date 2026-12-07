@@ -1,0 +1,8 @@
+End of life  Status  Uses     Found               Where                           Confidence
+2026-02-10   ended   Go 1.24  go 1.24.0           testdata/scan-project/go.mod:3  range
+2026-08-19   ended   Go 1.25  toolchain go1.25.3  testdata/scan-project/go.mod:5  exact
+
+Sources:
+  Go  https://endoflife.date/go
+
+2 more versions end after 2027-12-06 or have no date yet; --lookahead all lists them.

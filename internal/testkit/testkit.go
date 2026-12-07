@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -67,4 +68,26 @@ func diff(want, got string) string {
 		}
 	}
 	return ""
+}
+
+// GitRepo copies the folder src into a new Git repository with one commit and returns its path. It needs git and
+// no network, so tests can clone it with a file:// URL.
+func GitRepo(t testing.TB, src string) string {
+	t.Helper()
+	dir := t.TempDir()
+	if err := os.CopyFS(dir, os.DirFS(src)); err != nil {
+		t.Fatal(err)
+	}
+	for _, args := range [][]string{
+		{"init", "--quiet"},
+		{"add", "."},
+		{"-c", "user.name=test", "-c", "user.email=test@example.com", "commit", "--quiet", "-m", "test"},
+	} {
+		cmd := exec.Command("git", args...) //nolint:gosec // fixed arguments in a test helper
+		cmd.Dir = dir
+		if out, err := cmd.CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v\n%s", args, err, out)
+		}
+	}
+	return dir
 }

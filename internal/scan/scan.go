@@ -16,6 +16,12 @@ import (
 func Scan(ctx context.Context, fsys fs.FS, products match.Products) ([]match.Result, []error) {
 	findings, problems := detect.Find(fsys)
 	results := match.Match(ctx, products, findings)
+	Sort(results)
+	return results, problems
+}
+
+// Sort orders results soonest end of life first, results without a date last, then by file and line.
+func Sort(results []match.Result) {
 	slices.SortStableFunc(results, func(a, b match.Result) int {
 		if a.EOL.IsZero() != b.EOL.IsZero() {
 			if a.EOL.IsZero() {
@@ -25,5 +31,4 @@ func Scan(ctx context.Context, fsys fs.FS, products match.Products) ([]match.Res
 		}
 		return cmp.Or(a.EOL.Compare(b.EOL.Time), cmp.Compare(a.File, b.File), cmp.Compare(a.Line, b.Line))
 	})
-	return results, problems
 }
