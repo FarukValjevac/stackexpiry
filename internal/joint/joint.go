@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/FarukValjevac/stackexpiry/internal/deadlines"
@@ -50,7 +51,8 @@ type pqItem struct {
 	System      string    `json:"system"`
 	Check       string    `json:"check"`
 	Severity    string    `json:"severity"`
-	Algorithm   string    `json:"algorithm"`
+	Algorithm   *string   `json:"algorithm"`
+	Component   *string   `json:"component"` // the library, runtime or key, such as "jsonwebtoken 9.0.2"
 	Location    *location `json:"location"`
 	DeadlineIDs []string  `json:"deadline_ids"`
 	Fix         *string   `json:"fix"`
@@ -158,16 +160,24 @@ func Build(inputs []Input, crypto []deadlines.Deadline, now time.Time) Report {
 			}, Hit{System: it.System, What: it.Value, Where: fmt.Sprintf("%s:%d", it.Location.File, it.Location.Line)})
 		}
 		for _, it := range in.PQ {
-			if it.Status != "needs-action" {
-				continue
+			needsAction := it.Status == "needs-action"
+			if needsAction {
+				sys(it.System).Crypto++
 			}
-			sys(it.System).Crypto++
-			h := Hit{System: it.System, What: it.Algorithm + " (" + it.Check + ")"}
+			what := strings.TrimSpace(deref(it.Component) + " " + deref(it.Algorithm)) // "certificate ECDSA P-256"
+			h := Hit{System: it.System, What: cmp.Or(what, "?") + " (" + it.Check + ")"}
 			if it.Location != nil {
-				h.Where = fmt.Sprintf("%s:%d", it.Location.File, it.Location.Line)
+				h.Where = it.Location.File
+				if it.Location.Line > 0 {
+					h.Where += fmt.Sprintf(":%d", it.Location.Line)
+				}
 			}
+			// Everything a deadline applies to goes on the timeline, even when it is fine today; without a
+			// deadline, only what needs action is listed, as due now.
 			if len(it.DeadlineIDs) == 0 {
-				r.Now = append(r.Now, Now{Hit: h, Severity: it.Severity, Fix: deref(it.Fix)})
+				if needsAction {
+					r.Now = append(r.Now, Now{Hit: h, Severity: it.Severity, Fix: deref(it.Fix)})
+				}
 				continue
 			}
 			for _, id := range it.DeadlineIDs {

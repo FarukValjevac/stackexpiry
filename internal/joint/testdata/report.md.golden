@@ -35,21 +35,23 @@ Source: <https://endoflife.date/go>
 
 ### 2027-03-15: Chrome stops trusting certificate authority keys on ECDSA P-256
 
-Distrust (announced), in 99 days, 1 place.
+Distrust (announced), in 99 days, 2 places.
 
 Fix: Get a certificate whose chain has no CA key on P-256 before the date; ask your certificate authority, hosting or CDN provider.  
 Source: <https://blog.google/security/keeping-https-connections-safe-in-chrome/>
 
 - www.example.com:443: ECDSA P-256 (certificate-chain)
+- testdata/scan-project: certificate ECDSA P-256 (key-file) `certs/ca.pem`
 
 ### 2031-01-01: NIST deprecates 112-bit RSA and elliptic-curve keys (RSA-2048, P-256)
 
-Deprecation (draft), in 1487 days, 1 place.
+Deprecation (draft), in 1487 days, 2 places.
 
 Fix: Plan the move to ML-KEM and ML-DSA; use larger classical keys only as a stopgap.  
 Source: <https://csrc.nist.gov/pubs/ir/8547/ipd>
 
 - www.example.com:443: ECDSA P-256 (certificate-chain)
+- testdata/scan-project: jsonwebtoken 9.0.2 (library) `package-lock.json`
 
 ## Deadlines missing from stackexpiry's copy
 
@@ -61,5 +63,5 @@ pq-readiness names deadlines this stackexpiry does not know yet. Update stackexp
 
 | System | Ended | Upcoming end of life | Crypto findings needing action |
 | --- | --- | --- | --- |
-| testdata/scan-project | 2 | 0 | 1 |
+| testdata/scan-project | 2 | 0 | 2 |
 | www.example.com:443 | 0 | 0 | 2 |
