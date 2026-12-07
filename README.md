@@ -57,6 +57,8 @@ stackexpiry scan --offline .         # no network: use the end-of-life data buil
 stackexpiry scan --lookahead 6m      # only what ends within 6 months (default 1y; all = everything)
 stackexpiry scan --fail              # exit code 1 if something has ended or ends within the window
 stackexpiry scan --format json       # every result as JSON, for other tools
+stackexpiry scan --format sarif      # alerts for GitHub code scanning
+stackexpiry scan --format markdown   # the table as Markdown, for issues and pull requests
 stackexpiry lookup nodejs            # every release cycle of a product, with its end of life
 stackexpiry lookup python 3.11       # one release cycle
 stackexpiry help                     # all commands and flags
@@ -93,6 +95,19 @@ In CI, `--fail` makes the job fail when something is due. For GitHub Actions, af
 ```yaml
 - run: stackexpiry scan --fail --lookahead 90d
 ```
+
+To see the results as code scanning alerts (an error per version that has ended, a warning per version that ends
+within the window):
+
+```yaml
+- run: stackexpiry scan --format sarif > stackexpiry.sarif
+- uses: github/codeql-action/upload-sarif@v4
+  with:
+    sarif_file: stackexpiry.sarif
+```
+
+Exit codes: `0` done, `1` something has ended or ends within the window (only with `--fail`) or a folder could not
+be read, `2` wrong usage.
 
 Supported files:
 

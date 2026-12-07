@@ -84,6 +84,8 @@ func TestScanGolden(t *testing.T) {
 		{"fail on ended versions", "scan-project.golden", []string{"--fail", "testdata/scan-project"}, 1},
 		{"nothing due", "scan-later.golden", []string{"--fail", "testdata/scan-later"}, 0},
 		{"json", "scan-project.json.golden", []string{"--format", "json", "testdata/scan-project"}, 0},
+		{"sarif", "scan-project.sarif.golden", []string{"--format", "sarif", "testdata/scan-project"}, 0},
+		{"markdown", "scan-project.md.golden", []string{"--format", "markdown", "testdata/scan-project"}, 0},
 		{"json fails like text", "scan-project.json.golden", []string{"--format", "json", "--fail", "testdata/scan-project"}, 1},
 	} {
 		t.Run(tt.name, func(t *testing.T) {

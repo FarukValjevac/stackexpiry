@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "stackexpiry",
+          "version": "dev",
+          "informationUri": "https://github.com/FarukValjevac/stackexpiry",
+          "rules": [
+            {
+              "id": "end-of-life/go",
+              "shortDescription": {
+                "text": "Go version at or near end of life"
+              },
+              "helpUri": "https://endoflife.date/go"
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "end-of-life/go",
+          "level": "error",
+          "message": {
+            "text": "Go 1.24 reached end of life on 2026-02-10 (go 1.24.0). Source: https://endoflife.date/go"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/scan-project/go.mod"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "end-of-life/go",
+          "level": "error",
+          "message": {
+            "text": "Go 1.25 reached end of life on 2026-08-19 (toolchain go1.25.3). Source: https://endoflife.date/go"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/scan-project/go.mod"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
