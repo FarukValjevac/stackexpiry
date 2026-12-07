@@ -15,8 +15,9 @@ var Version = "dev"
 var now = time.Now
 
 const usage = `Usage:
-  stackexpiry scan [--offline] [--lookahead 1y] [--fail] [--format text] [path]
-      List what the project at path (default: .) uses that ends within the window.
+  stackexpiry scan [--offline] [--lookahead 1y] [--fail] [--format text] [--repos FILE] [path...]
+      List what the projects at the paths (default: .) use that ends within the window, in one timeline.
+      --repos      file with one folder or Git URL per line; URLs are cloned shallow and removed afterwards
       --lookahead  30d, 8w, 6m, 1y (default) or all
       --fail       exit with code 1 if something has ended or ends within the window
       --format     text (default), markdown, json (every result with its state, for other tools)
