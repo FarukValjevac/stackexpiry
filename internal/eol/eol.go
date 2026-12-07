@@ -23,6 +23,7 @@ type Product struct {
 	Aliases  []string  `json:"aliases,omitempty"`
 	Link     string    `json:"link"` // the endoflife.date page: the source of every date below
 	Releases []Release `json:"releases"`
+	Partial  bool      `json:"-"` // lists only cycles with an announced date: any other has no date yet (registry)
 }
 
 // Release is one release cycle of a product, such as Node.js 18. A zero Date means the source gives no date.
@@ -33,6 +34,7 @@ type Release struct {
 	EOAS        Date   `json:"eoasFrom"` // end of active support
 	EOL         Date   `json:"eolFrom"`  // end of life: no more security fixes
 	Latest      string `json:"latest,omitempty"`
+	Source      string `json:"-"` // where this release's date comes from, when not the product's Link (registry)
 }
 
 // Release returns the release cycle with the given name.

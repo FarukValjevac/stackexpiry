@@ -1,0 +1,37 @@
+package match
+
+import (
+	"context"
+	"testing"
+
+	"github.com/FarukValjevac/stackexpiry/internal/detect"
+	"github.com/FarukValjevac/stackexpiry/internal/registry"
+	deadlinefiles "github.com/FarukValjevac/stackexpiry/registry"
+)
+
+// TestWithRegistry uses the deadline files built into stackexpiry, so it also checks that they load.
+func TestWithRegistry(t *testing.T) {
+	files, problems := registry.Load(deadlinefiles.Files)
+	if len(problems) > 0 || len(files) == 0 {
+		t.Fatalf("built-in registry: %d files, problems %v", len(files), problems)
+	}
+	results := Match(context.Background(), WithRegistry(files, &products{}), []detect.Finding{
+		{Product: "github-runners", Value: "ubuntu-20.04", Version: "ubuntu-20.04", Confidence: detect.Exact},
+		{Product: "github-runners", Value: "ubuntu-24.04", Version: "ubuntu-24.04", Confidence: detect.Exact},
+		{Product: "python", Value: "3.13", Version: "3.13", Confidence: detect.Exact},
+	})
+	want := []struct{ cycle, eol, source string }{
+		{"ubuntu-20.04", "2025-04-15", "https://github.com/actions/runner-images/issues/11101"},
+		{"ubuntu-24.04", "unknown", ""}, // no retirement announced: no date yet, not an error
+		{"3.13", "2029-10-31", "https://endoflife.date/python"},
+	}
+	for i, w := range want {
+		r := results[i]
+		if r.Cycle != w.cycle || r.EOL.String() != w.eol || r.Source != w.source || r.Note != "" {
+			t.Errorf("result %d = cycle %q, EOL %s, source %q, note %q; want %+v", i, r.Cycle, r.EOL, r.Source, r.Note, w)
+		}
+	}
+	if results[0].Label != "GitHub-hosted runner image" {
+		t.Errorf("label = %q", results[0].Label)
+	}
+}

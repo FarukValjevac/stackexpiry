@@ -3,6 +3,7 @@
 package match
 
 import (
+	"cmp"
 	"context"
 	"strings"
 
@@ -49,9 +50,14 @@ func Match(ctx context.Context, products Products, findings []detect.Finding) []
 			r.Note = "names no version"
 		default:
 			r.Label, r.Source = p.Label, p.Link
-			if rel, ok := Cycle(p, f.Version); ok {
+			rel, ok := Cycle(p, f.Version)
+			switch {
+			case ok:
 				r.Cycle, r.EOL = rel.Name, rel.EOL
-			} else {
+				r.Source = cmp.Or(rel.Source, r.Source)
+			case p.Partial:
+				r.Cycle = f.Version // no end announced for it
+			default:
 				r.Note = "no " + p.Label + " release cycle matches " + f.Version
 			}
 		}

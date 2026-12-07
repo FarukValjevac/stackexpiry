@@ -1,0 +1,37 @@
+name: ci
+on: [push]
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-20.04, windows-2022, macos-latest]
+        go: ["1.24"]
+    steps:
+      - run: go test ./...
+  lint:
+    runs-on: ubuntu-22.04
+    steps:
+      - run: echo lint
+  arm:
+    runs-on: [ubuntu-22.04-arm]
+    steps:
+      - run: echo arm
+  big:
+    runs-on:
+      group: larger
+      labels: macos-15-xlarge
+    steps:
+      - run: echo big
+  own:
+    runs-on: [self-hosted, linux]
+    steps:
+      - run: echo own
+  latest:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo latest
+  unknown:
+    runs-on: ${{ inputs.runner }}
+    steps:
+      - run: echo unknown

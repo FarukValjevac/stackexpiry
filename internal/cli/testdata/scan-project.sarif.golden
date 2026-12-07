@@ -10,6 +10,13 @@
           "informationUri": "https://github.com/FarukValjevac/stackexpiry",
           "rules": [
             {
+              "id": "end-of-life/github-runners",
+              "shortDescription": {
+                "text": "GitHub-hosted runner image version at or near end of life"
+              },
+              "helpUri": "https://github.com/actions/runner-images/issues/11101"
+            },
+            {
               "id": "end-of-life/go",
               "shortDescription": {
                 "text": "Go version at or near end of life"
@@ -20,6 +27,25 @@
         }
       },
       "results": [
+        {
+          "ruleId": "end-of-life/github-runners",
+          "level": "error",
+          "message": {
+            "text": "GitHub-hosted runner image ubuntu-20.04 reached end of life on 2025-04-15 (ubuntu-20.04). Source: https://github.com/actions/runner-images/issues/11101"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/scan-project/.github/workflows/ci.yml"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
         {
           "ruleId": "end-of-life/go",
           "level": "error",

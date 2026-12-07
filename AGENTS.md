@@ -35,7 +35,8 @@ Go downloads the toolchain pinned in `go.mod`; the linter and govulncheck are pi
 - `internal/report/`: output for people, and the lookahead window.
 - `internal/registry/`: loads and validates `registry/<area>/<product>.yaml`; unknown fields are errors.
 - `internal/testkit/`: shared test helpers; importing it blocks the network.
-- `registry/`: deadline files that endoflife.date does not cover.
+- `registry/`: deadline files that endoflife.date does not cover, built into the binary; `match` looks them up
+  before endoflife.date.
 
 ## Conventions
 
@@ -56,7 +57,8 @@ Go downloads the toolchain pinned in `go.mod`; the linter and govulncheck are pi
 
 - `go.mod requires go >= ...`: the environment sets `GOTOOLCHAIN=local`; run `export GOTOOLCHAIN=auto`.
 - CI runs the tests with the network switched off; a test that passes locally online can fail there.
-- `registry/` files are checked by `registry check` but not yet used by `scan`; that comes with the workflow detector.
+- `registry/` files are built into the binary (`registry/registry.go`, `go:embed`): a new area folder is picked up
+  only by `*/*.yaml`, so keep files at `registry/<area>/<product>.yaml`.
 - GitHub's GraphQL API (`gh project`, `gh pr checks`) has a secondary rate limit: don't move many board items in a
   burst; `gh api` REST calls and `gh run watch` keep working when it hits.
 - `main` is protected: changes go through a pull request with green `test` and `lint` checks and an approval.
