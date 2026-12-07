@@ -1,0 +1,10 @@
+[
+  {
+    "product": "python",
+    "value": "3.11",
+    "version": "3.11",
+    "confidence": "exact",
+    "file": "Pipfile",
+    "line": 9
+  }
+]
