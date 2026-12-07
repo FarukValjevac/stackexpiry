@@ -1,0 +1,24 @@
+[
+  {
+    "product": "terraform",
+    "value": "latest",
+    "version": "",
+    "file": "latest/.terraform-version",
+    "line": 1
+  },
+  {
+    "product": "terraform",
+    "value": "min-required",
+    "version": "",
+    "file": "min-required/.terraform-version",
+    "line": 1
+  },
+  {
+    "product": "terraform",
+    "value": "1.9.5",
+    "version": "1.9.5",
+    "confidence": "exact",
+    "file": "pinned/.terraform-version",
+    "line": 3
+  }
+]

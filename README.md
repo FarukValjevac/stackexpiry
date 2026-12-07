@@ -90,6 +90,7 @@ Supported files:
 | Go | `go.mod` (`go` line as a minimum, `toolchain` line as exact) |
 | Node.js | `.nvmrc`, `.node-version` (exact), `package.json` `engines.node` (range: `>=18`, `^20.1`, `18.x \|\| 20.x`) |
 | Python | `.python-version`, `runtime.txt` (exact), `pyproject.toml` `requires-python` or Poetry's `python` (range: `>=3.10,<4`, `^3.9`, `~=3.11`) |
+| Terraform | `.terraform-version` (exact when pinned; selectors like `latest` and `min-required` leave the version unknown) |
 
 Folders with other people's code are skipped: `node_modules`, `vendor`, `.git`, virtualenvs and `testdata`.
 
