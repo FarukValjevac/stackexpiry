@@ -1,0 +1,5 @@
+# Crypto deadlines imported from pq-readiness (https://github.com/FarukValjevac/pq-readiness), which maintains them.
+# Do not edit: go generate ./internal/deadlines writes this file from the latest pq-readiness release.
+# source: none yet
+schema_version: 1
+deadlines: []

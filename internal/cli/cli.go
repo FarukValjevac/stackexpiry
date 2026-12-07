@@ -29,6 +29,10 @@ const usage = `Usage:
   stackexpiry lookup [--offline] <product> [cycle]
       Show end-of-life dates from endoflife.date.
 
+  stackexpiry deadlines [--lookahead all] crypto
+      Crypto deadlines (Chrome's P-256 distrust, NIST IR 8547) with what they affect and the fix,
+      maintained by pq-readiness, which checks which of your systems are affected.
+
   stackexpiry registry check [dir]
       Validate the deadline files (default: registry).
 
@@ -61,6 +65,8 @@ func Run(args []string, stdout, stderr io.Writer) int {
 		return registryCheck(dir, stdout, stderr)
 	case "lookup":
 		return lookup(args[1:], stdout, stderr)
+	case "deadlines":
+		return deadlinesCmd(args[1:], stdout, stderr)
 	case "scan":
 		return scanCmd(args[1:], stdout, stderr)
 	}

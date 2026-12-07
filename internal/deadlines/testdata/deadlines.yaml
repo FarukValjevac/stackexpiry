@@ -1,0 +1,25 @@
+# Recorded in the format agreed with pq-readiness, for tests only.
+schema_version: 1
+future_field: ignored
+deadlines:
+  - id: nist-ir-8547-deprecated
+    title: NIST deprecates 112-bit RSA and elliptic-curve keys (RSA-2048, P-256)
+    date: 2031-01-01
+    status: draft
+    kind: deprecation
+    applies_to:
+      certificates: {role: any, key_types: [RSA, ECDSA], key_details: [2048 bits, P-256]}
+    fix: Plan the move to ML-KEM and ML-DSA; use larger classical keys only as a stopgap.
+    source: https://csrc.nist.gov/pubs/ir/8547/ipd
+    last_verified: 2026-12-07
+  - id: chrome-p256-ca
+    title: Chrome stops trusting certificate authority keys on ECDSA P-256
+    date: 2027-03-15
+    status: announced
+    kind: distrust
+    new_optional_field: also ignored
+    applies_to:
+      certificates: {role: ca, key_types: [ECDSA], key_details: [P-256]}
+    fix: Get a certificate whose chain has no CA key on P-256 before the date; ask your certificate authority, hosting or CDN provider.
+    source: https://blog.google/security/keeping-https-connections-safe-in-chrome/
+    last_verified: 2026-12-07

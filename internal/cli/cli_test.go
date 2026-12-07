@@ -8,6 +8,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/FarukValjevac/stackexpiry/internal/deadlines"
 	"github.com/FarukValjevac/stackexpiry/internal/testkit"
 )
 
@@ -135,5 +136,30 @@ func TestScanRepos(t *testing.T) {
 		if !strings.Contains(stdout.String(), want) {
 			t.Errorf("stdout lacks %q:\n%s", want, stdout.String())
 		}
+	}
+}
+
+func TestDeadlinesCrypto(t *testing.T) {
+	now = func() time.Time { return time.Date(2026, 12, 6, 12, 0, 0, 0, time.UTC) }
+	data, err := os.ReadFile("../deadlines/testdata/deadlines.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	saved := cryptoDeadlines
+	defer func() { cryptoDeadlines = saved }()
+	cryptoDeadlines = func() ([]deadlines.Deadline, string, error) {
+		ds, err := deadlines.Parse(data)
+		return ds, "v9.9.9", err
+	}
+	for _, tt := range []struct{ golden, lookahead string }{{"deadlines-crypto.golden", "all"}, {"deadlines-crypto-1y.golden", "1y"}} {
+		var stdout, stderr bytes.Buffer
+		if code := Run([]string{"deadlines", "--lookahead", tt.lookahead, "crypto"}, &stdout, &stderr); code != 0 {
+			t.Fatalf("exit code %d: %s", code, stderr.String())
+		}
+		testkit.Golden(t, "testdata/"+tt.golden, stdout.Bytes())
+	}
+	var stdout, stderr bytes.Buffer
+	if code := Run([]string{"deadlines", "ai"}, &stdout, &stderr); code != 2 {
+		t.Errorf("unknown area: exit code %d, want 2", code)
 	}
 }
