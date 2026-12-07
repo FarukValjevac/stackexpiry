@@ -1,0 +1,65 @@
+# What is affected, by when, what to do
+
+Generated 2026-12-06 from:
+
+- `stackexpiry.json`: stackexpiry dev
+- `pq-readiness.json`: pq-readiness 9.9.9
+
+## Due now
+
+Needs action and has no published date: recorded traffic or keys are exposed today.
+
+| Severity | System | Finding | Where | Fix |
+| --- | --- | --- | --- | --- |
+| high | www.example.com:443 | x25519 (tls-key-exchange) |  | Enable a hybrid group such as X25519MLKEM768. |
+
+## Timeline
+
+### 2026-02-10: Go 1.24 end of life
+
+End of life, ended, 1 place.
+
+Fix: Move to a release that is still supported; the source lists them.  
+Source: <https://endoflife.date/go>
+
+- testdata/scan-project: go 1.24.0 `go.mod:3`
+
+### 2026-08-19: Go 1.25 end of life
+
+End of life, ended, 1 place.
+
+Fix: Move to a release that is still supported; the source lists them.  
+Source: <https://endoflife.date/go>
+
+- testdata/scan-project: toolchain go1.25.3 `go.mod:5`
+
+### 2027-03-15: Chrome stops trusting certificate authority keys on ECDSA P-256
+
+Distrust (announced), in 99 days, 1 place.
+
+Fix: Get a certificate whose chain has no CA key on P-256 before the date; ask your certificate authority, hosting or CDN provider.  
+Source: <https://blog.google/security/keeping-https-connections-safe-in-chrome/>
+
+- www.example.com:443: ECDSA P-256 (certificate-chain)
+
+### 2031-01-01: NIST deprecates 112-bit RSA and elliptic-curve keys (RSA-2048, P-256)
+
+Deprecation (draft), in 1487 days, 1 place.
+
+Fix: Plan the move to ML-KEM and ML-DSA; use larger classical keys only as a stopgap.  
+Source: <https://csrc.nist.gov/pubs/ir/8547/ipd>
+
+- www.example.com:443: ECDSA P-256 (certificate-chain)
+
+## Deadlines missing from stackexpiry's copy
+
+pq-readiness names deadlines this stackexpiry does not know yet. Update stackexpiry, or run `stackexpiry deadlines crypto` to see which it has.
+
+- `nist-ir-8547-disallowed`: testdata/scan-project: RSA (jwt-rs256) `auth/token.go:12`
+
+## Per system
+
+| System | Ended | Upcoming end of life | Crypto findings needing action |
+| --- | --- | --- | --- |
+| testdata/scan-project | 2 | 0 | 1 |
+| www.example.com:443 | 0 | 0 | 2 |
