@@ -1,0 +1,104 @@
+# Retirement dates of GitHub-hosted runner images, each from GitHub's announcement in actions/runner-images.
+# After the date, a workflow whose runs-on names the label fails.
+product: github-runners
+title: GitHub-hosted runner image
+match:
+  - "runs-on: windows-2016"
+  - "runs-on: macos-10.15"
+  - "runs-on: ubuntu-18.04"
+  - "runs-on: macos-12"
+  - "runs-on: ubuntu-20.04"
+  - "runs-on: windows-2019"
+  - "runs-on: macos-13"
+  - "runs-on: macos-14"
+  - "runs-on: ubuntu-22.04"
+  - "runs-on: ubuntu-22.04-arm"
+  - "runs-on: macos-15"
+  - "runs-on: macos-15-large"
+  - "runs-on: macos-15-xlarge"
+  - "runs-on: macos-15-intel"
+entries:
+  - version: "windows-2016"
+    date: 2022-04-01
+    status: retirement
+    source: https://github.com/actions/runner-images/issues/5238
+    fix: Use windows-latest or a supported windows-20xx label.
+    last_verified: 2026-12-07
+  - version: "macos-10.15"
+    date: 2022-12-01
+    status: retirement
+    source: https://github.com/actions/runner-images/issues/5583
+    fix: Use macos-latest or a supported macos-NN label.
+    last_verified: 2026-12-07
+  - version: "ubuntu-18.04"
+    date: 2023-04-03
+    status: retirement
+    source: https://github.com/actions/runner-images/issues/6002
+    fix: Use ubuntu-latest or a supported ubuntu-NN.04 label.
+    last_verified: 2026-12-07
+  - version: "macos-12"
+    date: 2024-12-03
+    status: retirement
+    source: https://github.com/actions/runner-images/issues/10721
+    fix: Use macos-latest or a supported macos-NN label.
+    last_verified: 2026-12-07
+  - version: "ubuntu-20.04"
+    date: 2025-04-15
+    status: retirement
+    source: https://github.com/actions/runner-images/issues/11101
+    fix: Use ubuntu-latest, ubuntu-24.04 or ubuntu-26.04.
+    last_verified: 2026-12-07
+  - version: "windows-2019"
+    date: 2025-06-30
+    status: retirement
+    source: https://github.com/actions/runner-images/issues/12045
+    fix: Use windows-2022, windows-2025 or windows-latest.
+    last_verified: 2026-12-07
+  - version: "macos-13"
+    date: 2025-12-04
+    status: retirement
+    source: https://github.com/actions/runner-images/issues/13046
+    fix: Use macos-latest or macos-15; for Intel, macos-15-intel. Applies to the macos-13 large and xlarge variants too.
+    last_verified: 2026-12-07
+  - version: "macos-14"
+    date: 2026-11-02
+    status: retirement
+    source: https://github.com/actions/runner-images/issues/13518
+    fix: Use macos-latest, macos-15 or macos-26. Applies to all macOS 14 images, Intel and arm64.
+    last_verified: 2026-12-07
+  - version: "ubuntu-22.04"
+    date: 2027-04-17
+    status: retirement
+    source: https://github.com/actions/runner-images/issues/14254
+    fix: Use ubuntu-24.04, ubuntu-26.04 or ubuntu-latest.
+    last_verified: 2026-12-07
+  - version: "ubuntu-22.04-arm"
+    date: 2027-04-17
+    status: retirement
+    source: https://github.com/actions/runner-images/issues/14254
+    fix: Use ubuntu-24.04-arm or ubuntu-26.04-arm.
+    last_verified: 2026-12-07
+  - version: "macos-15"
+    date: 2027-11-29
+    status: retirement
+    source: https://github.com/actions/runner-images/issues/15456
+    fix: Use macos-26 or macos-latest.
+    last_verified: 2026-12-07
+  - version: "macos-15-large"
+    date: 2027-11-29
+    status: retirement
+    source: https://github.com/actions/runner-images/issues/15456
+    fix: Move to a supported macOS label; see the source for the Intel options.
+    last_verified: 2026-12-07
+  - version: "macos-15-xlarge"
+    date: 2027-11-29
+    status: retirement
+    source: https://github.com/actions/runner-images/issues/15456
+    fix: Use macos-26-xlarge.
+    last_verified: 2026-12-07
+  - version: "macos-15-intel"
+    date: 2027-11-29
+    status: retirement
+    source: https://github.com/actions/runner-images/issues/15456
+    fix: GitHub plans it as the last Intel-based macOS image; move to an arm64 macOS label.
+    last_verified: 2026-12-07
