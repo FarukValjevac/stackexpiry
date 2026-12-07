@@ -1,0 +1,101 @@
+# Implementation plan
+
+What comes next for stackexpiry, story by story. Why things are as they are is in [DECISIONS.md](DECISIONS.md); what
+stackexpiry and pq-readiness rely on in each other is in [INTERFACES.md](INTERFACES.md). Finished work is in the
+[closed user stories](https://github.com/FarukValjevac/stackexpiry/issues?q=is%3Aissue%20state%3Aclosed%20label%3A%22User%20Story%22)
+and the release notes, not here.
+
+## The picture
+
+Two tools, one question: **what is affected, and by when?**
+
+| | pq-readiness | stackexpiry |
+| --- | --- | --- |
+| Question | What is affected? | By when must it change? |
+| Looks at | Domains (TLS key exchange, certificates) and the cryptography in code | Projects and configuration: runtimes, CI, AI models, crypto settings |
+| Result | Inventory: what is vulnerable and why | Timeline: each deadline with date, source and fix |
+
+They stay separate repositories (D5) and share one deadline format (D7, C1), so a date is maintained in one place.
+The target user is a security team responsible for many systems (D6). The effort goes to deadlines that update tools
+do not see, crypto first (D8).
+
+Story numbers carry a prefix across the two repositories: "SE US-16" here, "PQ US-17" in pq-readiness.
+
+## What counts as expiring
+
+| Area | Examples | Data source |
+| --- | --- | --- |
+| Runtimes and frameworks | Node.js 20, Python 3.10, Django, Spring Boot | endoflife.date |
+| Operating systems and container images | `FROM ubuntu:20.04`, `node:18-alpine` | endoflife.date |
+| CI | runner labels such as `ubuntu-20.04`, actions that run on a retired Node.js | `registry/` |
+| Cloud and infrastructure as code | Lambda runtimes, database engines, Kubernetes versions in Terraform | endoflife.date and `registry/` |
+| AI models | model IDs in code and configuration, including cloud provider variants | endoflife.date and `registry/` |
+| Crypto and certificates | Chrome's P-256 CA distrust, NIST IR 8547 | pq-readiness `deadlines.yaml` (D7) |
+| Third-party APIs | API versions with an announced end date | `registry/` |
+
+## Principles
+
+1. **Reuse data, don't copy it.** What fits endoflife.date is contributed there; `registry/` holds only what it does
+   not cover.
+2. **Parse real files.** Read version files, manifests, Dockerfiles, Terraform and workflow YAML with real parsers.
+   Every finding has a confidence level and the source of its date.
+3. **A timeline, not a list.** Deadlines in date order, each with the fix.
+4. **It follows up.** In CI, a check that fails before a deadline, not after.
+5. **Easy contributions.** A new deadline is one small data file with date, status, source and fix, no code.
+
+## Related tools
+
+| Tool | What it covers |
+| --- | --- |
+| [endoflife.date](https://endoflife.date) | Curated end-of-life data for hundreds of products; stackexpiry's main data source |
+| [xeol](https://github.com/xeol-io/xeol) | End-of-life scanner for container images, file systems and SBOMs |
+| [norwegianblue](https://github.com/hugovk/norwegianblue) | Command line lookup of endoflife.date |
+| Trivy, Renovate, Dependabot | CVEs, package updates and migrations; stackexpiry does not repeat them (D8) |
+
+Several small tools find retired AI model IDs or runtime end-of-life on their own. stackexpiry puts these deadlines,
+and the crypto deadlines, on one timeline with a source for every date.
+
+## Stories, in order
+
+### [US-16] AI model and CI deadlines
+
+- Model IDs in configuration and code (confidence levels, cloud variants, `.stackexpiryignore`), with registry
+  entries from vendor deprecation pages and the replacement as fix.
+- Workflow detector (`runs-on`, `uses`): retired runner images (`registry/ci/github-runners.yaml`), actions that run
+  on a retired Node.js.
+- Acceptance: tested on three real public repositories, false positives noted.
+
+### [US-12] Every finding says what to do
+
+- A fix line per finding: the registry `fix`, or for runtimes the oldest version still supported 12 months later.
+- `not announced` instead of `no date yet`; marked estimates where the vendor publishes a support policy.
+
+### [US-13] GitHub Action
+
+- `action.yml`: scan with `--lookahead` and `--fail`, upload SARIF. pq-readiness already has an `action.yml` with
+  SARIF upload and a baseline: align the inputs (C7) and reuse its approach.
+
+### [US-15] More version files, open for first-time contributors
+
+- Good first issues under story #128. Keep at least one `good first issue` open, so GitHub invites visitors to
+  contribute (D17).
+
+### Later
+
+- Cloud runtimes in Terraform and Kubernetes manifests; API version sunsets (RFC 8594); container images (low
+  priority, Trivy covers end-of-life operating systems).
+- A public report on popular repositories and domains.
+- OpenSSF Scorecard: pinned actions, signed releases, fuzz tests; then the OpenSSF Best Practices badge.
+- Missing products contributed upstream to endoflife.date.
+- A code of conduct, the same in both repositories, once several outside contributors are active (D19).
+
+## Risks
+
+| Risk | Effect | Mitigation |
+| --- | --- | --- |
+| Two tools are harder to explain than one | Users get only half | One sentence in both READMEs, the joint report |
+| The deadline format drifts between the repositories | Dates disagree | One source of truth (D7), a versioned format (C1), the same CONTRIBUTING section (C6) |
+| Wrong or stale dates | Loss of trust | A primary source per entry, `last_verified`, CI checks |
+| Announced dates move | Deadlines shift | `status` shown in the output; entries reviewed when the source changes |
+| Organisation-wide scans need tokens | Security teams hesitate | Read-only token, documented scopes, offline mode for the analysis |
+| One maintainer for two repositories | Slow progress | Small pull requests, `AGENTS.md` in both, good first issues |

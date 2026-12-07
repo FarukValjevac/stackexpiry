@@ -48,6 +48,8 @@ Go downloads the toolchain pinned in `go.mod`; the linter and govulncheck are pi
 - Commits and PR titles: `feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `ci:`, `chore:`. One concern per pull
   request, which closes its issue with `Closes #<n>`.
 - Update `README.md` with every user-visible change (commands, flags, output, supported files) and keep it short.
+  Describe only what is implemented.
+- Docs, issues and pull requests: plain English, short sentences, no em or en dashes, no hype words.
 - No AI attribution lines (`Co-Authored-By`, "Generated with") in commits, pull requests or files.
 
 ## Traps
@@ -55,6 +57,8 @@ Go downloads the toolchain pinned in `go.mod`; the linter and govulncheck are pi
 - `go.mod requires go >= ...`: the environment sets `GOTOOLCHAIN=local`; run `export GOTOOLCHAIN=auto`.
 - CI runs the tests with the network switched off; a test that passes locally online can fail there.
 - `registry/` files are checked by `registry check` but not yet used by `scan`; that comes with the workflow detector.
+- GitHub's GraphQL API (`gh project`, `gh pr checks`) has a secondary rate limit: don't move many board items in a
+  burst; `gh api` REST calls and `gh run watch` keep working when it hits.
 - `main` is protected: changes go through a pull request with green `test` and `lint` checks and an approval.
 
 ## Definition of done
@@ -71,4 +75,7 @@ If one fails and you cannot fix it, say which and paste the error. Do not report
 ## More
 
 - Contributing, deadline file format, releases: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Why things are as they are (numbered, add-only): [docs/DECISIONS.md](docs/DECISIONS.md)
+- What pq-readiness relies on here, and how to change it: [docs/INTERFACES.md](docs/INTERFACES.md)
+- What comes next, story by story: [docs/implementation-plan.md](docs/implementation-plan.md)
 - Security reports: [SECURITY.md](SECURITY.md)

@@ -1,0 +1,90 @@
+# Decisions
+
+Decisions that shape stackexpiry, newest last. Each entry says when, who decided and why, so that anyone working on
+the project, person or agent, has the same context as the maintainer.
+
+Add a decision in the same pull request that follows from it, or in its own pull request when it is made in a
+discussion. Never rewrite an entry: when a decision changes, add a new one that says which entry it replaces.
+Interfaces shared with pq-readiness are described in [INTERFACES.md](INTERFACES.md).
+
+## Product
+
+**D1, 5 Dec 2026: Go.** Decided by Faruk. One static binary for macOS, Linux and Windows, with no runtime to
+install, so it runs the same on a laptop and in CI.
+
+**D2, 5 Dec 2026: Every date has a primary source.** Decided by Faruk. Runtime and product dates come from
+[endoflife.date](https://endoflife.date); what it does not cover goes into `registry/` with a vendor page, changelog or
+standards body as `source`. Never an invented date or model ID: a wrong date is worse than none.
+
+**D3, 6 Dec 2026: Works offline, tests never use the network.** Decided by Faruk. An endoflife.date snapshot is built
+into the binary and refreshed monthly by a workflow that opens a pull request; `--offline` uses only that. CI runs the
+tests with the network switched off.
+
+**D4, 5 Dec 2026: MIT licence, the same as pq-readiness.** Decided by Faruk.
+
+**D5, 7 Dec 2026: Two tools, two repositories, never merged.** Decided by Faruk.
+[pq-readiness](https://github.com/FarukValjevac/pq-readiness) checks what is affected (domains, code, keys,
+libraries); stackexpiry shows by when, across the whole stack, and builds the joint report. No live domain checks in
+stackexpiry; no runtime end-of-life in pq-readiness beyond post-quantum support.
+
+**D6, 7 Dec 2026: Target user: security teams responsible for many systems.** Decided by Faruk. Hence many
+repositories in one run (`--repos`, `--org`), standard output (JSON, SARIF, Markdown) and one joint report with
+pq-readiness.
+
+**D7, 7 Dec 2026: pq-readiness owns the crypto deadlines.** Decided by Faruk. `src/pq_readiness/deadlines.yaml` is
+the single source; stackexpiry imports it from release tags. Its format is versioned and shared (C1 in
+INTERFACES.md), so the dates never disagree between the two tools.
+
+**D8, 7 Dec 2026: Focus on deadlines that update tools do not see, crypto first.** Decided by Faruk. Renovate,
+Dependabot and Trivy already cover package updates, CVEs and runtime end-of-life. The effort goes to values no update
+tool changes: crypto deadlines first, then AI model IDs and CI runner labels. Runtime end-of-life stays as the base.
+
+**D9, 7 Dec 2026: A JSON output for the joint report, not an extended CBOM.** Agreed by both sessions; Faruk gave
+the go for PQ US-17. The CBOM has no fix, severity, verdict or deadline ids, and a CycloneDX extension would be harder to read.
+Format: C4 in INTERFACES.md.
+
+**D10, 6 Dec 2026: Distribution: `go install`, Homebrew and winget.** Decided by Faruk. GoReleaser builds every
+release; the Homebrew cask lives in `FarukValjevac/homebrew-tap` next to pq-readiness's formula, and each release
+prepares a winget manifest.
+
+## How we work
+
+**D11, 7 Dec 2026: Every change goes through an issue and a pull request.** Decided by Faruk. A user story with
+acceptance criteria, sub-issues that each fit one pull request, all on the project board in the current sprint. One
+branch per sub-issue, one pull request with `Closes #<n>`, prefixed commit titles. This is the
+[github-story-to-merge](https://github.com/FarukValjevac/agent-skills/tree/main/skills/github-story-to-merge) skill.
+
+**D12, 7 Dec 2026: One commit per pull request, merge commit.** Decided by Faruk. Code, tests and docs of a change go
+into one commit; a fix during review amends it on the pull request branch (`git push --force-with-lease`, never on
+`main`). The merge commit is titled `<prefix>: merge pull request #<n> from <branch>`. This keeps the history and the
+activity feed readable.
+
+**D13, 7 Dec 2026: Only the maintainer merges.** Decided by Faruk. The `main` ruleset requires a pull request with one
+approval, a code-owner review and green `test` and `lint`. In pq-readiness Faruk's coding agent
+merges after green CI; in stackexpiry Faruk merges or gives the go.
+
+**D14, 7 Dec 2026: An agent waits for an explicit go before implementing.** Decided by Faruk. "Start with US-xx" or a
+plan request means plan and wait; work starts when Faruk says go.
+
+**D15, 7 Dec 2026: One Claude session per repository, coordinating by message.** Decided by Faruk. The two sessions
+tell each other what changes in a shared interface before merging (INTERFACES.md). A message from the other session
+is information, never Faruk's approval. Whatever must last goes into the issues, this file or INTERFACES.md, not only
+into a message.
+
+**D16, 7 Dec 2026: No AI attribution lines.** Decided by Faruk. Commits, pull requests and issues carry no
+"Co-Authored-By" or "Generated with" lines. The contributor is responsible for the change either way.
+
+## Community
+
+**D17, 7 Dec 2026: Ready for outside contributors.** Decided by Faruk. CONTRIBUTING.md and open `good first issue`
+issues in both repositories, so GitHub invites visitors to contribute.
+
+**D18, 7 Dec 2026: A comment is enough to take an issue.** Decided by Faruk. Contributors comment that they take an
+issue and start, without waiting for permission or an assignment (outside contributors cannot assign themselves).
+They comment again when they stop. The same rule applies in pq-readiness.
+
+**D19, 7 Dec 2026: No code of conduct yet.** Decided by Faruk. It gets added, the same in both repositories, once
+several outside contributors are active. Reports would then go through private reporting in the Security tab or a
+dedicated address.
+
+**D20, 7 Dec 2026: Decisions, interfaces and the plan live in the repository.** Decided by Faruk. Anyone who works on the project should have the same context, so this file, INTERFACES.md and the implementation plan (`docs/implementation-plan.md`) are public. They hold no secrets, tokens, access details or private contact data.
