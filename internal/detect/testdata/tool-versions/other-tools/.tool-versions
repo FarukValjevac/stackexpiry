@@ -1,0 +1,4 @@
+java temurin-21.0.1+12
+kubectl 1.29.0
+
+terraform 1.7.5

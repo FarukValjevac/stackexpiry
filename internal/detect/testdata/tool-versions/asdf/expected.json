@@ -1,0 +1,33 @@
+[
+  {
+    "product": "nodejs",
+    "value": "20.11.0",
+    "version": "20.11.0",
+    "confidence": "exact",
+    "file": ".tool-versions",
+    "line": 2
+  },
+  {
+    "product": "python",
+    "value": "3.12.1",
+    "version": "3.12.1",
+    "confidence": "exact",
+    "file": ".tool-versions",
+    "line": 3
+  },
+  {
+    "product": "go",
+    "value": "1.22.0",
+    "version": "1.22.0",
+    "confidence": "exact",
+    "file": ".tool-versions",
+    "line": 4
+  },
+  {
+    "product": "ruby",
+    "value": "system",
+    "version": "",
+    "file": ".tool-versions",
+    "line": 5
+  }
+]

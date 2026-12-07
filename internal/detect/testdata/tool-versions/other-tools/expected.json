@@ -1,0 +1,10 @@
+[
+  {
+    "product": "terraform",
+    "value": "1.7.5",
+    "version": "1.7.5",
+    "confidence": "exact",
+    "file": ".tool-versions",
+    "line": 4
+  }
+]
