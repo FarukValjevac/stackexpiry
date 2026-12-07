@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "tool": "stackexpiry",
+  "version": "dev",
+  "generated": "2026-12-06T12:00:00Z",
+  "lookahead_until": "2027-12-06",
+  "items": [
+    {
+      "system": "testdata/scan-project",
+      "product": "go",
+      "label": "Go",
+      "cycle": "1.24",
+      "value": "go 1.24.0",
+      "version": "1.24.0",
+      "confidence": "range",
+      "location": {
+        "file": "go.mod",
+        "line": 3
+      },
+      "end_of_life": "2026-02-10",
+      "state": "ended",
+      "days_left": -299,
+      "source": "https://endoflife.date/go",
+      "note": ""
+    },
+    {
+      "system": "testdata/scan-project",
+      "product": "go",
+      "label": "Go",
+      "cycle": "1.25",
+      "value": "toolchain go1.25.3",
+      "version": "1.25.3",
+      "confidence": "exact",
+      "location": {
+        "file": "go.mod",
+        "line": 5
+      },
+      "end_of_life": "2026-08-19",
+      "state": "ended",
+      "days_left": -109,
+      "source": "https://endoflife.date/go",
+      "note": ""
+    },
+    {
+      "system": "testdata/scan-project",
+      "product": "go",
+      "label": "Go",
+      "cycle": "1.27",
+      "value": "go 1.27",
+      "version": "1.27",
+      "confidence": "range",
+      "location": {
+        "file": "tools/go.mod",
+        "line": 3
+      },
+      "end_of_life": null,
+      "state": "no-date",
+      "days_left": null,
+      "source": "https://endoflife.date/go",
+      "note": ""
+    }
+  ]
+}

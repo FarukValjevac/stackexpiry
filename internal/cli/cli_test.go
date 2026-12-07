@@ -83,6 +83,8 @@ func TestScanGolden(t *testing.T) {
 		{"no limit", "scan-project-all.golden", []string{"--lookahead", "all", "testdata/scan-project"}, 0},
 		{"fail on ended versions", "scan-project.golden", []string{"--fail", "testdata/scan-project"}, 1},
 		{"nothing due", "scan-later.golden", []string{"--fail", "testdata/scan-later"}, 0},
+		{"json", "scan-project.json.golden", []string{"--format", "json", "testdata/scan-project"}, 0},
+		{"json fails like text", "scan-project.json.golden", []string{"--format", "json", "--fail", "testdata/scan-project"}, 1},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			var stdout, stderr bytes.Buffer
@@ -92,6 +94,13 @@ func TestScanGolden(t *testing.T) {
 			}
 			testkit.Golden(t, "testdata/"+tt.golden, stdout.Bytes())
 		})
+	}
+}
+
+func TestScanBadFormat(t *testing.T) {
+	var stdout, stderr bytes.Buffer
+	if code := Run([]string{"scan", "--format", "xml", "."}, &stdout, &stderr); code != 2 || !strings.Contains(stderr.String(), "--format") {
+		t.Errorf("exit code %d, stderr %q", code, stderr.String())
 	}
 }
 
