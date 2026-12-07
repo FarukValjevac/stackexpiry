@@ -146,6 +146,8 @@ withdrawn entry needs an issue too, but no version bump. Adding an entry, fixing
 
 ## Pull requests
 
+- The pull request form asks what you change and why, and how you tested it; the same form is used in
+  [pq-readiness](https://github.com/FarukValjevac/pq-readiness).
 - Keep each pull request to one change. Small pull requests get reviewed and merged faster.
 - Use prefixed commit messages: `feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `ci:`, `chore:`.
 - Keep the code minimal. If the same result works with less code, prefer less code.
