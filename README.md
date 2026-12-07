@@ -118,7 +118,9 @@ current with one grouped pull request a month. Working with a coding agent? Give
 ## Related
 
 - [pq-readiness](https://github.com/FarukValjevac/pq-readiness): post-quantum readiness checks for domains and
-  code, where the "fine today, must change soon" idea started.
+  code, where the "fine today, must change soon" idea started. The post-quantum migration brings many deadlines of
+  this kind, such as Chrome's distrust of P-256 certificate authority keys on 15 March 2027. Background:
+  [An AI found a crack in post-quantum crypto: what developers should do now](https://www.faruk-valjevac.at/blog/ai-found-a-crack-in-post-quantum-crypto/).
 
 ## License
 
