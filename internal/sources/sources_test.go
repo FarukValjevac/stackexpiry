@@ -3,7 +3,6 @@ package sources
 import (
 	"context"
 	"net/http"
-	"net/http/httptest"
 	"slices"
 	"strings"
 	"testing"
@@ -57,7 +56,7 @@ func TestOrgRepos(t *testing.T) {
 		}
 	})
 	// CI runs the tests without any network, loopback included, so requests are answered in-process.
-	client := &http.Client{Transport: handler{h}}
+	client := testkit.Serve(h)
 	ctx := context.Background()
 
 	got, err := OrgRepos(ctx, client, "acme", "secret")
@@ -73,13 +72,4 @@ func TestOrgRepos(t *testing.T) {
 	if _, err := OrgRepos(ctx, client, "nobody", ""); err == nil || !strings.Contains(err.Error(), "nobody") {
 		t.Errorf("unknown name: err = %v", err)
 	}
-}
-
-// handler is a RoundTripper that answers every request with h, without a network.
-type handler struct{ h http.Handler }
-
-func (t handler) RoundTrip(r *http.Request) (*http.Response, error) {
-	rec := httptest.NewRecorder()
-	t.h.ServeHTTP(rec, r)
-	return rec.Result(), nil
 }

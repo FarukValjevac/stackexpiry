@@ -3,6 +3,8 @@
 // it and never edits it.
 package deadlines
 
+//go:generate go run ./gen
+
 import (
 	"cmp"
 	_ "embed" // crypto.yaml
