@@ -15,9 +15,11 @@ var Version = "dev"
 var now = time.Now
 
 const usage = `Usage:
-  stackexpiry scan [--offline] [--lookahead 1y] [--fail] [--format text] [--repos FILE] [path...]
+  stackexpiry scan [--offline] [--lookahead 1y] [--fail] [--format text] [--repos FILE] [--org NAME] [path...]
       List what the projects at the paths (default: .) use that ends within the window, in one timeline.
       --repos      file with one folder or Git URL per line; URLs are cloned shallow and removed afterwards
+      --org        every repository of a GitHub organisation or user (not archived, no forks);
+                   set GITHUB_TOKEN for private repositories and a higher rate limit
       --lookahead  30d, 8w, 6m, 1y (default) or all
       --fail       exit with code 1 if something has ended or ends within the window
       --format     text (default), markdown, json (every result with its state, for other tools)

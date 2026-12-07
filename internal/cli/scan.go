@@ -1,10 +1,12 @@
 package cli
 
 import (
+	"cmp"
 	"context"
 	"flag"
 	"fmt"
 	"io"
+	"net/http"
 	"os"
 	"slices"
 	"time"
@@ -25,6 +27,7 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 	fail := fs.Bool("fail", false, "exit with code 1 when something has ended or ends within the window")
 	format := fs.String("format", "text", "output format: text, json, sarif or markdown")
 	repos := fs.String("repos", "", "file with one folder or Git URL per line to scan as well")
+	org := fs.String("org", "", "GitHub organisation or user whose repositories to scan as well")
 	if err := fs.Parse(args); err != nil {
 		fmt.Fprint(stderr, usage)
 		return 2
@@ -47,11 +50,24 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 		}
 		entries = append(entries, listed...)
 	}
+	ctx := context.Background()
+	if *org != "" {
+		token := cmp.Or(os.Getenv("GITHUB_TOKEN"), os.Getenv("GH_TOKEN"))
+		listed, err := sources.OrgRepos(ctx, &http.Client{Timeout: time.Minute}, *org, token)
+		if err != nil {
+			fmt.Fprintln(stderr, err)
+			return 1
+		}
+		if len(listed) == 0 {
+			fmt.Fprintf(stderr, "%s has no repositories to scan (archived repositories and forks are skipped)\n", *org)
+			return 1
+		}
+		entries = append(entries, listed...)
+	}
 	if len(entries) == 0 {
 		entries = []string{"."}
 	}
 
-	ctx := context.Background()
 	tmp, err := os.MkdirTemp("", "stackexpiry-")
 	if err != nil {
 		fmt.Fprintln(stderr, err)
