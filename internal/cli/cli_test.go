@@ -163,3 +163,21 @@ func TestDeadlinesCrypto(t *testing.T) {
 		t.Errorf("unknown area: exit code %d, want 2", code)
 	}
 }
+
+func TestReport(t *testing.T) {
+	now = func() time.Time { return time.Date(2026, 12, 6, 12, 0, 0, 0, time.UTC) }
+	var stdout, stderr bytes.Buffer
+	args := []string{"report", "--lookahead", "1y", "../joint/testdata/stackexpiry.json", "../joint/testdata/pq-readiness.json"}
+	if code := Run(args, &stdout, &stderr); code != 0 {
+		t.Fatalf("exit code %d: %s", code, stderr.String())
+	}
+	for _, want := range []string{"## Due now", "## Timeline", "Go 1.24 end of life", "## Per system"} {
+		if !strings.Contains(stdout.String(), want) {
+			t.Errorf("report lacks %q", want)
+		}
+	}
+	stderr.Reset()
+	if code := Run([]string{"report", "testdata/scan-project/go.mod"}, &stdout, &stderr); code != 1 || !strings.Contains(stderr.String(), "go.mod") {
+		t.Errorf("not JSON: exit code %d, stderr %q", code, stderr.String())
+	}
+}

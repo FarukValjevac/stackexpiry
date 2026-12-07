@@ -65,6 +65,7 @@ stackexpiry scan --format markdown   # the table as Markdown, for issues and pul
 stackexpiry lookup nodejs            # every release cycle of a product, with its end of life
 stackexpiry lookup python 3.11       # one release cycle
 stackexpiry deadlines crypto         # crypto deadlines, such as Chrome's P-256 distrust, with the fix
+stackexpiry report a.json b.json     # one report from scan and pq-readiness JSON results
 stackexpiry help                     # all commands and flags
 stackexpiry --version                # the installed version
 ```
@@ -108,6 +109,16 @@ repository list and clones; it never writes to GitHub.
 (distrust, deprecation, disallowed), how certain the date is (final, announced, draft), what it affects, the fix and
 the source. [pq-readiness](https://github.com/FarukValjevac/pq-readiness) maintains these dates and checks which of
 your domains and code are affected; stackexpiry ships a copy of its list.
+
+`report` joins JSON results into one Markdown report for planning: findings that need action now, then every
+deadline by date with the affected systems, file and line, the fix and the source, then a table per system. It reads
+`stackexpiry scan --format json` and the JSON output of pq-readiness (domains and code), so post-quantum findings and
+end-of-life dates land in one timeline:
+
+```bash
+stackexpiry scan --org my-company --format json > stackexpiry.json
+stackexpiry report stackexpiry.json pq-readiness.json > report.md
+```
 
 In CI, `--fail` makes the job fail when something is due. For GitHub Actions, after installing stackexpiry:
 

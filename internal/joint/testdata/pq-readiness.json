@@ -1,0 +1,20 @@
+{
+  "_comment": "Test data in the JSON format agreed between pq-readiness and stackexpiry; not real pq-readiness output.",
+  "schema_version": 1,
+  "tool": "pq-readiness",
+  "version": "9.9.9",
+  "generated": "2026-12-06T12:00:00Z",
+  "items": [
+    {"system": "www.example.com:443", "check": "tls-key-exchange", "verdict": "not-ready", "severity": "high",
+     "algorithm": "x25519", "location": null, "deadline_ids": [],
+     "fix": "Enable a hybrid group such as X25519MLKEM768.", "status": "needs-action"},
+    {"system": "www.example.com:443", "check": "certificate-chain", "verdict": "not-ready", "severity": "medium",
+     "algorithm": "ECDSA P-256", "location": null, "deadline_ids": ["chrome-p256-ca", "nist-ir-8547-deprecated"],
+     "fix": null, "status": "needs-action"},
+    {"system": "testdata/scan-project", "check": "jwt-rs256", "verdict": null, "severity": "medium",
+     "algorithm": "RSA", "location": {"file": "auth/token.go", "line": 12}, "deadline_ids": ["nist-ir-8547-disallowed"],
+     "fix": "Plan the move to ML-DSA for token signatures.", "status": "needs-action"},
+    {"system": "api.example.com:443", "check": "tls-key-exchange", "verdict": "ready", "severity": "low",
+     "algorithm": "X25519MLKEM768", "location": null, "deadline_ids": [], "fix": null, "status": "ok"}
+  ]
+}
