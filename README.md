@@ -4,6 +4,10 @@
 
 **What in your project stops working, or stops being safe, in the next 12 months?**
 
+[pq-readiness](https://github.com/FarukValjevac/pq-readiness) checks what is affected by the move to post-quantum
+cryptography; [stackexpiry](https://github.com/FarukValjevac/stackexpiry) shows by when each part of your stack has
+to change.
+
 ## Why stackexpiry
 
 Dependabot and Renovate tell you that a newer version exists. [endoflife.date](https://endoflife.date) lists when
