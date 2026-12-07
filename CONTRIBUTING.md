@@ -6,8 +6,9 @@ type, improving how findings are matched to products, adding an output format, o
 
 Setup should never be the hard part. There is no database, no server, no API key and no `.env` file.
 
-The project is early: end-of-life lookups and the deadline registry work, scanning does not yet. Parts of this
-guide marked *(coming)* describe how things will work once the story behind them is done.
+The project is early. Scanning runtime versions, lookups, the crypto deadlines and the joint report work; the
+registry's own deadlines are checked but not yet used by scans, which comes with detectors for CI runners and AI
+models.
 
 ## Development loop
 
@@ -55,14 +56,18 @@ Every pull request should include a test and keep `go test ./...` green.
   - `internal/eol/testdata/`: recorded endoflife.date API responses.
   - `internal/cli/testdata/`: golden files and sample registries for the commands.
   - `internal/detect/testdata/<detector>/<sample>/`: a small sample project per detector, plus `expected.json` with
-    the findings it must produce *(coming with the first detector)*.
+    the findings it must produce.
 
 ## Deadlines
 
 Every deadline stackexpiry keeps itself is one small YAML file in `registry/<area>/<product>.yaml`, with no code
 change needed to add one. You can add or fix one in the GitHub web editor; CI checks it and tells you which field
-is wrong and why. Locally: `go run ./cmd/stackexpiry registry check`. Scans use these files once the detectors
-exist *(coming)*.
+is wrong and why. Locally: `go run ./cmd/stackexpiry registry check`. Scans do not use these files yet; that
+comes with the detectors for CI runners and AI models.
+
+Crypto deadlines are not kept here: [pq-readiness](https://github.com/FarukValjevac/pq-readiness) maintains them in
+its `deadlines.yaml`, and stackexpiry imports a copy with `go generate ./internal/deadlines`. Fix or add a crypto
+deadline there.
 
 The shape:
 

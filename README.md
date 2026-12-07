@@ -18,9 +18,11 @@ stackexpiry reads your project and lists each deadline with its date, the file a
 
 ## What it covers
 
-Today: Go, Node.js and Python versions. Next: container images, CI runners, cloud runtimes, AI model IDs,
-certificates and API versions. Dates come from endoflife.date and from a sourced [registry](registry/) in this
-repository.
+Today: Go, Node.js and Python versions in one project, several folders or every repository of a GitHub
+organisation, as a table, JSON, SARIF or Markdown; crypto deadlines kept by
+[pq-readiness](https://github.com/FarukValjevac/pq-readiness); and one report that joins both tools' results by
+date. Next: CI runners, AI model IDs, cloud runtimes and API versions. Dates come from endoflife.date, pq-readiness
+and a sourced [registry](registry/) in this repository.
 
 ## Status
 
