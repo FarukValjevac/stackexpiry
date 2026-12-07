@@ -53,3 +53,30 @@ func TestTextEmpty(t *testing.T) {
 		t.Errorf("got %q, %v", out.String(), err)
 	}
 }
+
+func TestState(t *testing.T) {
+	until := time.Date(2027, 6, 6, 0, 0, 0, 0, time.UTC)
+	r := func(cycle, eolDate string) match.Result {
+		res := match.Result{Cycle: cycle}
+		if eolDate != "" {
+			res.EOL = date(eolDate)
+		}
+		return res
+	}
+	for _, tt := range []struct {
+		r     match.Result
+		until time.Time
+		want  string
+	}{
+		{r("", ""), until, StateUnmatched},
+		{r("20", ""), until, StateNoDate},
+		{r("18", "2025-04-30"), until, StateEnded},
+		{r("20", "2027-04-30"), until, StateDue},
+		{r("22", "2027-10-31"), until, StateLater},
+		{r("22", "2027-10-31"), time.Time{}, StateDue},
+	} {
+		if got := State(tt.r, tt.until, now); got != tt.want {
+			t.Errorf("State(%+v, %v) = %q, want %q", tt.r, tt.until, got, tt.want)
+		}
+	}
+}

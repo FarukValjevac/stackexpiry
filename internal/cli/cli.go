@@ -15,10 +15,11 @@ var Version = "dev"
 var now = time.Now
 
 const usage = `Usage:
-  stackexpiry scan [--offline] [--lookahead 1y] [--fail] [path]
+  stackexpiry scan [--offline] [--lookahead 1y] [--fail] [--format text] [path]
       List what the project at path (default: .) uses that ends within the window.
       --lookahead  30d, 8w, 6m, 1y (default) or all
       --fail       exit with code 1 if something has ended or ends within the window
+      --format     text (default) or json: every result with its state, for other tools
       --offline    use only the endoflife.date data built into stackexpiry
 
   stackexpiry lookup [--offline] <product> [cycle]

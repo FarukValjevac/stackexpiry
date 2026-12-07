@@ -21,6 +21,7 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 	offline := fs.Bool("offline", false, "use only the endoflife.date data built into stackexpiry")
 	lookahead := fs.String("lookahead", "1y", "list what ends within this window: 30d, 8w, 6m, 1y or all")
 	fail := fs.Bool("fail", false, "exit with code 1 when something has ended or ends within the window")
+	format := fs.String("format", "text", "output format: text or json")
 	if err := fs.Parse(args); err != nil || fs.NArg() > 1 {
 		fmt.Fprint(stderr, usage)
 		return 2
@@ -28,6 +29,10 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 	until, err := windowEnd(*lookahead, now())
 	if err != nil {
 		fmt.Fprintln(stderr, err)
+		return 2
+	}
+	if *format != "text" && *format != "json" {
+		fmt.Fprintf(stderr, "--format must be text or json, not %q\n", *format)
 		return 2
 	}
 	dir := "."
@@ -48,7 +53,12 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 	if !until.IsZero() {
 		shown, later = report.Window(results, until)
 	}
-	if err := write(stdout, shown, later, until); err != nil {
+	if *format == "json" {
+		err = report.JSON(stdout, []report.System{{Name: dir, Results: results}}, until, now(), currentVersion())
+	} else {
+		err = write(stdout, shown, later, until)
+	}
+	if err != nil {
 		fmt.Fprintln(stderr, err)
 		return 1
 	}

@@ -56,6 +56,7 @@ stackexpiry scan ~/my-project        # scan another folder
 stackexpiry scan --offline .         # no network: use the end-of-life data built into stackexpiry
 stackexpiry scan --lookahead 6m      # only what ends within 6 months (default 1y; all = everything)
 stackexpiry scan --fail              # exit code 1 if something has ended or ends within the window
+stackexpiry scan --format json       # every result as JSON, for other tools
 stackexpiry lookup nodejs            # every release cycle of a product, with its end of life
 stackexpiry lookup python 3.11       # one release cycle
 stackexpiry help                     # all commands and flags
@@ -80,6 +81,12 @@ Soonest end of life first. A scan lists what has ended or ends within the next y
 window) and counts the rest in the last line; `no date yet` means the vendor has not announced an end date. `range` means the file allows several versions and the row shows the lowest
 (`go 1.24.0` in `go.mod` is a minimum); `exact` means the file pins one. A version that matches no release cycle is
 listed as `unknown` with the reason.
+
+`--format json` writes every result, not only the window, with `schema_version`, `tool`, `version`, `generated`,
+`lookahead_until` and `items`. Each item has `system` (the scanned folder), `product`, `label`, `cycle`, `value`,
+`version`, `confidence`, `location` (`file`, `line`), `end_of_life`, `days_left`, `source`, `note` and `state`:
+`ended`, `due` (ends within the window), `later`, `no-date` or `unmatched`. New fields may appear without a new
+`schema_version`, so ignore the ones you do not know.
 
 In CI, `--fail` makes the job fail when something is due. For GitHub Actions, after installing stackexpiry:
 
