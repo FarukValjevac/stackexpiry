@@ -10,6 +10,13 @@ The project is early. Scanning runtime versions, lookups, the crypto deadlines a
 registry's own deadlines are checked but not yet used by scans, which comes with detectors for CI runners and AI
 models.
 
+## Picking an issue
+
+Issues labelled [`good first issue`](https://github.com/FarukValjevac/stackexpiry/labels/good%20first%20issue) are a
+good place to start. To take an issue, comment that you take it and start working; you do not need to wait for
+permission. An issue someone has taken in a comment is theirs, so pick one nobody has claimed. If you stop working on
+an issue, say so in a comment and it becomes free again.
+
 ## Development loop
 
 You need one thing: [Go](https://go.dev/dl/) 1.21 or newer. `go.mod` pins the exact Go version, and Go downloads it
@@ -172,10 +179,10 @@ and opens a pull request, or links to one in the run summary when Actions may no
 
 ## Good first pull requests
 
-Start with an issue labelled [good first issue](https://github.com/FarukValjevac/stackexpiry/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22). Each one names the files to change, an example to copy
-and how to test. Most are one of these:
+Each good first issue names the files to change, an example to copy and how to test. Most are one
+of these:
 
-- **Detectors**: read a version file that is not covered yet, such as `.tool-versions` or `.ruby-version`. Copy a
+- **Detectors**: read a version file that is not covered yet, such as `.go-version` or `mise.toml`. Copy a
   detector in `internal/detect/`, add a sample project, write its expected findings with `UPDATE_GOLDEN=1`.
 - **Deadlines**: add one to `registry/`, with a primary source. No Go code needed.
 - **Tests and docs**: clearer steps, more examples, fixes to unclear wording.
