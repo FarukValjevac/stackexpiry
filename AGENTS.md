@@ -65,8 +65,9 @@ Go downloads the toolchain pinned in `go.mod`; the linter and govulncheck are pi
   only by `*/*.yaml`, so keep files at `registry/<area>/<product>.yaml`.
 - GitHub's GraphQL API (`gh project`, `gh pr checks`) has a secondary rate limit: don't move many board items in a
   burst; `gh api` REST calls and `gh run watch` keep working when it hits.
-- Never create or push a release tag (D21): a tag publishes the release. When one is ready, ask Faruk to push it and
-  wait.
+- Release tags (D21, D24): a tag publishes the release. Below v1.0.0 the agent tags a release on its own, from an
+  up-to-date `main` with green CI, as `git tag -a vX.Y.Z -m vX.Y.Z && git push origin vX.Y.Z`, then checks the
+  release, the Homebrew cask and the winget branch. v1.0.0 and every later tag: ask Faruk to push it and wait.
 - `main` is protected: changes go through a pull request with green `test` and `lint` checks and an approval.
 
 ## Definition of done

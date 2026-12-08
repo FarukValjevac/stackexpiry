@@ -103,3 +103,8 @@ CONTRIBUTING.md, in the same words as in pq-readiness.
 agents. Every C4 item gets a `repository` field, the normalised git remote `origin` (`host/owner/repo`), instead of
 a changed `system`, so existing readers keep working and no `schema_version` change is needed. Format in
 INTERFACES.md, C4.
+
+**D24, 8 Dec 2026: The agent releases stackexpiry until v1.0.0.** Decided by Faruk. Until the v1.0.0 mark, the coding
+agent decides when to release and pushes the tag itself, from an up-to-date `main` with green CI, and checks the
+release, the Homebrew cask and the winget branch afterwards. This replaces D21 for tags below v1.0.0 in stackexpiry
+only. From v1.0.0 on, D21 applies again: only Faruk pushes the tag. pq-readiness is not affected.
