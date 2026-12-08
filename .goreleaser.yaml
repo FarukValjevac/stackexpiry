@@ -78,7 +78,7 @@ winget:
       name: winget-pkgs
       branch: "stackexpiry-{{ .Version }}"
       token: "{{ .Env.PACKAGES_TOKEN }}"
-      # A fine-grained token cannot open pull requests in Microsoft's repository, so the maintainer opens it by hand:
-      # https://github.com/microsoft/winget-pkgs/compare/master...FarukValjevac:winget-pkgs:stackexpiry-<version>
+      # A fine-grained token cannot open pull requests in Microsoft's repository, so the maintainer opens it by hand,
+      # with the filled-in link the release workflow writes to its summary (.github/winget-pr-link.sh).
       pull_request:
         enabled: false

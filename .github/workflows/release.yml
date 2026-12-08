@@ -27,3 +27,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PACKAGES_TOKEN: ${{ secrets.PACKAGES_TOKEN }} # writes to homebrew-tap and the winget-pkgs fork only
+      - name: Link that opens the winget pull request, filled in
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          link=$(.github/winget-pr-link.sh "${GITHUB_REF_NAME#v}")
+          echo "[Open the winget pull request]($link): title, description and checklist are filled in." >> "$GITHUB_STEP_SUMMARY"

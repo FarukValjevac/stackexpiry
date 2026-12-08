@@ -169,14 +169,15 @@ withdrawn entry needs an issue too, but no version bump. Adding an entry, fixing
 ## Releases
 
 A release is a tag: `git tag -a v0.3.0 -m v0.3.0 && git push origin v0.3.0`. Below v1.0.0 the maintainer's coding
-agent may tag releases; v1.0.0 and later the maintainer tags them (D24). The release workflow then
-builds the binaries with GoReleaser (`.goreleaser.yaml`), attaches them to the GitHub release, updates the
-Homebrew cask in [homebrew-tap](https://github.com/FarukValjevac/homebrew-tap) and pushes the winget manifests to
-[the winget-pkgs fork](https://github.com/FarukValjevac/winget-pkgs). The maintainer then opens the pull request to
-`microsoft/winget-pkgs` by hand (`compare/master...FarukValjevac:winget-pkgs:stackexpiry-<version>`), because a
-fine-grained token cannot open it there. Both use the `PACKAGES_TOKEN` secret, a token limited to the tap and the winget fork. To try the build
-locally: `go run github.com/goreleaser/goreleaser/v2@v2.20.5 release --snapshot --clean` (output in `dist/`, which
-is ignored).
+agent may tag releases; v1.0.0 and later the maintainer tags them (D24). The release workflow then builds the
+binaries with GoReleaser (`.goreleaser.yaml`), attaches them to the GitHub release, updates the Homebrew cask in
+[homebrew-tap](https://github.com/FarukValjevac/homebrew-tap) and pushes the winget manifests to [the winget-pkgs
+fork](https://github.com/FarukValjevac/winget-pkgs). The maintainer then opens the pull request to
+`microsoft/winget-pkgs` by hand, because a fine-grained token cannot open it there: the release run's summary has a
+link that opens it with winget's title, description and checklist filled in (`.github/winget-pr-link.sh`). The cask
+and the manifests are pushed with the `PACKAGES_TOKEN` secret, a token limited to the tap and the winget fork. To
+try the build locally: `go run github.com/goreleaser/goreleaser/v2@v2.20.5 release --snapshot --clean` (output in
+`dist/`, which is ignored).
 
 The endoflife.date data built into stackexpiry is refreshed by the `refresh-data` workflow on the 1st of every month,
 or on demand from the Actions tab. After the tests pass, it pushes the new data to a branch
