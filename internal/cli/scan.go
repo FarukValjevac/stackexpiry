@@ -9,8 +9,10 @@ import (
 	"net/http"
 	"os"
 	"slices"
+	"strings"
 	"time"
 
+	"github.com/FarukValjevac/stackexpiry/internal/detect"
 	"github.com/FarukValjevac/stackexpiry/internal/eol"
 	"github.com/FarukValjevac/stackexpiry/internal/match"
 	"github.com/FarukValjevac/stackexpiry/internal/registry"
@@ -30,8 +32,15 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 	format := fs.String("format", "text", "output format: text, json, sarif or markdown")
 	repos := fs.String("repos", "", "file with one folder or Git URL per line to scan as well")
 	org := fs.String("org", "", "GitHub organisation or user whose repositories to scan as well")
+	var patterns patternList
+	fs.Var(&patterns, "exclude", "leave out paths that match this pattern, such as tests/fixtures; repeatable")
 	if err := fs.Parse(args); err != nil {
 		fmt.Fprint(stderr, usage)
+		return 2
+	}
+	exclude, err := detect.NewExclude(patterns)
+	if err != nil {
+		fmt.Fprintln(stderr, err)
 		return 2
 	}
 	until, err := windowEnd(*lookahead, now())
@@ -94,7 +103,7 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 	var systems []report.System
 	var all []match.Result
 	for _, src := range srcs {
-		results, problems := scan.Scan(ctx, os.DirFS(src.Dir), products, now())
+		results, problems := scan.Scan(ctx, os.DirFS(src.Dir), products, now(), exclude)
 		for _, p := range problems {
 			fmt.Fprintln(stderr, "warning:", src.Name+":", p)
 		}
@@ -151,4 +160,15 @@ func write(w io.Writer, shown, later []match.Result, until time.Time, table func
 		return err
 	}
 	return report.Later(w, len(later), until)
+}
+
+// patternList collects a flag that can be given several times.
+type patternList []string
+
+func (p *patternList) String() string { return strings.Join(*p, ",") }
+
+// Set adds one pattern.
+func (p *patternList) Set(v string) error {
+	*p = append(*p, v)
+	return nil
 }

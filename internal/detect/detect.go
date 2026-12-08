@@ -46,9 +46,9 @@ var skipDirs = map[string]bool{
 	".venv": true, "venv": true, "__pycache__": true, ".tox": true,
 }
 
-// Find walks fsys and runs every detector on the files it matches. A file a detector cannot read is reported as a
-// problem; the walk goes on.
-func Find(fsys fs.FS) ([]Finding, []error) {
+// Find walks fsys and runs every detector on the files it matches, leaving out what exclude matches. A file a
+// detector cannot read is reported as a problem; the walk goes on.
+func Find(fsys fs.FS, exclude Exclude) ([]Finding, []error) {
 	var findings []Finding
 	var problems []error
 	err := fs.WalkDir(fsys, ".", func(p string, d fs.DirEntry, err error) error {
@@ -57,9 +57,12 @@ func Find(fsys fs.FS) ([]Finding, []error) {
 			return nil
 		}
 		if d.IsDir() {
-			if p != "." && skipDirs[d.Name()] {
+			if p != "." && (skipDirs[d.Name()] || exclude.Match(p)) {
 				return fs.SkipDir
 			}
+			return nil
+		}
+		if exclude.Match(p) {
 			return nil
 		}
 		for _, det := range Detectors {
