@@ -1,0 +1,4 @@
+llm:
+  model: claude-sonnet-4-20250514
+  fallback: "o3-mini" # quoted
+  name: my-gpt-4-bot

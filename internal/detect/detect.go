@@ -1,5 +1,5 @@
-// Package detect finds what a project uses, and where, by reading its files: runtime versions, and later images,
-// CI runners and model IDs. It does not know any dates; matching findings to deadlines is the match package's job.
+// Package detect finds what a project uses, and where, by reading its files: runtime versions, CI runner images
+// and AI model IDs. It does not know any dates; matching findings to deadlines is the match package's job.
 package detect
 
 import (
@@ -36,7 +36,7 @@ type Detector interface {
 }
 
 // Detectors are all detectors, in the order they run.
-var Detectors = []Detector{goMod{}, nodeVersionFile{}, packageJSON{}, pythonVersionFile{}, runtimeTxt{}, pyproject{}, terraformVersionFile{}, toolVersions{}, rubyVersionFile{}, pipfile{}, workflow{}}
+var Detectors = []Detector{goMod{}, nodeVersionFile{}, packageJSON{}, pythonVersionFile{}, runtimeTxt{}, pyproject{}, terraformVersionFile{}, toolVersions{}, rubyVersionFile{}, pipfile{}, workflow{}, models{}}
 
 // skipDirs are folders that hold other people's code, generated files or test fixtures, never the project's own
 // versions.

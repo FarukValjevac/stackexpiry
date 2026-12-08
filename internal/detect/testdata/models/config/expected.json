@@ -1,0 +1,26 @@
+[
+  {
+    "product": "openai-models",
+    "value": "whisper-1",
+    "version": "whisper-1",
+    "confidence": "exact",
+    "file": ".env.example",
+    "line": 1
+  },
+  {
+    "product": "anthropic-models",
+    "value": "claude-sonnet-4-20250514",
+    "version": "claude-sonnet-4-20250514",
+    "confidence": "exact",
+    "file": "settings.yaml",
+    "line": 2
+  },
+  {
+    "product": "openai-models",
+    "value": "o3-mini",
+    "version": "o3-mini",
+    "confidence": "exact",
+    "file": "settings.yaml",
+    "line": 3
+  }
+]

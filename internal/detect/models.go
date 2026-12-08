@@ -1,0 +1,74 @@
+package detect
+
+import (
+	"bytes"
+	"path"
+	"regexp"
+	"strings"
+)
+
+// models finds AI model IDs in source and configuration files: a quoted string that is exactly a model ID, or in
+// configuration files an unquoted value after ":" or "=". IDs inside longer strings are left out, so prose and
+// comments rarely match.
+type models struct{}
+
+// modelVendors maps a model ID pattern to its product: the vendor's deadline file in registry/ai/.
+var modelVendors = []struct {
+	product string
+	id      *regexp.Regexp
+}{
+	{"anthropic-models", regexp.MustCompile(`^claude-[0-9a-z][0-9a-z.-]*$`)},
+	{"gemini-models", regexp.MustCompile(`^((gemini|imagen|veo)-[0-9a-z][0-9a-z.-]*|text-embedding-004|embedding-001|embedding-gecko-001)$`)},
+	{"openai-models", regexp.MustCompile(`^(gpt-[0-9][0-9a-z.-]*|gpt-(image|realtime|audio|live)[0-9a-z.-]*|o[1-9](-[0-9a-z-]+)?|chatgpt-4o-latest|codex-mini-latest|dall-e-[23]|tts-1(-hd)?|whisper-1|text-moderation-[0-9a-z]+|(babbage|davinci)-002|computer-use-preview[0-9-]*|sora-2[0-9a-z-]*|ft-o4-mini-[0-9-]+)$`)},
+}
+
+// quoted is a string in double, single or back quotes that could be a model ID.
+var quoted = regexp.MustCompile("[\"'`]([0-9A-Za-z][0-9A-Za-z._:-]*)[\"'`]")
+
+// assigned is an unquoted configuration value, such as model: gpt-4o or MODEL=claude-opus-5-5.
+var assigned = regexp.MustCompile(`^\s*[A-Za-z0-9_.-]+\s*[:=]\s*([0-9A-Za-z][0-9A-Za-z._:-]*)\s*(#.*)?$`)
+
+// codeExt are source files read for quoted IDs.
+var codeExt = map[string]bool{
+	".py": true, ".js": true, ".mjs": true, ".cjs": true, ".ts": true, ".tsx": true, ".jsx": true, ".go": true,
+	".java": true, ".kt": true, ".rb": true, ".php": true, ".cs": true, ".rs": true, ".swift": true, ".json": true,
+	".tf": true, ".ipynb": true,
+}
+
+// configExt are configuration files, read for quoted IDs and unquoted values.
+var configExt = map[string]bool{".yaml": true, ".yml": true, ".toml": true, ".ini": true, ".cfg": true, ".env": true}
+
+// config reports whether a file is configuration: by extension, or an env file such as .env.example.
+func config(name string) bool {
+	return configExt[path.Ext(name)] || strings.HasPrefix(name, ".env")
+}
+
+func (models) Match(name string) bool {
+	return codeExt[path.Ext(name)] || config(name)
+}
+
+func (models) Detect(file string, data []byte) ([]Finding, error) {
+	if len(data) > 1<<20 || bytes.IndexByte(data, 0) >= 0 {
+		return nil, nil // generated, minified or binary: not where a project names its model
+	}
+	cfg := config(path.Base(file))
+	var found []Finding
+	for i, line := range strings.Split(string(data), "\n") {
+		var values []string
+		for _, m := range quoted.FindAllStringSubmatch(line, -1) {
+			values = append(values, m[1])
+		}
+		if m := assigned.FindStringSubmatch(line); cfg && m != nil {
+			values = append(values, m[1])
+		}
+		for _, v := range values {
+			for _, mv := range modelVendors {
+				if mv.id.MatchString(v) {
+					found = append(found, pinnedFinding(mv.product, v, v, file, i+1))
+					break
+				}
+			}
+		}
+	}
+	return found, nil
+}
