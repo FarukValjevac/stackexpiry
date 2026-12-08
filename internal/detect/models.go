@@ -25,10 +25,10 @@ var modelVendors = []struct {
 }
 
 // quoted is a string in double, single or back quotes that could be a model ID.
-var quoted = regexp.MustCompile("[\"'`]([0-9A-Za-z][0-9A-Za-z._:-]*)[\"'`]")
+var quoted = regexp.MustCompile("[\"'`]([0-9A-Za-z][0-9A-Za-z._:@-]*)[\"'`]")
 
 // assigned is an unquoted configuration value, such as model: gpt-4o or MODEL=claude-opus-5-5.
-var assigned = regexp.MustCompile(`^\s*[A-Za-z0-9_.-]+\s*[:=]\s*([0-9A-Za-z][0-9A-Za-z._:-]*)\s*(#.*)?$`)
+var assigned = regexp.MustCompile(`^\s*[A-Za-z0-9_.-]+\s*[:=]\s*([0-9A-Za-z][0-9A-Za-z._:@-]*)\s*(#.*)?$`)
 
 // codeExt are source files read for quoted IDs.
 var codeExt = map[string]bool{
@@ -54,6 +54,7 @@ func (models) Detect(file string, data []byte) ([]Finding, error) {
 		return nil, nil // generated, minified or binary: not where a project names its model
 	}
 	cfg := config(path.Base(file))
+	vertex := vertexSDK.Match(data)
 	var found []Finding
 	for i, line := range strings.Split(string(data), "\n") {
 		var values []string
@@ -64,17 +65,44 @@ func (models) Detect(file string, data []byte) ([]Finding, error) {
 			values = append(values, m[1])
 		}
 		for _, v := range values {
-			for _, mv := range modelVendors {
-				if m := mv.id.FindStringSubmatch(v); m != nil {
-					version := v
-					if g := mv.id.SubexpIndex("id"); g > 0 {
-						version = m[g]
-					}
-					found = append(found, pinnedFinding(mv.product, v, version, file, i+1))
-					break
-				}
+			if f, ok := model(v, vertex); ok {
+				f.File, f.Line = file, i+1
+				found = append(found, f)
 			}
 		}
 	}
 	return found, nil
+}
+
+// vertexSDK finds a Vertex AI client in a file: Claude and Gemini IDs in it use Google Cloud's dates.
+var vertexSDK = regexp.MustCompile(`vertexai|aiplatform|AnthropicVertex|vertex_ai|google-vertex`)
+
+// vertexDate is the @version suffix of a Claude model ID on Vertex AI, such as @20240307.
+var vertexDate = regexp.MustCompile(`^[0-9]{8}$`)
+
+// model returns the finding for a value that is a model ID. A Claude ID with an @version suffix, or a Claude or
+// Gemini ID in a file that uses a Vertex AI client, belongs to Vertex AI; its version is the ID without the suffix.
+func model(v string, vertex bool) (Finding, bool) {
+	id, suffix, at := strings.Cut(v, "@")
+	if at && !vertexDate.MatchString(suffix) {
+		return Finding{}, false
+	}
+	for _, mv := range modelVendors {
+		m := mv.id.FindStringSubmatch(id)
+		if m == nil {
+			continue
+		}
+		version := id
+		if g := mv.id.SubexpIndex("id"); g > 0 {
+			version = m[g]
+		}
+		product := mv.product
+		if (at && product == "anthropic-models") || (vertex && (product == "anthropic-models" || product == "gemini-models")) {
+			product = "vertex-models"
+		} else if at {
+			return Finding{}, false
+		}
+		return pinnedFinding(product, v, version, "", 0), true
+	}
+	return Finding{}, false
 }
