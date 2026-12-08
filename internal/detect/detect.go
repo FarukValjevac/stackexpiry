@@ -3,6 +3,7 @@
 package detect
 
 import (
+	"bytes"
 	"fmt"
 	"io/fs"
 	"path"
@@ -74,7 +75,7 @@ func Find(fsys fs.FS, exclude Exclude) ([]Finding, []error) {
 				problems = append(problems, err)
 				continue
 			}
-			found, err := det.Detect(p, data)
+			found, err := det.Detect(p, bytes.TrimPrefix(data, []byte("\uFEFF"))) // some editors start a file with a BOM
 			if err != nil {
 				problems = append(problems, fmt.Errorf("%s: %w", p, err))
 				continue
