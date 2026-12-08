@@ -1,0 +1,9 @@
+[env]
+node = "not a tool"
+
+[tools]
+python = ["3.11.9", "3.12"]
+node = "20.11.0"
+"go" = { version = "1.22.5" }
+ruby = "latest"
+jq = "1.7"

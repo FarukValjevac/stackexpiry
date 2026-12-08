@@ -1,0 +1,33 @@
+[
+  {
+    "product": "python",
+    "value": "3.11.9",
+    "version": "3.11.9",
+    "confidence": "exact",
+    "file": "mise.toml",
+    "line": 5
+  },
+  {
+    "product": "nodejs",
+    "value": "20.11.0",
+    "version": "20.11.0",
+    "confidence": "exact",
+    "file": "mise.toml",
+    "line": 6
+  },
+  {
+    "product": "go",
+    "value": "1.22.5",
+    "version": "1.22.5",
+    "confidence": "exact",
+    "file": "mise.toml",
+    "line": 7
+  },
+  {
+    "product": "ruby",
+    "value": "latest",
+    "version": "",
+    "file": "mise.toml",
+    "line": 8
+  }
+]
