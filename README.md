@@ -58,6 +58,7 @@ stackexpiry scan ~/my-project        # scan another folder
 stackexpiry scan api web worker      # several folders, one timeline
 stackexpiry scan --repos repos.txt   # every folder or Git URL listed in a file, one per line
 stackexpiry scan --org my-company    # every repository of a GitHub organisation or user
+stackexpiry scan --exclude tests/fixtures --exclude "**/vendor"   # leave paths out
 stackexpiry scan --offline .         # no network: use the end-of-life data built into stackexpiry
 stackexpiry scan --lookahead 6m      # only what ends within 6 months (default 1y; all = everything)
 stackexpiry scan --fail              # exit code 1 if something has ended or ends within the window
@@ -202,7 +203,10 @@ Supported files:
 | GitHub Actions runners | `runs-on` in `.github/workflows/*.yml`: GitHub-hosted labels such as `ubuntu-22.04`, also from a `matrix` in the same job, with GitHub's announced retirement date. `*-latest` labels and self-hosted runners are skipped |
 | AI models | Model IDs of Anthropic, OpenAI and Google Gemini: a quoted string in code (`.py`, `.js`, `.ts`, `.go`, `.java`, `.json` and more) or a value in configuration (`.yaml`, `.toml`, `.ini`, `.env` files), with the vendor's retirement date and replacement. Amazon Bedrock IDs of these vendors, such as `us.anthropic.claude-sonnet-4-20250514-v1:0`, get Amazon's own end-of-life date. On Google Cloud Vertex AI (a Claude ID with `@`, such as `claude-3-haiku@20240307`, or a Claude or Gemini ID in a file that uses a Vertex AI client), they get Google Cloud's date. IDs inside longer strings and in Markdown are skipped; a model without an announced date shows `no date yet` |
 
-Folders with other people's code are skipped: `node_modules`, `vendor`, `.git`, virtualenvs and `testdata`.
+Folders with other people's code are skipped: `node_modules`, `vendor`, `.git`, virtualenvs and `testdata`. To leave out more, such as test fixtures,
+add `--exclude` once per pattern. A pattern is matched against the path relative to the scanned folder, with `/` as
+separator; `*` and `**` also match `/`, and a pattern that matches a folder leaves out everything under it. The rules
+are the same as in pq-readiness.
 
 Look up a product, or one release cycle of it, on [endoflife.date](https://endoflife.date):
 

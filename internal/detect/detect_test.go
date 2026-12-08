@@ -24,7 +24,7 @@ func TestSamples(t *testing.T) {
 			continue
 		}
 		t.Run(dir, func(t *testing.T) {
-			findings, problems := Find(os.DirFS(dir))
+			findings, problems := Find(os.DirFS(dir), nil)
 			if len(problems) > 0 {
 				t.Fatalf("problems: %v", problems)
 			}
@@ -46,7 +46,7 @@ func TestSamples(t *testing.T) {
 
 func TestBroken(t *testing.T) {
 	for dir, file := range map[string]string{"testdata/go/broken": "go.mod", "testdata/node/broken": "package.json", "testdata/python/broken": "pyproject.toml"} {
-		findings, problems := Find(os.DirFS(dir))
+		findings, problems := Find(os.DirFS(dir), nil)
 		if len(findings) != 0 || len(problems) != 1 || !strings.Contains(problems[0].Error(), file) {
 			t.Errorf("%s: findings %v, problems %v; want one problem naming %s", dir, findings, problems, file)
 		}

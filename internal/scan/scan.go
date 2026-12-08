@@ -12,10 +12,10 @@ import (
 	"github.com/FarukValjevac/stackexpiry/internal/match"
 )
 
-// Scan returns every result in fsys, with fixes as of now, soonest end of life first, results without a date last. Problems are files
+// Scan returns every result in fsys that exclude leaves in, with fixes as of now, soonest end of life first, results without a date last. Problems are files
 // that could not be read; the scan goes on without them.
-func Scan(ctx context.Context, fsys fs.FS, products match.Products, now time.Time) ([]match.Result, []error) {
-	findings, problems := detect.Find(fsys)
+func Scan(ctx context.Context, fsys fs.FS, products match.Products, now time.Time, exclude detect.Exclude) ([]match.Result, []error) {
+	findings, problems := detect.Find(fsys, exclude)
 	results := match.Match(ctx, products, findings, now)
 	Sort(results)
 	return results, problems
