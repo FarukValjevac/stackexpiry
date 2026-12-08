@@ -1,0 +1,7 @@
+{
+  "name": "volta",
+  "engines": {"node": ">=18"},
+  "volta": {
+    "node": "20.11.1"
+  }
+}
