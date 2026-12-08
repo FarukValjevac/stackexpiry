@@ -47,7 +47,7 @@ func TestMatch(t *testing.T) {
 		{Product: "python", Value: "pypy", Version: ""},
 		{Product: "python", Value: "2.7", Version: "2.7"},
 		{Product: "cobol", Value: "85", Version: "85"},
-	})
+	}, time.Now())
 	want := []struct{ cycle, eol, note string }{
 		{"3.10", "2026-10-31", ""},
 		{"3.13", "2029-10-31", ""},
@@ -66,5 +66,31 @@ func TestMatch(t *testing.T) {
 	}
 	if p.calls != 2 {
 		t.Errorf("lookups = %d, want 2 (one per product)", p.calls)
+	}
+}
+
+func TestNextFix(t *testing.T) {
+	node := &eol.Product{Name: "nodejs", Label: "Node.js", Releases: []eol.Release{
+		{Name: "24", ReleaseDate: date("2025-05-06"), EOL: date("2028-04-30")},
+		{Name: "23", ReleaseDate: date("2024-10-16"), EOL: date("2025-06-01")},
+		{Name: "22", ReleaseDate: date("2024-04-24"), EOL: date("2027-04-30")},
+		{Name: "20", ReleaseDate: date("2023-04-18"), EOL: date("2026-04-30")},
+		{Name: "18", ReleaseDate: date("2022-04-19"), EOL: date("2025-04-30")},
+		{Name: "16", ReleaseDate: date("2021-04-20"), EOL: date("2029-01-01")}, // older: never suggested
+	}}
+	now := date("2026-03-01").Time
+	for cycle, want := range map[string]string{
+		"18": "Move to Node.js 22 or newer, supported until 2027-04-30.",
+		"20": "Move to Node.js 22 or newer, supported until 2027-04-30.",
+		"22": "", // supported for more than a year
+		"24": "",
+	} {
+		rel, _ := node.Release(cycle)
+		if got := nextFix(node, rel, now); got != want {
+			t.Errorf("nextFix(%s) = %q, want %q", cycle, got, want)
+		}
+	}
+	if got := nextFix(node, eol.Release{Name: "25", ReleaseDate: date("2025-10-01"), EOL: date("2026-04-01")}, now); got != "" {
+		t.Errorf("no newer cycle qualifies: got %q, want empty", got)
 	}
 }

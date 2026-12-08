@@ -94,7 +94,7 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 	var systems []report.System
 	var all []match.Result
 	for _, src := range srcs {
-		results, problems := scan.Scan(ctx, os.DirFS(src.Dir), products)
+		results, problems := scan.Scan(ctx, os.DirFS(src.Dir), products, now())
 		for _, p := range problems {
 			fmt.Fprintln(stderr, "warning:", src.Name+":", p)
 		}

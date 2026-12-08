@@ -40,7 +40,7 @@
       "state": "ended",
       "days_left": -299,
       "source": "https://endoflife.date/go",
-      "fix": null,
+      "fix": "Move to Go 1.26 or newer.",
       "note": ""
     },
     {
@@ -59,7 +59,7 @@
       "state": "ended",
       "days_left": -109,
       "source": "https://endoflife.date/go",
-      "fix": null,
+      "fix": "Move to Go 1.26 or newer.",
       "note": ""
     },
     {
