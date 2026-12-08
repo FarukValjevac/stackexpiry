@@ -102,6 +102,7 @@ type Deadline struct {
 	Certainty string // for crypto deadlines: final, announced or draft
 	Fix       string
 	Source    string
+	Verified  time.Time // for crypto deadlines: the day the source was last checked
 	Hits      []Hit
 }
 
@@ -194,6 +195,7 @@ func Build(inputs []Input, crypto []deadlines.Deadline, now time.Time) Report {
 				d := crypto[i]
 				add("pq:"+id, Deadline{
 					Date: eol.Date{Time: d.Date}, Title: d.Title, Kind: d.Kind, Certainty: d.Status, Fix: d.Fix, Source: d.Source,
+					Verified: d.LastVerified,
 				}, h)
 			}
 		}

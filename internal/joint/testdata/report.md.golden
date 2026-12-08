@@ -47,7 +47,7 @@ Source: <https://endoflife.date/go>
 Distrust (announced), in 99 days, 2 places.
 
 Fix: Get a certificate whose chain has no CA key on P-256 before the date; ask your certificate authority, hosting or CDN provider.  
-Source: <https://blog.google/security/keeping-https-connections-safe-in-chrome/>
+Source: <https://blog.google/security/keeping-https-connections-safe-in-chrome/>, verified on 2026-12-07
 
 - www.example.com:443: ECDSA P-256 (certificate-chain)
 - github.com/example/app: certificate ECDSA P-256 (key-file) `certs/ca.pem`
@@ -57,7 +57,7 @@ Source: <https://blog.google/security/keeping-https-connections-safe-in-chrome/>
 Deprecation (draft), in 1487 days, 2 places.
 
 Fix: Plan the move to ML-KEM and ML-DSA; use larger classical keys only as a stopgap.  
-Source: <https://csrc.nist.gov/pubs/ir/8547/ipd>
+Source: <https://csrc.nist.gov/pubs/ir/8547/ipd>, verified on 2026-12-07
 
 - www.example.com:443: ECDSA P-256 (certificate-chain)
 - github.com/example/app: jsonwebtoken 9.0.2 (library) `package-lock.json`

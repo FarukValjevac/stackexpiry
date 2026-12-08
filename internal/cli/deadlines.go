@@ -8,6 +8,7 @@ import (
 
 	"github.com/FarukValjevac/stackexpiry/internal/deadlines"
 	"github.com/FarukValjevac/stackexpiry/internal/eol"
+	"github.com/FarukValjevac/stackexpiry/internal/joint"
 	"github.com/FarukValjevac/stackexpiry/internal/report"
 )
 
@@ -53,7 +54,7 @@ func deadlinesCmd(args []string, stdout, stderr io.Writer) int {
 			fmt.Fprintln(stdout, "  affects:", a)
 		}
 		fmt.Fprintln(stdout, "  fix:    ", d.Fix)
-		fmt.Fprintln(stdout, "  source: ", d.Source)
+		fmt.Fprintln(stdout, "  source: ", d.Source+joint.Verified(d.LastVerified))
 	}
 	if later > 0 {
 		fmt.Fprintf(stdout, "\n%d more after %s; --lookahead all lists them.\n", later, until.Format(time.DateOnly))

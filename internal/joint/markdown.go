@@ -42,7 +42,7 @@ func (r Report) Markdown(w io.Writer, until time.Time) error {
 		}
 		fmt.Fprintf(&b, "\n### %s: %s\n\n%s, %s, %d %s.\n\n", d.Date, d.Title, strings.ToUpper(what[:1])+what[1:], report.Status(d.Date, r.Generated),
 			len(d.Hits), plural(len(d.Hits), "place", "places"))
-		fmt.Fprintf(&b, "Fix: %s  \nSource: <%s>\n\n", d.Fix, d.Source)
+		fmt.Fprintf(&b, "Fix: %s  \nSource: <%s>%s\n\n", d.Fix, d.Source, Verified(d.Verified))
 		for _, h := range d.Hits {
 			fmt.Fprintf(&b, "- %s: %s\n", h.System, strings.TrimSpace(h.What+" "+code(h.Where)))
 		}
@@ -89,4 +89,12 @@ func plural(n int, one, many string) string {
 		return one
 	}
 	return many
+}
+
+// Verified returns ", verified on YYYY-MM-DD" for a date, or "" when there is none.
+func Verified(t time.Time) string {
+	if t.IsZero() {
+		return ""
+	}
+	return ", verified on " + t.Format(time.DateOnly)
 }

@@ -4,7 +4,7 @@ Crypto deadlines, maintained by pq-readiness (v9.9.9):
   Chrome stops trusting certificate authority keys on ECDSA P-256
   affects: certificates: CA, ECDSA, P-256
   fix:     Get a certificate whose chain has no CA key on P-256 before the date; ask your certificate authority, hosting or CDN provider.
-  source:  https://blog.google/security/keeping-https-connections-safe-in-chrome/
+  source:  https://blog.google/security/keeping-https-connections-safe-in-chrome/, verified on 2026-12-07
 
 1 more after 2027-12-06; --lookahead all lists them.
 
