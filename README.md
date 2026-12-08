@@ -38,8 +38,8 @@ Install it the way you install other tools:
 | Windows | `winget install FarukValjevac.stackexpiry` (waiting for Microsoft's [approval](https://github.com/microsoft/winget-pkgs/pull/498813); until then use `go install` or the `.zip` below) |
 | Any, with Go 1.21 or newer | `go install github.com/FarukValjevac/stackexpiry/cmd/stackexpiry@latest` |
 
-Each new release reaches Homebrew right away. winget takes longer, because Microsoft reviews every version before it
-appears.
+Each new release reaches Homebrew right away. winget gets an older version first and then only v1.0.0 and later,
+because Microsoft reviews every version; for the newest one on Windows, use `go install` or the `.zip`.
 
 You can also download a binary for Linux, macOS or Windows from the
 [latest release](https://github.com/FarukValjevac/stackexpiry/releases/latest), unpack it and put `stackexpiry` in a

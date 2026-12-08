@@ -28,6 +28,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PACKAGES_TOKEN: ${{ secrets.PACKAGES_TOKEN }} # writes to homebrew-tap and the winget-pkgs fork only
       - name: Link that opens the winget pull request, filled in
+        if: ${{ !startsWith(github.ref_name, 'v0.') }} # no winget pull requests before v1.0.0 (D26)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
