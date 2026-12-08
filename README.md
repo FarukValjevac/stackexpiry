@@ -127,21 +127,27 @@ stackexpiry scan --org my-company --format json > stackexpiry.json
 stackexpiry report stackexpiry.json pq-readiness.json > report.md
 ```
 
-In CI, `--fail` makes the job fail when something is due. For GitHub Actions, after installing stackexpiry:
+In GitHub Actions, the stackexpiry Action builds stackexpiry, prints the table, writes a SARIF report and fails the
+step when something has ended or ends within the window:
 
 ```yaml
-- run: stackexpiry scan --fail --lookahead 90d
-```
-
-To see the results as code scanning alerts (an error per version that has ended, a warning per version that ends
-within the window):
-
-```yaml
-- run: stackexpiry scan --format sarif > stackexpiry.sarif
-- uses: github/codeql-action/upload-sarif@v4
+- uses: actions/checkout@v7
+- uses: FarukValjevac/stackexpiry@main
   with:
-    sarif_file: stackexpiry.sarif
+    lookahead: 90d
+    upload-sarif: "true"   # code scanning alerts: an error per version that has ended, a warning per one that is due
 ```
+
+| Input | Default | What it does |
+| --- | --- | --- |
+| `path` | `.` | Folder to scan |
+| `lookahead` | `1y` | How far ahead a deadline counts as due: `90d`, `6m`, `1y` or `all` |
+| `fail-on-findings` | `true` | Fail the step when something has ended or ends within the window |
+| `sarif-file` | `stackexpiry.sarif` | Where to write the SARIF report |
+| `upload-sarif` | `false` | Upload the report to GitHub code scanning |
+
+The inputs have the same names as in pq-readiness's Action. In other CI systems, run `stackexpiry scan --fail` after
+installing it; `--format sarif` writes the report.
 
 Exit codes: `0` done, `1` something has ended or ends within the window (only with `--fail`) or a system could not
 be read, `2` wrong usage.

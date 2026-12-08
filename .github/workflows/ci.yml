@@ -36,3 +36,20 @@ jobs:
       - run: go tool golangci-lint run ./...
       - name: known vulnerabilities in Go and the dependencies
         run: go tool govulncheck ./...
+
+  action:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./
+        with:
+          path: internal/cli/testdata/scan-project
+          lookahead: all
+          fail-on-findings: "false"
+      - name: The SARIF report lists the ended versions
+        shell: bash
+        run: |
+          grep -q '"level": "error"' stackexpiry.sarif
