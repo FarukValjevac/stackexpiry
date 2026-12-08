@@ -123,7 +123,12 @@ Each story lists its sub-issues on GitHub.
 
 ### [SE US-15](https://github.com/FarukValjevac/stackexpiry/issues/128) More version files, open for first-time contributors
 
-- Good first issues. Keep at least one `good first issue` open, so GitHub invites visitors to contribute (D17).
+- Good first issues: Terraform `required_version`, `.go-version`, `volta.node`, `mise.toml` (done).
+
+### [SE US-22](https://github.com/FarukValjevac/stackexpiry/issues/200) Two more version files, for first-time contributors
+
+- `go.work` and the `ruby` line of a `Gemfile`, each small enough to finish within 12 hours (D25). Keep at least one
+  `good first issue` open, so GitHub invites visitors to contribute (D17).
 
 ### Later
 
