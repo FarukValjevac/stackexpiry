@@ -7,6 +7,7 @@
   "items": [
     {
       "system": "testdata/scan-project",
+      "repository": "github.com/example/app",
       "product": "github-runners",
       "label": "GitHub-hosted runner image",
       "cycle": "ubuntu-20.04",
@@ -26,6 +27,7 @@
     },
     {
       "system": "testdata/scan-project",
+      "repository": "github.com/example/app",
       "product": "go",
       "label": "Go",
       "cycle": "1.24",
@@ -44,6 +46,7 @@
     },
     {
       "system": "testdata/scan-project",
+      "repository": "github.com/example/app",
       "product": "go",
       "label": "Go",
       "cycle": "1.25",
@@ -62,6 +65,7 @@
     },
     {
       "system": "testdata/scan-project",
+      "repository": "github.com/example/app",
       "product": "go",
       "label": "Go",
       "cycle": "1.27",

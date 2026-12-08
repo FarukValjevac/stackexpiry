@@ -18,8 +18,9 @@ const SchemaVersion = 1
 
 // System is one scanned folder or repository and its results.
 type System struct {
-	Name    string
-	Results []match.Result
+	Name       string
+	Repository string // normalised origin remote, host/owner/repo; empty when there is none
+	Results    []match.Result
 }
 
 // States of a result in the JSON output.
@@ -42,6 +43,7 @@ type document struct {
 
 type item struct {
 	System     string   `json:"system"`
+	Repository *string  `json:"repository"`
 	Product    string   `json:"product"`
 	Label      string   `json:"label"`
 	Cycle      string   `json:"cycle"`
@@ -75,7 +77,7 @@ func JSON(w io.Writer, systems []System, until, now time.Time, version string) e
 	for _, s := range systems {
 		for _, r := range s.Results {
 			doc.Items = append(doc.Items, item{
-				System: s.Name, Product: r.Product, Label: r.Label, Cycle: r.Cycle, Value: r.Value,
+				System: s.Name, Repository: orNil(s.Repository), Product: r.Product, Label: r.Label, Cycle: r.Cycle, Value: r.Value,
 				Version: r.Version, Confidence: string(r.Confidence), Location: location{r.File, r.Line},
 				EndOfLife: r.EOL, State: State(r, until, now), DaysLeft: daysLeft(r.EOL, now),
 				Source: r.Source, Fix: orNil(r.Fix), Note: r.Note,

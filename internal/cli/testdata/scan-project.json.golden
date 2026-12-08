@@ -7,6 +7,7 @@
   "items": [
     {
       "system": "testdata/scan-project",
+      "repository": "github.com/example/scan-project",
       "product": "github-runners",
       "label": "GitHub-hosted runner image",
       "cycle": "ubuntu-20.04",
@@ -26,6 +27,7 @@
     },
     {
       "system": "testdata/scan-project",
+      "repository": "github.com/example/scan-project",
       "product": "go",
       "label": "Go",
       "cycle": "1.24",
@@ -45,6 +47,7 @@
     },
     {
       "system": "testdata/scan-project",
+      "repository": "github.com/example/scan-project",
       "product": "anthropic-models",
       "label": "Anthropic model",
       "cycle": "claude-3-haiku-20240307",
@@ -64,6 +67,7 @@
     },
     {
       "system": "testdata/scan-project",
+      "repository": "github.com/example/scan-project",
       "product": "go",
       "label": "Go",
       "cycle": "1.25",
@@ -83,6 +87,7 @@
     },
     {
       "system": "testdata/scan-project",
+      "repository": "github.com/example/scan-project",
       "product": "bedrock-models",
       "label": "Amazon Bedrock model",
       "cycle": "anthropic.claude-sonnet-4-20250514-v1:0",
@@ -102,6 +107,7 @@
     },
     {
       "system": "testdata/scan-project",
+      "repository": "github.com/example/scan-project",
       "product": "github-runners",
       "label": "GitHub-hosted runner image",
       "cycle": "ubuntu-24.04",
@@ -121,6 +127,7 @@
     },
     {
       "system": "testdata/scan-project",
+      "repository": "github.com/example/scan-project",
       "product": "go",
       "label": "Go",
       "cycle": "1.27",

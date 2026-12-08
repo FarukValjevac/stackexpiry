@@ -13,10 +13,12 @@ import (
 	"strings"
 )
 
-// Source is one system to scan: Name is how the user named it, Dir is the local folder that holds it.
+// Source is one system to scan: Name is how the user named it, Dir is the local folder that holds it. Repository is
+// the normalised clone URL (host/owner/repo) of a Git URL; for a folder it is empty, see Repository.
 type Source struct {
-	Name string
-	Dir  string
+	Name       string
+	Dir        string
+	Repository string
 }
 
 // ReadList reads one folder or Git URL per line; blank lines and lines starting with # are skipped.
@@ -45,7 +47,7 @@ func Fetch(ctx context.Context, entries []string, tmp string) (srcs []Source, er
 				errs = append(errs, fmt.Errorf("no folder at %s", e))
 				continue
 			}
-			srcs = append(srcs, Source{Name: e, Dir: e})
+			srcs = append(srcs, Source{Name: e, Dir: e}) // Repository: the caller reads it with Repository(Dir)
 			continue
 		}
 		dir := filepath.Join(tmp, strconv.Itoa(i))
@@ -56,7 +58,7 @@ func Fetch(ctx context.Context, entries []string, tmp string) (srcs []Source, er
 			errs = append(errs, fmt.Errorf("cannot clone %s: %s", e, strings.TrimSpace(string(out))))
 			continue
 		}
-		srcs = append(srcs, Source{Name: e, Dir: dir})
+		srcs = append(srcs, Source{Name: e, Dir: dir, Repository: Normalize(e)})
 	}
 	return srcs, errs
 }

@@ -6,6 +6,8 @@ import (
 	"io"
 	"runtime/debug"
 	"time"
+
+	"github.com/FarukValjevac/stackexpiry/internal/sources"
 )
 
 // Version is the build version; cmd/stackexpiry sets it from -ldflags.
@@ -13,6 +15,10 @@ var Version = "dev"
 
 // now is the current time; tests replace it.
 var now = time.Now
+
+// repository names the git repository that holds a folder (INTERFACES.md C4); tests replace it, since the answer
+// depends on the clone the tests run in.
+var repository = sources.Repository
 
 const usage = `Usage:
   stackexpiry scan [--offline] [--lookahead 1y] [--fail] [--format text] [--repos FILE] [--org NAME] [path...]

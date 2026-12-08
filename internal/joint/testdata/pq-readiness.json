@@ -7,6 +7,7 @@
   "items": [
     {
       "system": "www.example.com:443",
+      "repository": null,
       "check": "tls-key-exchange",
       "verdict": "not-ready",
       "severity": "high",
@@ -19,6 +20,7 @@
     },
     {
       "system": "www.example.com:443",
+      "repository": null,
       "check": "certificate-chain",
       "verdict": "not-ready",
       "severity": "medium",
@@ -33,7 +35,8 @@
       "component": null
     },
     {
-      "system": "testdata/scan-project",
+      "system": "../app",
+      "repository": "github.com/example/app",
       "check": "jwt-rs256",
       "verdict": null,
       "severity": "medium",
@@ -51,6 +54,7 @@
     },
     {
       "system": "api.example.com:443",
+      "repository": null,
       "check": "tls-key-exchange",
       "verdict": "ready",
       "severity": "low",
@@ -62,7 +66,8 @@
       "component": null
     },
     {
-      "system": "testdata/scan-project",
+      "system": "../app",
+      "repository": "github.com/example/app",
       "check": "library",
       "verdict": null,
       "severity": "medium",
@@ -79,7 +84,8 @@
       "status": "needs-action"
     },
     {
-      "system": "testdata/scan-project",
+      "system": "../app",
+      "repository": "github.com/example/app",
       "check": "key-file",
       "verdict": null,
       "severity": "low",
