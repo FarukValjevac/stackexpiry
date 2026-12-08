@@ -167,7 +167,8 @@ withdrawn entry needs an issue too, but no version bump. Adding an entry, fixing
 
 ## Releases
 
-The maintainer tags a release: `git tag -a v0.2.0 -m v0.2.0 && git push origin v0.2.0`. The release workflow then
+A release is a tag: `git tag -a v0.3.0 -m v0.3.0 && git push origin v0.3.0`. Below v1.0.0 the maintainer's coding
+agent may tag releases; v1.0.0 and later the maintainer tags them (D24). The release workflow then
 builds the binaries with GoReleaser (`.goreleaser.yaml`), attaches them to the GitHub release, updates the
 Homebrew cask in [homebrew-tap](https://github.com/FarukValjevac/homebrew-tap) and pushes the winget manifests to
 [the winget-pkgs fork](https://github.com/FarukValjevac/winget-pkgs). The maintainer then opens the pull request to
