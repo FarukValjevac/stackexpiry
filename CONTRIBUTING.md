@@ -68,8 +68,8 @@ Every pull request should include a test and keep `go test ./...` green.
 
 Every deadline stackexpiry keeps itself is one small YAML file in `registry/<area>/<product>.yaml`, with no code
 change needed to add one. You can add or fix one in the GitHub web editor; CI checks it and tells you which field
-is wrong and why. Locally: `go run ./cmd/stackexpiry registry check`. Scans do not use these files yet; that
-comes with the detectors for CI runners and AI models.
+is wrong and why. Locally: `go run ./cmd/stackexpiry registry check`. Scans look these files up before
+endoflife.date.
 
 The shape:
 

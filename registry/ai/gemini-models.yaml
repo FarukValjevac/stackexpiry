@@ -1,0 +1,405 @@
+# Shutdown dates of models in the Gemini API, from Google's deprecations page. Google gives them as the earliest
+# possible dates and announces the exact date in advance. After it, requests that name the model fail.
+product: gemini-models
+title: Gemini API model
+match:
+  - "gemini-4-argon"
+  - "gemini-3.1-flash-lite"
+  - "gemini-3-pro-preview"
+  - "gemini-3.1-flash-lite-preview"
+  - "gemini-2.5-pro"
+  - "gemini-2.5-computer-use-preview-10-2025"
+  - "gemini-2.5-pro-preview-03-25"
+  - "gemini-2.5-pro-preview-05-06"
+  - "gemini-2.5-pro-preview-06-05"
+  - "gemini-2.5-flash"
+  - "gemini-2.5-flash-lite-preview-09-2025"
+  - "gemini-2.5-flash-preview-05-20"
+  - "gemini-2.5-flash-preview-09-2025"
+  - "gemini-2.0-flash"
+  - "gemini-2.0-flash-001"
+  - "gemini-2.0-flash-lite"
+  - "gemini-2.0-flash-lite-001"
+  - "gemini-2.0-flash-lite-preview"
+  - "gemini-2.0-flash-lite-preview-02-05"
+  - "gemini-3.1-flash-tts-preview"
+  - "gemini-2.5-flash-preview-tts"
+  - "gemini-2.5-pro-preview-tts"
+  - "gemini-2.5-flash-native-audio-preview-12-2025"
+  - "gemini-live-2.5-flash-preview"
+  - "gemini-2.0-flash-live-001"
+  - "gemini-embedding-001"
+  - "gemini-embedding-2-preview"
+  - "text-embedding-004"
+  - "embedding-001"
+  - "embedding-gecko-001"
+  - "gemini-embedding-exp"
+  - "gemini-embedding-exp-03-07"
+  - "gemini-2.5-flash-image"
+  - "gemini-3.1-flash-image-preview"
+  - "gemini-3-pro-image-preview"
+  - "gemini-2.5-flash-image-preview"
+  - "gemini-2.0-flash-preview-image-generation"
+  - "imagen-4.0-generate-001"
+  - "imagen-4.0-ultra-generate-001"
+  - "imagen-4.0-fast-generate-001"
+  - "imagen-4.0-generate-preview-06-06"
+  - "imagen-4.0-ultra-generate-preview-06-06"
+  - "imagen-3.0-generate-002"
+  - "veo-3.1-lite-generate-preview"
+  - "veo-3.1-generate-preview"
+  - "veo-3.1-fast-generate-preview"
+  - "gemini-omni-flash-preview"
+  - "veo-3.0-generate-001"
+  - "veo-3.0-fast-generate-001"
+  - "veo-2.0-generate-001"
+  - "veo-3.0-generate-preview"
+  - "veo-3.0-fast-generate-preview"
+  - "gemini-omni-1.1-flash"
+  - "gemini-robotics-er-1.6-preview"
+  - "gemini-robotics-er-1.5-preview"
+  - "deep-research-pro-preview-12-2025"
+  - "antigravity-preview-05-2026"
+entries:
+  - version: "gemini-4-argon"
+    date: 2026-12-15
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-4-carbon."
+    last_verified: 2026-12-08
+  - version: "gemini-3.1-flash-lite"
+    date: 2027-05-07
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.5-flash-lite."
+    last_verified: 2026-12-08
+  - version: "gemini-3-pro-preview"
+    date: 2026-03-09
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.1-pro-preview."
+    last_verified: 2026-12-08
+  - version: "gemini-3.1-flash-lite-preview"
+    date: 2026-05-25
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.1-flash-lite."
+    last_verified: 2026-12-08
+  - version: "gemini-2.5-pro"
+    date: 2026-12-01
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.8-flash."
+    last_verified: 2026-12-08
+  - version: "gemini-2.5-computer-use-preview-10-2025"
+    date: 2026-07-28
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.8-flash."
+    last_verified: 2026-12-08
+  - version: "gemini-2.5-pro-preview-03-25"
+    date: 2025-12-02
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.8-flash."
+    last_verified: 2026-12-08
+  - version: "gemini-2.5-pro-preview-05-06"
+    date: 2025-12-02
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.8-flash."
+    last_verified: 2026-12-08
+  - version: "gemini-2.5-pro-preview-06-05"
+    date: 2025-12-02
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.8-flash."
+    last_verified: 2026-12-08
+  - version: "gemini-2.5-flash"
+    date: 2026-12-01
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.5-flash-lite."
+    last_verified: 2026-12-08
+  - version: "gemini-2.5-flash-lite-preview-09-2025"
+    date: 2026-03-31
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.1-flash-lite."
+    last_verified: 2026-12-08
+  - version: "gemini-2.5-flash-preview-05-20"
+    date: 2025-11-18
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.6-flash."
+    last_verified: 2026-12-08
+  - version: "gemini-2.5-flash-preview-09-2025"
+    date: 2026-02-17
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.5-flash-lite."
+    last_verified: 2026-12-08
+  - version: "gemini-2.0-flash"
+    date: 2026-06-01
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.6-flash."
+    last_verified: 2026-12-08
+  - version: "gemini-2.0-flash-001"
+    date: 2026-06-01
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.6-flash."
+    last_verified: 2026-12-08
+  - version: "gemini-2.0-flash-lite"
+    date: 2026-06-01
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.1-flash-lite."
+    last_verified: 2026-12-08
+  - version: "gemini-2.0-flash-lite-001"
+    date: 2026-06-01
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.1-flash-lite."
+    last_verified: 2026-12-08
+  - version: "gemini-2.0-flash-lite-preview"
+    date: 2025-12-09
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.1-flash-lite."
+    last_verified: 2026-12-08
+  - version: "gemini-2.0-flash-lite-preview-02-05"
+    date: 2025-12-09
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.1-flash-lite."
+    last_verified: 2026-12-08
+  - version: "gemini-3.1-flash-tts-preview"
+    date: 2026-12-18
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.8-flash-tts or gemini-3.8-flash-lite-tts."
+    last_verified: 2026-12-08
+  - version: "gemini-2.5-flash-preview-tts"
+    date: 2026-12-18
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.8-flash-tts or gemini-3.8-flash-lite-tts."
+    last_verified: 2026-12-08
+  - version: "gemini-2.5-pro-preview-tts"
+    date: 2026-12-18
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.8-flash-tts or gemini-3.8-flash-lite-tts."
+    last_verified: 2026-12-08
+  - version: "gemini-2.5-flash-native-audio-preview-12-2025"
+    date: 2027-03-31
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-4-live."
+    last_verified: 2026-12-08
+  - version: "gemini-live-2.5-flash-preview"
+    date: 2025-12-09
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-4-live."
+    last_verified: 2026-12-08
+  - version: "gemini-2.0-flash-live-001"
+    date: 2025-12-09
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-4-live."
+    last_verified: 2026-12-08
+  - version: "gemini-embedding-001"
+    date: 2028-05-14
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-embedding-2."
+    last_verified: 2026-12-08
+  - version: "gemini-embedding-2-preview"
+    date: 2026-11-06
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-embedding-2."
+    last_verified: 2026-12-08
+  - version: "text-embedding-004"
+    date: 2026-01-14
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-embedding-2."
+    last_verified: 2026-12-08
+  - version: "embedding-001"
+    date: 2025-10-30
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-embedding-2."
+    last_verified: 2026-12-08
+  - version: "embedding-gecko-001"
+    date: 2025-10-30
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-embedding-2."
+    last_verified: 2026-12-08
+  - version: "gemini-embedding-exp"
+    date: 2025-10-30
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-embedding-2."
+    last_verified: 2026-12-08
+  - version: "gemini-embedding-exp-03-07"
+    date: 2025-10-30
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-embedding-2."
+    last_verified: 2026-12-08
+  - version: "gemini-2.5-flash-image"
+    date: 2027-03-15
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3.1-flash-lite-image."
+    last_verified: 2026-12-08
+  - version: "gemini-3.1-flash-image-preview"
+    date: 2026-06-25
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-nano-banana-2.1."
+    last_verified: 2026-12-08
+  - version: "gemini-3-pro-image-preview"
+    date: 2026-06-25
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-3-pro-image."
+    last_verified: 2026-12-08
+  - version: "gemini-2.5-flash-image-preview"
+    date: 2026-01-15
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-nano-banana-2.1."
+    last_verified: 2026-12-08
+  - version: "gemini-2.0-flash-preview-image-generation"
+    date: 2025-11-14
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-nano-banana-2.1."
+    last_verified: 2026-12-08
+  - version: "imagen-4.0-generate-001"
+    date: 2026-08-17
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-nano-banana-2.1."
+    last_verified: 2026-12-08
+  - version: "imagen-4.0-ultra-generate-001"
+    date: 2026-08-17
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-nano-banana-2.1."
+    last_verified: 2026-12-08
+  - version: "imagen-4.0-fast-generate-001"
+    date: 2026-08-17
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-nano-banana-2.1."
+    last_verified: 2026-12-08
+  - version: "imagen-4.0-generate-preview-06-06"
+    date: 2026-02-17
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-nano-banana-2.1."
+    last_verified: 2026-12-08
+  - version: "imagen-4.0-ultra-generate-preview-06-06"
+    date: 2026-02-17
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-nano-banana-2.1."
+    last_verified: 2026-12-08
+  - version: "imagen-3.0-generate-002"
+    date: 2025-11-10
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-nano-banana-2.1."
+    last_verified: 2026-12-08
+  - version: "veo-3.1-lite-generate-preview"
+    date: 2026-10-22
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-omni-1.2-flash."
+    last_verified: 2026-12-08
+  - version: "veo-3.1-generate-preview"
+    date: 2026-10-22
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-omni-1.2-flash."
+    last_verified: 2026-12-08
+  - version: "veo-3.1-fast-generate-preview"
+    date: 2026-10-22
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-omni-1.2-flash."
+    last_verified: 2026-12-08
+  - version: "gemini-omni-flash-preview"
+    date: 2026-10-22
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-omni-1.2-flash."
+    last_verified: 2026-12-08
+  - version: "veo-3.0-generate-001"
+    date: 2026-06-30
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-omni-1.2-flash, or to the GA models on the Gemini Enterprise Agent Platform."
+    last_verified: 2026-12-08
+  - version: "veo-3.0-fast-generate-001"
+    date: 2026-06-30
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-omni-1.2-flash, or to the GA models on the Gemini Enterprise Agent Platform."
+    last_verified: 2026-12-08
+  - version: "veo-2.0-generate-001"
+    date: 2026-06-30
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-omni-1.2-flash, or to the GA models on the Gemini Enterprise Agent Platform."
+    last_verified: 2026-12-08
+  - version: "veo-3.0-generate-preview"
+    date: 2025-11-12
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-omni-1.2-flash."
+    last_verified: 2026-12-08
+  - version: "veo-3.0-fast-generate-preview"
+    date: 2025-11-12
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-omni-1.2-flash."
+    last_verified: 2026-12-08
+  - version: "gemini-omni-1.1-flash"
+    date: 2026-12-03
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-omni-1.2-flash."
+    last_verified: 2026-12-08
+  - version: "gemini-robotics-er-1.6-preview"
+    date: 2026-08-31
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-robotics-er-2-preview."
+    last_verified: 2026-12-08
+  - version: "gemini-robotics-er-1.5-preview"
+    date: 2026-04-30
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to gemini-robotics-er-2-preview."
+    last_verified: 2026-12-08
+  - version: "deep-research-pro-preview-12-2025"
+    date: 2026-10-23
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to deep-research-preview-04-2026."
+    last_verified: 2026-12-08
+  - version: "antigravity-preview-05-2026"
+    date: 2026-10-05
+    status: retirement
+    source: https://aistudio.google.com/docs/deprecations
+    fix: "Move to antigravity-preview-09-2026."
+    last_verified: 2026-12-08

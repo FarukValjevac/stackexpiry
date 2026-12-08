@@ -1,0 +1,839 @@
+# Shutdown dates of OpenAI models in the OpenAI API, from OpenAI's deprecations page. After the date, requests that
+# name the model fail.
+product: openai-models
+title: OpenAI model
+match:
+  - "gpt-5"
+  - "gpt-5-2025-08-07"
+  - "gpt-5-mini"
+  - "gpt-5-mini-2025-08-07"
+  - "gpt-5-nano"
+  - "gpt-5-nano-2025-08-07"
+  - "gpt-5-pro"
+  - "gpt-5-pro-2025-10-06"
+  - "o3"
+  - "o3-2025-04-16"
+  - "o3-pro"
+  - "o3-pro-2025-06-10"
+  - "tts-1"
+  - "tts-1-hd"
+  - "gpt-4o-mini-tts"
+  - "gpt-4o-mini-tts-2025-03-20"
+  - "gpt-4o-mini-tts-2025-12-15"
+  - "gpt-4o-2024-08-06"
+  - "gpt-4o-2024-11-20"
+  - "gpt-4o-mini-2024-07-18"
+  - "gpt-4.1-2025-04-14"
+  - "gpt-4.1-mini-2025-04-14"
+  - "gpt-realtime"
+  - "gpt-realtime-2025-08-28"
+  - "gpt-4o-realtime"
+  - "gpt-audio"
+  - "gpt-audio-2025-08-28"
+  - "gpt-4o-audio"
+  - "gpt-audio-mini"
+  - "gpt-audio-mini-2025-12-15"
+  - "gpt-4o-mini-audio"
+  - "gpt-realtime-mini"
+  - "gpt-realtime-mini-2025-12-15"
+  - "gpt-4o-mini-realtime"
+  - "gpt-4o-mini-transcribe-2025-03-20"
+  - "gpt-5.5-cyber-preview"
+  - "gpt-image-2"
+  - "gpt-image-2-2026-04-21"
+  - "whisper-1"
+  - "gpt-4o-transcribe"
+  - "gpt-4o-mini-transcribe"
+  - "gpt-4o-mini-transcribe-2025-12-15"
+  - "gpt-4o-transcribe-diarize"
+  - "gpt-5.3-codex"
+  - "gpt-5.1"
+  - "gpt-5.1-2025-11-13"
+  - "gpt-5.4-nano"
+  - "gpt-5.4-nano-2026-03-17"
+  - "gpt-realtime-2"
+  - "gpt-live-1"
+  - "gpt-3.5-turbo-0125"
+  - "gpt-3.5-turbo"
+  - "gpt-3.5-turbo-completions"
+  - "o4-mini-2025-04-16"
+  - "o4-mini"
+  - "ft-o4-mini-2025-04-16"
+  - "gpt-4-0613"
+  - "gpt-4"
+  - "gpt-4-0613-completions"
+  - "gpt-4-completions"
+  - "gpt-4-1106-preview"
+  - "gpt-4-turbo"
+  - "gpt-4-turbo-2024-04-09"
+  - "gpt-4-turbo-completions"
+  - "gpt-4o-2024-05-13"
+  - "o1-2024-12-17"
+  - "o1"
+  - "o3-mini-2025-01-31"
+  - "o3-mini"
+  - "gpt-4.1-nano"
+  - "gpt-4.1-nano-2025-04-14"
+  - "gpt-image-1"
+  - "o1-pro-2025-03-19"
+  - "o1-pro"
+  - "gpt-5.4-cyber"
+  - "gpt-3.5-turbo-instruct"
+  - "babbage-002"
+  - "davinci-002"
+  - "gpt-3.5-turbo-1106"
+  - "sora-2"
+  - "sora-2-pro"
+  - "sora-2-2025-10-06"
+  - "sora-2-2025-12-08"
+  - "sora-2-pro-2025-10-06"
+  - "gpt-5.2-chat-latest"
+  - "gpt-5.3-chat-latest"
+  - "computer-use-preview-2025-03-11"
+  - "computer-use-preview"
+  - "gpt-4o-mini-search-preview-2025-03-11"
+  - "gpt-4o-search-preview-2025-03-11"
+  - "gpt-5.1-codex-mini"
+  - "gpt-5-chat-latest"
+  - "gpt-5-codex"
+  - "gpt-5.1-chat-latest"
+  - "gpt-5.1-codex"
+  - "gpt-5.1-codex-max"
+  - "o3-deep-research-2025-06-26"
+  - "o3-deep-research"
+  - "o4-mini-deep-research-2025-06-26"
+  - "o4-mini-deep-research"
+  - "gpt-5.2-codex"
+  - "gpt-audio-mini-2025-10-06"
+  - "gpt-realtime-mini-2025-10-06"
+  - "dall-e-2"
+  - "dall-e-3"
+  - "gpt-4o-realtime-preview"
+  - "gpt-4o-realtime-preview-2025-06-03"
+  - "gpt-4o-realtime-preview-2024-12-17"
+  - "gpt-4o-mini-realtime-preview"
+  - "gpt-4o-audio-preview"
+  - "gpt-4o-mini-audio-preview"
+  - "gpt-4-0314"
+  - "gpt-4-0125-preview"
+  - "gpt-4-turbo-preview"
+  - "gpt-4-turbo-preview-completions"
+  - "chatgpt-4o-latest"
+  - "codex-mini-latest"
+  - "text-moderation-007"
+  - "text-moderation-stable"
+entries:
+  - version: "gpt-5"
+    date: 2026-12-11
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6.2-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-5-2025-08-07"
+    date: 2026-12-11
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6.2-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-5-mini"
+    date: 2026-12-11
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6.1-terra."
+    last_verified: 2026-12-08
+  - version: "gpt-5-mini-2025-08-07"
+    date: 2026-12-11
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6.1-terra."
+    last_verified: 2026-12-08
+  - version: "gpt-5-nano"
+    date: 2026-12-11
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6-luna."
+    last_verified: 2026-12-08
+  - version: "gpt-5-nano-2025-08-07"
+    date: 2026-12-11
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6-luna."
+    last_verified: 2026-12-08
+  - version: "gpt-5-pro"
+    date: 2026-12-11
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6.2-sol with reasoning.mode pro in the Responses API."
+    last_verified: 2026-12-08
+  - version: "gpt-5-pro-2025-10-06"
+    date: 2026-12-11
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6.2-sol with reasoning.mode pro in the Responses API."
+    last_verified: 2026-12-08
+  - version: "o3"
+    date: 2026-12-11
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6.2-sol."
+    last_verified: 2026-12-08
+  - version: "o3-2025-04-16"
+    date: 2026-12-11
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6.2-sol."
+    last_verified: 2026-12-08
+  - version: "o3-pro"
+    date: 2026-12-11
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6.2-sol with reasoning.mode pro in the Responses API."
+    last_verified: 2026-12-08
+  - version: "o3-pro-2025-06-10"
+    date: 2026-12-11
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6.2-sol with reasoning.mode pro in the Responses API."
+    last_verified: 2026-12-08
+  - version: "tts-1"
+    date: 2027-01-06
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-realtime-2.1-mini."
+    last_verified: 2026-12-08
+  - version: "tts-1-hd"
+    date: 2027-01-06
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-realtime-2.1-mini."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-mini-tts"
+    date: 2027-01-06
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-realtime-2.1-mini."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-mini-tts-2025-03-20"
+    date: 2027-01-06
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-realtime-2.1-mini."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-mini-tts-2025-12-15"
+    date: 2027-01-06
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-realtime-2.1-mini."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-2024-08-06"
+    date: 2027-01-14
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6-luna."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-2024-11-20"
+    date: 2027-01-14
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6-luna."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-mini-2024-07-18"
+    date: 2027-01-14
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6-luna."
+    last_verified: 2026-12-08
+  - version: "gpt-4.1-2025-04-14"
+    date: 2027-01-14
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6-luna."
+    last_verified: 2026-12-08
+  - version: "gpt-4.1-mini-2025-04-14"
+    date: 2027-01-14
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6-luna."
+    last_verified: 2026-12-08
+  - version: "gpt-realtime"
+    date: 2027-01-20
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-realtime-2.1."
+    last_verified: 2026-12-08
+  - version: "gpt-realtime-2025-08-28"
+    date: 2027-01-20
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-realtime-2.1."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-realtime"
+    date: 2027-01-20
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-realtime-2.1."
+    last_verified: 2026-12-08
+  - version: "gpt-audio"
+    date: 2027-01-20
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-audio-1.5."
+    last_verified: 2026-12-08
+  - version: "gpt-audio-2025-08-28"
+    date: 2027-01-20
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-audio-1.5."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-audio"
+    date: 2027-01-20
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-audio-1.5."
+    last_verified: 2026-12-08
+  - version: "gpt-audio-mini"
+    date: 2027-01-20
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-audio-1.5."
+    last_verified: 2026-12-08
+  - version: "gpt-audio-mini-2025-12-15"
+    date: 2027-01-20
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-audio-1.5."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-mini-audio"
+    date: 2027-01-20
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-audio-1.5."
+    last_verified: 2026-12-08
+  - version: "gpt-realtime-mini"
+    date: 2027-01-20
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-realtime-2.1-mini."
+    last_verified: 2026-12-08
+  - version: "gpt-realtime-mini-2025-12-15"
+    date: 2027-01-20
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-realtime-2.1-mini."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-mini-realtime"
+    date: 2027-01-20
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-realtime-2.1-mini."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-mini-transcribe-2025-03-20"
+    date: 2027-01-20
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-4o-mini-transcribe-2025-12-15."
+    last_verified: 2026-12-08
+  - version: "gpt-5.5-cyber-preview"
+    date: 2027-02-01
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to the most capable cyber model available to you."
+    last_verified: 2026-12-08
+  - version: "gpt-image-2"
+    date: 2027-02-10
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-image-2.6-sunburst or gpt-image-2.6-flare."
+    last_verified: 2026-12-08
+  - version: "gpt-image-2-2026-04-21"
+    date: 2027-02-10
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-image-2.6-sunburst or gpt-image-2.6-flare."
+    last_verified: 2026-12-08
+  - version: "whisper-1"
+    date: 2027-02-26
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-live-transcribe or gpt-transcribe."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-transcribe"
+    date: 2027-02-26
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-live-transcribe or gpt-transcribe."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-mini-transcribe"
+    date: 2027-02-26
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-live-transcribe or gpt-transcribe."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-mini-transcribe-2025-12-15"
+    date: 2027-02-26
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-live-transcribe or gpt-transcribe."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-transcribe-diarize"
+    date: 2027-02-26
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-live-transcribe or gpt-transcribe."
+    last_verified: 2026-12-08
+  - version: "gpt-5.3-codex"
+    date: 2027-04-01
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6.2-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-5.1"
+    date: 2027-04-01
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6.2-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-5.1-2025-11-13"
+    date: 2027-04-01
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6.2-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-5.4-nano"
+    date: 2027-04-01
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6-luna."
+    last_verified: 2026-12-08
+  - version: "gpt-5.4-nano-2026-03-17"
+    date: 2027-04-01
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-6-luna."
+    last_verified: 2026-12-08
+  - version: "gpt-realtime-2"
+    date: 2027-06-01
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-realtime-2.1."
+    last_verified: 2026-12-08
+  - version: "gpt-live-1"
+    date: 2027-06-01
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-live-1.1."
+    last_verified: 2026-12-08
+  - version: "gpt-3.5-turbo-0125"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-terra."
+    last_verified: 2026-12-08
+  - version: "gpt-3.5-turbo"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-terra."
+    last_verified: 2026-12-08
+  - version: "gpt-3.5-turbo-completions"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-terra."
+    last_verified: 2026-12-08
+  - version: "o4-mini-2025-04-16"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-terra."
+    last_verified: 2026-12-08
+  - version: "o4-mini"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-terra."
+    last_verified: 2026-12-08
+  - version: "ft-o4-mini-2025-04-16"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-terra."
+    last_verified: 2026-12-08
+  - version: "gpt-4-0613"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-4"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-4-0613-completions"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-4-completions"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-4-1106-preview"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-4-turbo"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-4-turbo-2024-04-09"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-4-turbo-completions"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-2024-05-13"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "o1-2024-12-17"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "o1"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "o3-mini-2025-01-31"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "o3-mini"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-4.1-nano"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-luna."
+    last_verified: 2026-12-08
+  - version: "gpt-4.1-nano-2025-04-14"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-luna."
+    last_verified: 2026-12-08
+  - version: "gpt-image-1"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-image-2.5-sunburst or gpt-image-2.5-flare."
+    last_verified: 2026-12-08
+  - version: "o1-pro-2025-03-19"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol with reasoning.mode pro."
+    last_verified: 2026-12-08
+  - version: "o1-pro"
+    date: 2026-10-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol with reasoning.mode pro."
+    last_verified: 2026-12-08
+  - version: "gpt-5.4-cyber"
+    date: 2026-10-01
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to the most capable cyber model available to you."
+    last_verified: 2026-12-08
+  - version: "gpt-3.5-turbo-instruct"
+    date: 2026-09-28
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-terra."
+    last_verified: 2026-12-08
+  - version: "babbage-002"
+    date: 2026-09-28
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-terra."
+    last_verified: 2026-12-08
+  - version: "davinci-002"
+    date: 2026-09-28
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-terra."
+    last_verified: 2026-12-08
+  - version: "gpt-3.5-turbo-1106"
+    date: 2026-09-28
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-terra."
+    last_verified: 2026-12-08
+  - version: "sora-2"
+    date: 2026-09-24
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "No one-to-one replacement; the source lists the options."
+    last_verified: 2026-12-08
+  - version: "sora-2-pro"
+    date: 2026-09-24
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "No one-to-one replacement; the source lists the options."
+    last_verified: 2026-12-08
+  - version: "sora-2-2025-10-06"
+    date: 2026-09-24
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "No one-to-one replacement; the source lists the options."
+    last_verified: 2026-12-08
+  - version: "sora-2-2025-12-08"
+    date: 2026-09-24
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "No one-to-one replacement; the source lists the options."
+    last_verified: 2026-12-08
+  - version: "sora-2-pro-2025-10-06"
+    date: 2026-09-24
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "No one-to-one replacement; the source lists the options."
+    last_verified: 2026-12-08
+  - version: "gpt-5.2-chat-latest"
+    date: 2026-08-10
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-5.3-chat-latest"
+    date: 2026-08-10
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "computer-use-preview-2025-03-11"
+    date: 2026-07-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-terra."
+    last_verified: 2026-12-08
+  - version: "computer-use-preview"
+    date: 2026-07-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-terra."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-mini-search-preview-2025-03-11"
+    date: 2026-07-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-terra."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-search-preview-2025-03-11"
+    date: 2026-07-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-terra."
+    last_verified: 2026-12-08
+  - version: "gpt-5.1-codex-mini"
+    date: 2026-07-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-terra."
+    last_verified: 2026-12-08
+  - version: "gpt-5-chat-latest"
+    date: 2026-07-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-5-codex"
+    date: 2026-07-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-5.1-chat-latest"
+    date: 2026-07-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-5.1-codex"
+    date: 2026-07-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-5.1-codex-max"
+    date: 2026-07-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "o3-deep-research-2025-06-26"
+    date: 2026-07-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "o3-deep-research"
+    date: 2026-07-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "o4-mini-deep-research-2025-06-26"
+    date: 2026-07-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "o4-mini-deep-research"
+    date: 2026-07-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-5.2-codex"
+    date: 2026-07-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-08
+  - version: "gpt-audio-mini-2025-10-06"
+    date: 2026-07-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-audio-1.5."
+    last_verified: 2026-12-08
+  - version: "gpt-realtime-mini-2025-10-06"
+    date: 2026-07-23
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-realtime-2.1-mini."
+    last_verified: 2026-12-08
+  - version: "dall-e-2"
+    date: 2026-05-12
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Follow OpenAI's image generation guide, linked in the source."
+    last_verified: 2026-12-08
+  - version: "dall-e-3"
+    date: 2026-05-12
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Follow OpenAI's image generation guide, linked in the source."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-realtime-preview"
+    date: 2026-05-07
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-realtime-1.5."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-realtime-preview-2025-06-03"
+    date: 2026-05-07
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-realtime-1.5."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-realtime-preview-2024-12-17"
+    date: 2026-05-07
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-realtime-1.5."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-mini-realtime-preview"
+    date: 2026-05-07
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-realtime-mini."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-audio-preview"
+    date: 2026-05-07
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-audio-1.5."
+    last_verified: 2026-12-08
+  - version: "gpt-4o-mini-audio-preview"
+    date: 2026-05-07
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-audio-mini."
+    last_verified: 2026-12-08
+  - version: "gpt-4-0314"
+    date: 2026-03-26
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5, or gpt-4.1 for latency-sensitive tasks that don't require reasoning."
+    last_verified: 2026-12-08
+  - version: "gpt-4-0125-preview"
+    date: 2026-03-26
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5, or gpt-4.1 for latency-sensitive tasks that don't require reasoning."
+    last_verified: 2026-12-08
+  - version: "gpt-4-turbo-preview"
+    date: 2026-03-26
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5, or gpt-4.1 for latency-sensitive tasks that don't require reasoning."
+    last_verified: 2026-12-08
+  - version: "gpt-4-turbo-preview-completions"
+    date: 2026-03-26
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5, or gpt-4.1 for latency-sensitive tasks that don't require reasoning."
+    last_verified: 2026-12-08
+  - version: "chatgpt-4o-latest"
+    date: 2026-02-17
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5.1-chat-latest."
+    last_verified: 2026-12-08
+  - version: "codex-mini-latest"
+    date: 2026-02-12
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to gpt-5-codex-mini."
+    last_verified: 2026-12-08
+  - version: "text-moderation-007"
+    date: 2025-10-27
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to omni-moderation."
+    last_verified: 2026-12-08
+  - version: "text-moderation-stable"
+    date: 2025-10-27
+    status: retirement
+    source: https://developers.openai.com/api/docs/deprecations
+    fix: "Move to omni-moderation."
+    last_verified: 2026-12-08
