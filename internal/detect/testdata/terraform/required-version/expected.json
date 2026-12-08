@@ -1,0 +1,10 @@
+[
+  {
+    "product": "terraform",
+    "value": "~> 1.5",
+    "version": "1.5",
+    "confidence": "range",
+    "file": "main.tf",
+    "line": 2
+  }
+]
