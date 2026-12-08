@@ -12,6 +12,9 @@ import (
 	"github.com/FarukValjevac/stackexpiry/internal/testkit"
 )
 
+// The repository a folder belongs to depends on the clone the tests run in; fix it for every test.
+func init() { repository = func(string) string { return "github.com/example/scan-project" } }
+
 func TestRun(t *testing.T) {
 	now = func() time.Time { return time.Date(2026, 12, 6, 12, 0, 0, 0, time.UTC) }
 	tests := []struct {

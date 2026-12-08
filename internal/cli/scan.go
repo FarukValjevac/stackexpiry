@@ -98,7 +98,7 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 		for _, p := range problems {
 			fmt.Fprintln(stderr, "warning:", src.Name+":", p)
 		}
-		systems = append(systems, report.System{Name: src.Name, Results: results})
+		systems = append(systems, report.System{Name: src.Name, Repository: cmp.Or(src.Repository, repository(src.Dir)), Results: results})
 		for _, r := range results {
 			if len(srcs) > 1 {
 				r.File = report.Where(src.Name, r.File)

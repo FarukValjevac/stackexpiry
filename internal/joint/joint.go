@@ -37,19 +37,21 @@ type location struct {
 }
 
 type seItem struct {
-	System    string   `json:"system"`
-	Label     string   `json:"label"`
-	Cycle     string   `json:"cycle"`
-	Value     string   `json:"value"`
-	Location  location `json:"location"`
-	EndOfLife eol.Date `json:"end_of_life"`
-	State     string   `json:"state"`
-	Source    string   `json:"source"`
-	Fix       *string  `json:"fix"`
+	System     string   `json:"system"`
+	Repository *string  `json:"repository"`
+	Label      string   `json:"label"`
+	Cycle      string   `json:"cycle"`
+	Value      string   `json:"value"`
+	Location   location `json:"location"`
+	EndOfLife  eol.Date `json:"end_of_life"`
+	State      string   `json:"state"`
+	Source     string   `json:"source"`
+	Fix        *string  `json:"fix"`
 }
 
 type pqItem struct {
 	System      string    `json:"system"`
+	Repository  *string   `json:"repository"`
 	Check       string    `json:"check"`
 	Severity    string    `json:"severity"`
 	Algorithm   *string   `json:"algorithm"`
@@ -148,7 +150,8 @@ func Build(inputs []Input, crypto []deadlines.Deadline, now time.Time) Report {
 			if it.State != "ended" && it.State != "due" && it.State != "later" {
 				continue
 			}
-			s := sys(it.System)
+			name := cmp.Or(deref(it.Repository), it.System) // one repository, one name (C4)
+			s := sys(name)
 			if it.State == "ended" {
 				s.Ended++
 			} else {
@@ -158,15 +161,16 @@ func Build(inputs []Input, crypto []deadlines.Deadline, now time.Time) Report {
 			add("se:"+title+it.EndOfLife.String(), Deadline{
 				Date: it.EndOfLife, Title: title, Kind: "end of life", Source: it.Source,
 				Fix: cmp.Or(deref(it.Fix), "Move to a release that is still supported; the source lists them."),
-			}, Hit{System: it.System, What: it.Value, Where: fmt.Sprintf("%s:%d", it.Location.File, it.Location.Line)})
+			}, Hit{System: name, What: it.Value, Where: fmt.Sprintf("%s:%d", it.Location.File, it.Location.Line)})
 		}
 		for _, it := range in.PQ {
+			name := cmp.Or(deref(it.Repository), it.System)
 			needsAction := it.Status == "needs-action"
 			if needsAction {
-				sys(it.System).Crypto++
+				sys(name).Crypto++
 			}
 			what := strings.TrimSpace(deref(it.Component) + " " + deref(it.Algorithm)) // "certificate ECDSA P-256"
-			h := Hit{System: it.System, What: cmp.Or(what, "?") + " (" + it.Check + ")"}
+			h := Hit{System: name, What: cmp.Or(what, "?") + " (" + it.Check + ")"}
 			if it.Location != nil {
 				h.Where = it.Location.File
 				if it.Location.Line > 0 {

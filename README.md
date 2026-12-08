@@ -106,7 +106,8 @@ set `GITHUB_TOKEN` (or `GH_TOKEN`) to a token with read access to include privat
 repository list and clones; it never writes to GitHub.
 
 `--format json` writes every result, not only the window, with `schema_version`, `tool`, `version`, `generated`,
-`lookahead_until` and `items`. Each item has `system` (the folder or URL as given), `product`, `label`, `cycle`, `value`,
+`lookahead_until` and `items`. Each item has `system` (the folder or URL as given), `repository` (the
+repository's `origin` remote as `host/owner/repo`, or `null`), `product`, `label`, `cycle`, `value`,
 `version`, `confidence`, `location` (`file`, `line`), `end_of_life`, `days_left`, `source`, `fix` (`null` when there
 is none), `note` and `state`:
 `ended`, `due` (ends within the window), `later`, `no-date` or `unmatched`. New fields may appear without a new
@@ -120,7 +121,8 @@ your domains and code are affected; stackexpiry ships a copy of its list.
 `report` joins JSON results into one Markdown report for planning: findings that need action now, then every
 deadline by date with the affected systems, file and line, the fix and the source, then a table per system. It reads
 `stackexpiry scan --format json` and the JSON output of pq-readiness (domains and code), so post-quantum findings and
-end-of-life dates land in one timeline:
+end-of-life dates land in one timeline. Both tools name a repository by its `origin` remote, so a repository scanned by
+both, or once as a folder and once by URL, appears once:
 
 ```bash
 stackexpiry scan --org my-company --format json > stackexpiry.json
