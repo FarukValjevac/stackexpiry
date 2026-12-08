@@ -32,3 +32,16 @@ func (goMod) Detect(file string, data []byte) ([]Finding, error) {
 	}
 	return found, nil
 }
+
+// goVersionFile reads .go-version, the Go version file used by goenv.
+type goVersionFile struct{}
+
+func (goVersionFile) Match(name string) bool { return name == ".go-version" }
+
+func (goVersionFile) Detect(file string, data []byte) ([]Finding, error) {
+	value, line := firstLine(data)
+	if value == "" {
+		return nil, nil
+	}
+	return []Finding{pinnedFinding("go", value, Pinned(value), file, line)}, nil
+}
