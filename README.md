@@ -180,6 +180,7 @@ step when something has ended or ends within the window:
 | --- | --- | --- |
 | `path` | `.` | Folder to scan |
 | `lookahead` | `1y` | How far ahead a deadline counts as due: `90d`, `6m`, `1y` or `all` |
+| `exclude` | | Paths to leave out, one glob per line, as `--exclude` |
 | `fail-on-findings` | `true` | Fail the step when something has ended or ends within the window |
 | `sarif-file` | `stackexpiry.sarif` | Where to write the SARIF report |
 | `upload-sarif` | `false` | Upload the report to GitHub code scanning |

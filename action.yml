@@ -10,6 +10,9 @@ inputs:
   lookahead:
     description: How far ahead a deadline counts as due, such as 90d, 6m or 1y; all for every date
     default: "1y"
+  exclude:
+    description: Paths to leave out, one glob per line, such as tests/fixtures or **/vendor (passed as --exclude)
+    default: ""
   sarif-file:
     description: Where to write the SARIF report
     default: stackexpiry.sarif
@@ -37,10 +40,16 @@ runs:
         LOOKAHEAD: ${{ inputs.lookahead }}
         SARIF_FILE: ${{ inputs.sarif-file }}
         FAIL: ${{ inputs.fail-on-findings }}
+        EXCLUDE: ${{ inputs.exclude }}
       run: |
-        "$RUNNER_TEMP/stackexpiry" scan --lookahead "$LOOKAHEAD" "$SCAN_PATH" || true
+        args=()
+        while IFS= read -r p; do
+          p="${p%$'\r'}"
+          [ -n "${p//[[:space:]]/}" ] && args+=(--exclude "$p")
+        done <<< "$EXCLUDE"
+        "$RUNNER_TEMP/stackexpiry" scan --lookahead "$LOOKAHEAD" "${args[@]}" "$SCAN_PATH" || true
         set +e
-        "$RUNNER_TEMP/stackexpiry" scan --lookahead "$LOOKAHEAD" --format sarif --fail "$SCAN_PATH" > "$SARIF_FILE"
+        "$RUNNER_TEMP/stackexpiry" scan --lookahead "$LOOKAHEAD" "${args[@]}" --format sarif --fail "$SCAN_PATH" > "$SARIF_FILE"
         code=$?
         if [ "$code" -eq 1 ] && [ "$FAIL" != "true" ]; then code=0; fi
         exit "$code"

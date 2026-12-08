@@ -53,3 +53,17 @@ jobs:
         shell: bash
         run: |
           grep -q '"level": "error"' stackexpiry.sarif
+      - uses: ./
+        with:
+          path: internal/cli/testdata/scan-project
+          lookahead: all
+          sarif-file: excluded.sarif
+          fail-on-findings: "false"
+          exclude: |
+            tools
+
+            go.mod
+      - name: Excluded paths are not in the SARIF report
+        shell: bash
+        run: |
+          ! grep -q 'go.mod' excluded.sarif
