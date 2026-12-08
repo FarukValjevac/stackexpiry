@@ -4,12 +4,12 @@ Crypto deadlines, maintained by pq-readiness (v9.9.9):
   Chrome stops trusting certificate authority keys on ECDSA P-256
   affects: certificates: CA, ECDSA, P-256
   fix:     Get a certificate whose chain has no CA key on P-256 before the date; ask your certificate authority, hosting or CDN provider.
-  source:  https://blog.google/security/keeping-https-connections-safe-in-chrome/
+  source:  https://blog.google/security/keeping-https-connections-safe-in-chrome/, verified on 2026-12-07
 
 2031-01-01  in 1487 days  deprecation (draft)
   NIST deprecates 112-bit RSA and elliptic-curve keys (RSA-2048, P-256)
   affects: certificates: RSA, ECDSA, 2048 bits, P-256
   fix:     Plan the move to ML-KEM and ML-DSA; use larger classical keys only as a stopgap.
-  source:  https://csrc.nist.gov/pubs/ir/8547/ipd
+  source:  https://csrc.nist.gov/pubs/ir/8547/ipd, verified on 2026-12-07
 
 Which of your systems are affected: https://github.com/FarukValjevac/pq-readiness

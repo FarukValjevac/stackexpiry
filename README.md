@@ -116,14 +116,15 @@ is none), `note` and `state`:
 
 `deadlines crypto` lists the published dates after which today's cryptography stops being acceptable: what happens
 (distrust, deprecation, disallowed), how certain the date is (final, announced, draft), what it affects, the fix and
-the source. [pq-readiness](https://github.com/FarukValjevac/pq-readiness) maintains these dates and checks which of
-your domains and code are affected; stackexpiry ships a copy of its list.
+the source with the day it was last verified. [pq-readiness](https://github.com/FarukValjevac/pq-readiness)
+maintains these dates and checks which of your domains and code are affected; stackexpiry ships a copy of its list.
 
 `report` joins JSON results into one Markdown report for planning: findings that need action now, then every
-deadline by date with the affected systems, file and line, the fix and the source, then a table per system. It reads
-`stackexpiry scan --format json` and the JSON output of pq-readiness (domains and code), so post-quantum findings and
-end-of-life dates land in one timeline. Both tools name a repository by its `origin` remote, so a repository scanned by
-both, or once as a folder and once by URL, appears once:
+deadline by date with the affected systems, file and line, the fix and the source (for crypto deadlines with the day
+it was last verified), then a table per system. It reads `stackexpiry scan --format json` and the JSON output of
+pq-readiness (domains and code), so post-quantum findings and end-of-life dates land in one timeline. Both tools
+name a repository by its `origin` remote, so a repository scanned by both, or once as a folder and once by URL,
+appears once:
 
 ```bash
 stackexpiry scan --org my-company --format json > stackexpiry.json
