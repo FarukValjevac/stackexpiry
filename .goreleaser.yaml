@@ -42,8 +42,8 @@ homebrew_casks:
     homepage: https://github.com/FarukValjevac/stackexpiry
     description: Find what in your project loses support soon, with dates and sources
     commit_author:
-      name: FarukValjevac
-      email: 37333217+FarukValjevac@users.noreply.github.com
+      name: github-actions[bot]
+      email: 41898282+github-actions[bot]@users.noreply.github.com
     commit_msg_template: "chore: stackexpiry {{ .Tag }}"
     # The binaries are not signed by Apple; without this, macOS refuses to run a downloaded one.
     hooks:
@@ -70,8 +70,8 @@ winget:
     release_notes_url: https://github.com/FarukValjevac/stackexpiry/releases/tag/{{ .Tag }}
     tags: [end-of-life, eol, deprecation, cli]
     commit_author:
-      name: FarukValjevac
-      email: 37333217+FarukValjevac@users.noreply.github.com
+      name: github-actions[bot]
+      email: 41898282+github-actions[bot]@users.noreply.github.com
     commit_msg_template: "New version: FarukValjevac.stackexpiry {{ .Version }}"
     repository:
       owner: FarukValjevac
