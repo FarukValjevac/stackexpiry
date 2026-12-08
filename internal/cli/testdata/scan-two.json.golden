@@ -83,6 +83,25 @@
     },
     {
       "system": "testdata/scan-project",
+      "product": "bedrock-models",
+      "label": "Amazon Bedrock model",
+      "cycle": "anthropic.claude-sonnet-4-20250514-v1:0",
+      "value": "us.anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "anthropic.claude-sonnet-4-20250514-v1:0",
+      "confidence": "exact",
+      "location": {
+        "file": "app.py",
+        "line": 4
+      },
+      "end_of_life": "2026-10-14",
+      "state": "ended",
+      "days_left": -53,
+      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html",
+      "fix": "Move to a model Bedrock still offers in your Regions. Dates differ by Region; the source lists them.",
+      "note": ""
+    },
+    {
+      "system": "testdata/scan-project",
       "product": "github-runners",
       "label": "GitHub-hosted runner image",
       "cycle": "ubuntu-24.04",
