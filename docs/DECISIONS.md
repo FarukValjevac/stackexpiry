@@ -112,3 +112,9 @@ only. From v1.0.0 on, D21 applies again: only Faruk pushes the tag. pq-readiness
 **D25, 8 Dec 2026: A taken issue is finished within 12 hours.** Decided by Faruk, for both repositories. A pull
 request is due within 12 hours of the comment that takes an issue; without one, the issue is unassigned and free
 again, with a comment saying why. This adds a time limit to D18. Agreed with pq-readiness (its D24).
+
+**D26, 8 Dec 2026: One winget pull request at a time, none before v1.0.0.** Decided by Faruk. Microsoft reviews
+every winget pull request for about a week, and `winget install` only needs the newest version, so a pull request
+per release piles up faster than it is reviewed. The package goes in through the one open pull request for 0.1.2;
+the next is v1.0.0. The release workflow still pushes manifests to the fork for every version, but writes the
+filled-in pull request link only from v1.0.0 on.
