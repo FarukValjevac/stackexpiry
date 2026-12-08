@@ -1,0 +1,10 @@
+[
+  {
+    "product": "nodejs",
+    "value": ">=20",
+    "version": "20",
+    "confidence": "range",
+    "file": "package.json",
+    "line": 3
+  }
+]
