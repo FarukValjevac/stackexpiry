@@ -51,6 +51,10 @@ Go downloads the toolchain pinned in `go.mod`; the linter and govulncheck are pi
 - Update `README.md` with every user-visible change (commands, flags, output, supported files) and keep it short.
   Describe only what is implemented.
 - Docs, issues and pull requests: plain English, short sentences, no em or en dashes, no hype words.
+- Never expose a secret: no tokens, keys, passwords, `.env` contents, private repository names, local paths or
+  private contact data in code, tests, docs, commits, issues, pull requests or pasted logs. Test data uses made-up
+  values. If you find a secret, do not repeat it anywhere; report it privately as [SECURITY.md](SECURITY.md)
+  describes.
 - No AI attribution lines (`Co-Authored-By`, "Generated with") in commits, pull requests or files.
 
 ## Traps
