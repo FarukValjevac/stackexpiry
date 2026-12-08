@@ -1,0 +1,174 @@
+# Retirement dates of Claude and Gemini models on Google Cloud Vertex AI, from Google Cloud's deprecation and model
+# version pages. After the date, requests for the model fail. Models with only an "or later" date are left out.
+product: vertex-models
+title: Vertex AI model
+match:
+  - "claude-3-opus"
+  - "claude-3-5-sonnet"
+  - "claude-3-5-sonnet-v2"
+  - "claude-3-7-sonnet"
+  - "claude-3-5-haiku"
+  - "claude-3-haiku"
+  - "claude-sonnet-4-5"
+  - "claude-opus-4-5"
+  - "gemini-1.0-pro-001"
+  - "gemini-1.0-pro-002"
+  - "gemini-1.0-pro-vision-001"
+  - "gemini-1.5-pro-001"
+  - "gemini-1.5-flash-001"
+  - "gemini-1.5-pro-002"
+  - "gemini-1.5-flash-002"
+  - "gemini-2.0-flash"
+  - "gemini-2.0-flash-lite"
+  - "gemini-2.5-pro"
+  - "gemini-2.5-flash"
+  - "gemini-2.5-flash-lite"
+  - "gemini-live-2.5-flash-native-audio"
+  - "gemini-3.6-flash"
+  - "gemini-3.7-flash"
+  - "gemini-2.5-flash-image"
+entries:
+  - version: "claude-3-opus"
+    date: 2025-08-01
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/deprecations/partner-models
+    fix: "Move to a newer Claude model on Vertex AI; the source lists the models still offered."
+    last_verified: 2026-12-08
+  - version: "claude-3-5-sonnet"
+    date: 2026-02-19
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/deprecations/partner-models
+    fix: "Move to a newer Claude model on Vertex AI; the source lists the models still offered."
+    last_verified: 2026-12-08
+  - version: "claude-3-5-sonnet-v2"
+    date: 2026-02-19
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/deprecations/partner-models
+    fix: "Move to a newer Claude model on Vertex AI; the source lists the models still offered."
+    last_verified: 2026-12-08
+  - version: "claude-3-7-sonnet"
+    date: 2026-05-11
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/deprecations/partner-models
+    fix: "Move to a newer Claude model on Vertex AI; the source lists the models still offered."
+    last_verified: 2026-12-08
+  - version: "claude-3-5-haiku"
+    date: 2026-07-05
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/deprecations/partner-models
+    fix: "Move to a newer Claude model on Vertex AI; the source lists the models still offered."
+    last_verified: 2026-12-08
+  - version: "claude-3-haiku"
+    date: 2026-08-23
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/deprecations/partner-models
+    fix: "Move to a newer Claude model on Vertex AI; the source lists the models still offered."
+    last_verified: 2026-12-08
+  - version: "claude-sonnet-4-5"
+    date: 2026-11-30
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/deprecations/partner-models
+    fix: "Move to a newer Claude model on Vertex AI; the source lists the models still offered."
+    last_verified: 2026-12-08
+  - version: "claude-opus-4-5"
+    date: 2027-01-22
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/deprecations/partner-models
+    fix: "Move to a newer Claude model on Vertex AI; the source lists the models still offered."
+    last_verified: 2026-12-08
+  - version: "gemini-1.0-pro-001"
+    date: 2025-04-21
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions
+    fix: "Move to gemini-2.5-flash."
+    last_verified: 2026-12-08
+  - version: "gemini-1.0-pro-002"
+    date: 2025-04-21
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions
+    fix: "Move to gemini-2.5-flash."
+    last_verified: 2026-12-08
+  - version: "gemini-1.0-pro-vision-001"
+    date: 2025-04-21
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions
+    fix: "Move to gemini-2.5-flash."
+    last_verified: 2026-12-08
+  - version: "gemini-1.5-pro-001"
+    date: 2025-05-24
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions
+    fix: "Move to gemini-2.5-flash."
+    last_verified: 2026-12-08
+  - version: "gemini-1.5-flash-001"
+    date: 2025-05-24
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions
+    fix: "Move to gemini-2.5-flash-lite."
+    last_verified: 2026-12-08
+  - version: "gemini-1.5-pro-002"
+    date: 2025-09-24
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions
+    fix: "Move to gemini-2.5-flash."
+    last_verified: 2026-12-08
+  - version: "gemini-1.5-flash-002"
+    date: 2025-09-24
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions
+    fix: "Move to gemini-2.5-flash-lite."
+    last_verified: 2026-12-08
+  - version: "gemini-2.0-flash"
+    date: 2026-06-01
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions
+    fix: "Move to gemini-3.5-flash-lite."
+    last_verified: 2026-12-08
+  - version: "gemini-2.0-flash-lite"
+    date: 2026-06-01
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions
+    fix: "Move to gemini-3.5-flash-lite."
+    last_verified: 2026-12-08
+  - version: "gemini-2.5-pro"
+    date: 2026-10-20
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions
+    fix: "Move to gemini-3.8-flash or gemini-3.5-flash."
+    last_verified: 2026-12-08
+  - version: "gemini-2.5-flash"
+    date: 2026-10-20
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions
+    fix: "Move to gemini-3.8-flash or gemini-3.5-flash-lite."
+    last_verified: 2026-12-08
+  - version: "gemini-2.5-flash-lite"
+    date: 2026-10-20
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions
+    fix: "Move to gemini-3.8-flash, gemini-3.5-flash-lite or Gemma 4."
+    last_verified: 2026-12-08
+  - version: "gemini-live-2.5-flash-native-audio"
+    date: 2026-12-13
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions
+    fix: "Move to gemini-3.8-live."
+    last_verified: 2026-12-08
+  - version: "gemini-3.6-flash"
+    date: 2027-01-28
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions
+    fix: "Move to gemini-4-hydrogen."
+    last_verified: 2026-12-08
+  - version: "gemini-3.7-flash"
+    date: 2027-01-28
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions
+    fix: "Move to gemini-4-hydrogen."
+    last_verified: 2026-12-08
+  - version: "gemini-2.5-flash-image"
+    date: 2027-03-15
+    status: retirement
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions
+    fix: "Move to gemini-3.1-flash-lite-image."
+    last_verified: 2026-12-08

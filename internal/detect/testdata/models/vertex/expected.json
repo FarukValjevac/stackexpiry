@@ -1,0 +1,18 @@
+[
+  {
+    "product": "vertex-models",
+    "value": "claude-3-haiku@20240307",
+    "version": "claude-3-haiku",
+    "confidence": "exact",
+    "file": "main.py",
+    "line": 6
+  },
+  {
+    "product": "vertex-models",
+    "value": "gemini-2.5-pro",
+    "version": "gemini-2.5-pro",
+    "confidence": "exact",
+    "file": "main.py",
+    "line": 7
+  }
+]

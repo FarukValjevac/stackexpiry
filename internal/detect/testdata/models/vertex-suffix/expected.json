@@ -1,0 +1,10 @@
+[
+  {
+    "product": "vertex-models",
+    "value": "claude-3-5-sonnet-v2@20241022",
+    "version": "claude-3-5-sonnet-v2",
+    "confidence": "exact",
+    "file": "app.ts",
+    "line": 1
+  }
+]
