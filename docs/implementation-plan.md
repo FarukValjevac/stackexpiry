@@ -63,29 +63,29 @@ source and fix for every finding. Everything else stays under "Later".
 Together:
 
 - An example workflow runs both tools on a schedule and builds the joint report. One copy, in stackexpiry's README;
-  pq-readiness's README links to it.
-- A repository has the same name in both tools (C4), settled through the INTERFACES process.
-- The same `--exclude` and the same Action input names (C7).
-- Crypto deadlines checked every month, and reports show when each was last verified (PQ US-18).
+  pq-readiness's README links to it (done).
+- A repository has the same name in both tools (C4), settled through the INTERFACES process (done).
+- The same `--exclude` and the same Action input names (C7) (done).
+- Crypto deadlines checked every month, and reports show when each was last verified (PQ US-18) (done).
 
 stackexpiry:
 
 - Runtimes and CI runner images (done).
-- AI model IDs ([SE US-16](https://github.com/FarukValjevac/stackexpiry/issues/134)).
-- A fix line for every finding ([SE US-12](https://github.com/FarukValjevac/stackexpiry/issues/146)).
-- GitHub Action ([SE US-13](https://github.com/FarukValjevac/stackexpiry/issues/150)).
-- `--exclude`, same as pq-readiness ([SE US-19](https://github.com/FarukValjevac/stackexpiry/issues/153)).
-- Tested on three real public repositories, false positives noted ([SE US-16](https://github.com/FarukValjevac/stackexpiry/issues/134)).
-- Homebrew and `go install` (done); winget after Microsoft's approval.
+- AI model IDs ([SE US-16](https://github.com/FarukValjevac/stackexpiry/issues/134)) (done).
+- A fix line for every finding ([SE US-12](https://github.com/FarukValjevac/stackexpiry/issues/146)) (done).
+- GitHub Action ([SE US-13](https://github.com/FarukValjevac/stackexpiry/issues/150)) (done; Marketplace listing with v1.0.0).
+- `--exclude`, same as pq-readiness ([SE US-19](https://github.com/FarukValjevac/stackexpiry/issues/153)) (done).
+- Tested on three real public repositories, false positives noted ([SE US-16](https://github.com/FarukValjevac/stackexpiry/issues/134)) (done).
+- Homebrew and `go install` (done); winget after Microsoft's approval, one pull request at a time (D26).
 
 pq-readiness:
 
 - Domains, code, CBOM, SARIF, baseline and Action (done).
 - JSON output and many domains in one run (`--json`, `--hosts-file`) (done, v1.4.0).
 - PyPI (done, v1.4.0).
-- Homebrew (PQ US-16).
-- `--exclude` ([#129](https://github.com/FarukValjevac/pq-readiness/issues/129)).
-- Tested on three real public repositories, false positives noted.
+- Homebrew (PQ US-16) (done).
+- `--exclude` ([#129](https://github.com/FarukValjevac/pq-readiness/issues/129)) (done, v1.6.0).
+- Tested on three real public repositories, false positives noted (done).
 
 After v1.0, under "Later": cloud runtimes, API sunsets, the public report, OpenSSF Scorecard and badge.
 
@@ -96,29 +96,30 @@ Each story lists its sub-issues on GitHub.
 ### [SE US-12](https://github.com/FarukValjevac/stackexpiry/issues/146) Every finding says what to do
 
 - A fix line per finding: the registry `fix` (done), or for runtimes the oldest version still supported 12 months
-  later.
-- `not announced` instead of `no date yet`.
+  later (done).
+- `not announced` instead of `no date yet` (done).
 
 ### [SE US-16](https://github.com/FarukValjevac/stackexpiry/issues/134) AI model and CI deadlines
 
 - Retired runner images from `runs-on` (done).
-- Deadline files for retired AI models from the vendors' deprecation pages, with the replacement as fix.
-- Model IDs in code and configuration, with confidence levels, and the cloud providers' forms of the same models.
-- Tested on three real public repositories, false positives noted.
+- Deadline files for retired AI models from the vendors' deprecation pages, with the replacement as fix (done).
+- Model IDs in code and configuration, with confidence levels, and the cloud providers' forms of the same models (done).
+- Tested on three real public repositories, false positives noted (done).
 
 ### [SE US-13](https://github.com/FarukValjevac/stackexpiry/issues/150) GitHub Action
 
-- `action.yml`: scan with `--lookahead` and `--fail`, upload SARIF, with the same input names as pq-readiness (C7).
+- `action.yml`: scan with `--lookahead` and `--fail`, upload SARIF, with the same input names as pq-readiness (C7)
+  (done).
 
 ### [SE US-19](https://github.com/FarukValjevac/stackexpiry/issues/153) Leave folders out of a scan
 
-- `scan --exclude GLOB`, with the same rules as pq-readiness's `--exclude`.
+- `scan --exclude GLOB`, with the same rules as pq-readiness's `--exclude` (done).
 
 ### [SE US-20](https://github.com/FarukValjevac/stackexpiry/issues/155) One workflow, one timeline for both tools
 
-- The same repository name in both tools (C4), and when each crypto deadline was last verified.
-- One example workflow for both tools in the README.
-- The v1.0 check, then Faruk pushes the v1.0.0 tag (D21).
+- The same repository name in both tools (C4), and when each crypto deadline was last verified (done).
+- One example workflow for both tools in the README (done).
+- The v1.0 check (done, 2026-12-08), then Faruk pushes the v1.0.0 tag (D21, D24).
 
 ### [SE US-15](https://github.com/FarukValjevac/stackexpiry/issues/128) More version files, open for first-time contributors
 
