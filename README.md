@@ -89,7 +89,8 @@ Sources:
 Soonest end of life first. A scan lists what has ended or ends within the next year (`--lookahead` changes the
 window) and counts the rest in the last line; `no date yet` means the vendor has not announced an end date. `range` means the file allows several versions and the row shows the lowest
 (`go 1.24.0` in `go.mod` is a minimum); `exact` means the file pins one. A version that matches no release cycle is
-listed as `unknown` with the reason.
+listed as `unknown` with the reason. When the source of a date says what to do, such as the runner image to move
+to, a `fix:` line follows the row; Markdown has a `Fix` column, and SARIF adds it to the alert.
 
 With several systems, `Where` starts with the system, such as `api/go.mod:3`. Git URLs in a `--repos` file
 (`https://`, `git@`) are cloned with `git clone --depth 1` into a temporary folder that is removed afterwards; your
@@ -103,7 +104,8 @@ repository list and clones; it never writes to GitHub.
 
 `--format json` writes every result, not only the window, with `schema_version`, `tool`, `version`, `generated`,
 `lookahead_until` and `items`. Each item has `system` (the folder or URL as given), `product`, `label`, `cycle`, `value`,
-`version`, `confidence`, `location` (`file`, `line`), `end_of_life`, `days_left`, `source`, `note` and `state`:
+`version`, `confidence`, `location` (`file`, `line`), `end_of_life`, `days_left`, `source`, `fix` (`null` when there
+is none), `note` and `state`:
 `ended`, `due` (ends within the window), `later`, `no-date` or `unmatched`. New fields may appear without a new
 `schema_version`, so ignore the ones you do not know.
 

@@ -30,7 +30,7 @@ func Status(d eol.Date, now time.Time) string {
 }
 
 // row is one result as the columns of the text and Markdown tables.
-type row struct{ end, status, uses, found, where, confidence string }
+type row struct{ end, status, uses, found, where, confidence, fix string }
 
 // rows turns results into table rows and lists each product's source once, in order of first use.
 func rows(results []match.Result, now time.Time) (rs []row, sources [][2]string) {
@@ -42,7 +42,7 @@ func rows(results []match.Result, now time.Time) (rs []row, sources [][2]string)
 		case r.EOL.IsZero():
 			end = "no date yet" // the cycle is supported and the source sets no end yet
 		}
-		rs = append(rs, row{end, Status(r.EOL, now), uses, r.Value, fmt.Sprintf("%s:%d", r.File, r.Line), confidence})
+		rs = append(rs, row{end, Status(r.EOL, now), uses, r.Value, fmt.Sprintf("%s:%d", r.File, r.Line), confidence, r.Fix})
 		if src := [2]string{r.Label, r.Source}; r.Source != "" && !slices.Contains(sources, src) {
 			sources = append(sources, src)
 		}
@@ -57,11 +57,25 @@ func Text(w io.Writer, results []match.Result, now time.Time) error {
 		return err
 	}
 	rs, sources := rows(results, now)
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
+	var table strings.Builder
+	tw := tabwriter.NewWriter(&table, 0, 0, 2, ' ', 0)
 	fmt.Fprintln(tw, "End of life\tStatus\tUses\tFound\tWhere\tConfidence")
 	for _, r := range rs {
 		fmt.Fprintf(tw, "%s\t%s\t%s\t%s\t%s\t%s\n", r.end, r.status, r.uses, r.found, r.where, r.confidence)
 	}
+	if err := tw.Flush(); err != nil {
+		return err
+	}
+	// The fix goes under its row once the columns are aligned: a line without tabs would end the column block.
+	lines := strings.SplitAfter(table.String(), "\n")
+	fmt.Fprint(w, lines[0])
+	for i, r := range rs {
+		fmt.Fprint(w, lines[i+1])
+		if r.fix != "" {
+			fmt.Fprintln(w, "  fix: "+r.fix)
+		}
+	}
+	tw = tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
 	if len(sources) > 0 {
 		fmt.Fprintln(tw, "\nSources:")
 		for _, s := range sources {
@@ -79,11 +93,11 @@ func Markdown(w io.Writer, results []match.Result, now time.Time) error {
 	}
 	rs, sources := rows(results, now)
 	cell := strings.NewReplacer("|", "\\|", "\n", " ")
-	fmt.Fprintln(w, "| End of life | Status | Uses | Found | Where | Confidence |")
-	fmt.Fprintln(w, "| --- | --- | --- | --- | --- | --- |")
+	fmt.Fprintln(w, "| End of life | Status | Uses | Found | Where | Confidence | Fix |")
+	fmt.Fprintln(w, "| --- | --- | --- | --- | --- | --- | --- |")
 	for _, r := range rs {
-		fmt.Fprintf(w, "| %s | %s | %s | `%s` | `%s` | %s |\n", r.end, r.status, cell.Replace(r.uses),
-			strings.ReplaceAll(r.found, "`", "'"), r.where, cell.Replace(r.confidence))
+		fmt.Fprintf(w, "| %s | %s | %s | `%s` | `%s` | %s | %s |\n", r.end, r.status, cell.Replace(r.uses),
+			strings.ReplaceAll(r.found, "`", "'"), r.where, cell.Replace(r.confidence), cell.Replace(r.fix))
 	}
 	if len(sources) > 0 {
 		fmt.Fprint(w, "\nSources:\n\n")

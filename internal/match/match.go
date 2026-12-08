@@ -18,6 +18,7 @@ type Result struct {
 	Cycle  string   // the matched release cycle, such as 20
 	EOL    eol.Date // zero when the source gives no date yet
 	Source string   // where the date comes from
+	Fix    string   // what to do before the date; empty when the source gives none
 	Note   string   // why nothing matched; empty when a cycle matched
 }
 
@@ -53,7 +54,7 @@ func Match(ctx context.Context, products Products, findings []detect.Finding) []
 			rel, ok := Cycle(p, f.Version)
 			switch {
 			case ok:
-				r.Cycle, r.EOL = rel.Name, rel.EOL
+				r.Cycle, r.EOL, r.Fix = rel.Name, rel.EOL, rel.Fix
 				r.Source = cmp.Or(rel.Source, r.Source)
 			case p.Partial:
 				r.Cycle = f.Version // no end announced for it

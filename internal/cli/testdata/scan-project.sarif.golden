@@ -31,7 +31,7 @@
           "ruleId": "end-of-life/github-runners",
           "level": "error",
           "message": {
-            "text": "GitHub-hosted runner image ubuntu-20.04 reached end of life on 2025-04-15 (ubuntu-20.04). Source: https://github.com/actions/runner-images/issues/11101"
+            "text": "GitHub-hosted runner image ubuntu-20.04 reached end of life on 2025-04-15 (ubuntu-20.04). Source: https://github.com/actions/runner-images/issues/11101 Fix: Use ubuntu-latest, ubuntu-24.04 or ubuntu-26.04."
           },
           "locations": [
             {

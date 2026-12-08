@@ -102,6 +102,9 @@ func SARIF(w io.Writer, systems []System, until, now time.Time, version string) 
 				loc.Region = &sarifRegion{StartLine: r.Line}
 			}
 			msg := fmt.Sprintf("%s %s %s end of life on %s (%s). Source: %s", r.Label, r.Cycle, verb, r.EOL, r.Value, r.Source)
+			if r.Fix != "" {
+				msg += " Fix: " + r.Fix
+			}
 			run.Results = append(run.Results, sarifResult{
 				RuleID: id, Level: level, Message: sarifText{msg}, Locations: []sarifLocation{{PhysicalLocation: loc}},
 			})

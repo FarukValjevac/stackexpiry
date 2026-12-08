@@ -1,5 +1,6 @@
 End of life  Status  Uses                                     Found               Where                       Confidence
 2025-04-15   ended   GitHub-hosted runner image ubuntu-20.04  ubuntu-20.04        .github/workflows/ci.yml:4  exact
+  fix: Use ubuntu-latest, ubuntu-24.04 or ubuntu-26.04.
 2026-02-10   ended   Go 1.24                                  go 1.24.0           go.mod:3                    range
 2026-08-19   ended   Go 1.25                                  toolchain go1.25.3  go.mod:5                    exact
 no date yet          GitHub-hosted runner image ubuntu-24.04  ubuntu-24.04        .github/workflows/ci.yml:8  exact

@@ -35,6 +35,7 @@ type Release struct {
 	EOL         Date   `json:"eolFrom"`  // end of life: no more security fixes
 	Latest      string `json:"latest,omitempty"`
 	Source      string `json:"-"` // where this release's date comes from, when not the product's Link (registry)
+	Fix         string `json:"-"` // what to do before the date (registry)
 }
 
 // Release returns the release cycle with the given name.

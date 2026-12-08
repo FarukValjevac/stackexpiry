@@ -45,6 +45,7 @@ type seItem struct {
 	EndOfLife eol.Date `json:"end_of_life"`
 	State     string   `json:"state"`
 	Source    string   `json:"source"`
+	Fix       *string  `json:"fix"`
 }
 
 type pqItem struct {
@@ -156,7 +157,7 @@ func Build(inputs []Input, crypto []deadlines.Deadline, now time.Time) Report {
 			title := it.Label + " " + it.Cycle + " end of life"
 			add("se:"+title+it.EndOfLife.String(), Deadline{
 				Date: it.EndOfLife, Title: title, Kind: "end of life", Source: it.Source,
-				Fix: "Move to a release that is still supported; the source lists them.",
+				Fix: cmp.Or(deref(it.Fix), "Move to a release that is still supported; the source lists them."),
 			}, Hit{System: it.System, What: it.Value, Where: fmt.Sprintf("%s:%d", it.Location.File, it.Location.Line)})
 		}
 		for _, it := range in.PQ {

@@ -21,6 +21,7 @@
       "state": "ended",
       "days_left": -600,
       "source": "https://github.com/actions/runner-images/issues/11101",
+      "fix": "Use ubuntu-latest, ubuntu-24.04 or ubuntu-26.04.",
       "note": ""
     },
     {
@@ -39,6 +40,7 @@
       "state": "ended",
       "days_left": -299,
       "source": "https://endoflife.date/go",
+      "fix": null,
       "note": ""
     },
     {
@@ -57,6 +59,7 @@
       "state": "ended",
       "days_left": -109,
       "source": "https://endoflife.date/go",
+      "fix": null,
       "note": ""
     },
     {
@@ -75,6 +78,7 @@
       "state": "no-date",
       "days_left": null,
       "source": "",
+      "fix": null,
       "note": ""
     },
     {
@@ -93,6 +97,7 @@
       "state": "no-date",
       "days_left": null,
       "source": "https://endoflife.date/go",
+      "fix": null,
       "note": ""
     },
     {
@@ -111,6 +116,7 @@
       "state": "no-date",
       "days_left": null,
       "source": "https://endoflife.date/go",
+      "fix": null,
       "note": ""
     }
   ]

@@ -7,6 +7,25 @@
   "items": [
     {
       "system": "testdata/scan-project",
+      "product": "github-runners",
+      "label": "GitHub-hosted runner image",
+      "cycle": "ubuntu-20.04",
+      "value": "ubuntu-20.04",
+      "version": "ubuntu-20.04",
+      "confidence": "exact",
+      "location": {
+        "file": ".github/workflows/ci.yml",
+        "line": 4
+      },
+      "end_of_life": "2025-04-15",
+      "state": "ended",
+      "days_left": -600,
+      "source": "https://github.com/actions/runner-images/issues/11101",
+      "fix": "Use ubuntu-latest, ubuntu-24.04 or ubuntu-26.04.",
+      "note": ""
+    },
+    {
+      "system": "testdata/scan-project",
       "product": "go",
       "label": "Go",
       "cycle": "1.24",
