@@ -72,10 +72,10 @@ stackexpiry:
 
 - Runtimes and CI runner images (done).
 - AI model IDs ([SE US-16](https://github.com/FarukValjevac/stackexpiry/issues/134)).
-- A fix line for every finding (SE US-12).
-- GitHub Action (SE US-13).
-- `--exclude`, same as pq-readiness.
-- Tested on three real public repositories, false positives noted.
+- A fix line for every finding ([SE US-12](https://github.com/FarukValjevac/stackexpiry/issues/146)).
+- GitHub Action ([SE US-13](https://github.com/FarukValjevac/stackexpiry/issues/150)).
+- `--exclude`, same as pq-readiness ([SE US-19](https://github.com/FarukValjevac/stackexpiry/issues/153)).
+- Tested on three real public repositories, false positives noted ([SE US-16](https://github.com/FarukValjevac/stackexpiry/issues/134)).
 - Homebrew and `go install` (done); winget after Microsoft's approval.
 
 pq-readiness:
@@ -91,31 +91,43 @@ After v1.0, under "Later": cloud runtimes, API sunsets, the public report, OpenS
 
 ## Stories, in order
 
-### [US-16] AI model and CI deadlines
+Each story lists its sub-issues on GitHub.
 
-- Model IDs in configuration and code (confidence levels, cloud variants, `.stackexpiryignore`), with registry
-  entries from vendor deprecation pages and the replacement as fix.
-- Workflow detector (`runs-on`, `uses`): retired runner images (`registry/ci/github-runners.yaml`), actions that run
-  on a retired Node.js.
-- Acceptance: tested on three real public repositories, false positives noted.
+### [SE US-12](https://github.com/FarukValjevac/stackexpiry/issues/146) Every finding says what to do
 
-### [US-12] Every finding says what to do
+- A fix line per finding: the registry `fix` (done), or for runtimes the oldest version still supported 12 months
+  later.
+- `not announced` instead of `no date yet`.
 
-- A fix line per finding: the registry `fix`, or for runtimes the oldest version still supported 12 months later.
-- `not announced` instead of `no date yet`; marked estimates where the vendor publishes a support policy.
+### [SE US-16](https://github.com/FarukValjevac/stackexpiry/issues/134) AI model and CI deadlines
 
-### [US-13] GitHub Action
+- Retired runner images from `runs-on` (done).
+- Deadline files for retired AI models from the vendors' deprecation pages, with the replacement as fix.
+- Model IDs in code and configuration, with confidence levels, and the cloud providers' forms of the same models.
+- Tested on three real public repositories, false positives noted.
 
-- `action.yml`: scan with `--lookahead` and `--fail`, upload SARIF. pq-readiness already has an `action.yml` with
-  SARIF upload and a baseline: align the inputs (C7) and reuse its approach.
+### [SE US-13](https://github.com/FarukValjevac/stackexpiry/issues/150) GitHub Action
 
-### [US-15] More version files, open for first-time contributors
+- `action.yml`: scan with `--lookahead` and `--fail`, upload SARIF, with the same input names as pq-readiness (C7).
 
-- Good first issues under story #128. Keep at least one `good first issue` open, so GitHub invites visitors to
-  contribute (D17).
+### [SE US-19](https://github.com/FarukValjevac/stackexpiry/issues/153) Leave folders out of a scan
+
+- `scan --exclude GLOB`, with the same rules as pq-readiness's `--exclude`.
+
+### [SE US-20](https://github.com/FarukValjevac/stackexpiry/issues/155) One workflow, one timeline for both tools
+
+- The same repository name in both tools (C4), and when each crypto deadline was last verified.
+- One example workflow for both tools in the README.
+- The v1.0 check, then Faruk pushes the v1.0.0 tag (D21).
+
+### [SE US-15](https://github.com/FarukValjevac/stackexpiry/issues/128) More version files, open for first-time contributors
+
+- Good first issues. Keep at least one `good first issue` open, so GitHub invites visitors to contribute (D17).
 
 ### Later
 
+- Actions that run on a retired Node.js (`uses` in workflows); estimates where a vendor publishes a support
+  policy.
 - Cloud runtimes in Terraform and Kubernetes manifests; API version sunsets (RFC 8594); container images (low
   priority, Trivy covers end-of-life operating systems).
 - A public report on popular repositories and domains.
