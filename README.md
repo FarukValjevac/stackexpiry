@@ -129,6 +129,41 @@ stackexpiry scan --org my-company --format json > stackexpiry.json
 stackexpiry report stackexpiry.json pq-readiness.json > report.md
 ```
 
+To keep the timeline current, run both tools on a schedule. This workflow scans the repository every Monday, builds
+the joint report, shows it in the run summary and keeps it as an artifact:
+
+```yaml
+name: deadlines
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  timeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+      - uses: astral-sh/setup-uv@v7
+      - name: Scan with both tools and join the results
+        run: |
+          go run github.com/FarukValjevac/stackexpiry/cmd/stackexpiry@latest scan --format json > stackexpiry.json
+          uvx --python 3.15 pq-readiness repo . --json pq-readiness.json > /dev/null || [ $? -eq 1 ]
+          go run github.com/FarukValjevac/stackexpiry/cmd/stackexpiry@latest report stackexpiry.json pq-readiness.json > report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: deadline-report
+          path: report.md
+```
+
+pq-readiness exits with `1` when something needs action; `|| [ $? -eq 1 ]` keeps the job going so the report is
+still built.
+
 In GitHub Actions, the stackexpiry Action builds stackexpiry, prints the table, writes a SARIF report and fails the
 step when something has ended or ends within the window:
 
