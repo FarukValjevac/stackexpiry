@@ -20,7 +20,7 @@ func WithRegistry(files []registry.File, next Products) Products {
 	for _, f := range files {
 		p := &eol.Product{Name: f.Product, Label: f.Title, Partial: true}
 		for _, e := range f.Entries {
-			p.Releases = append(p.Releases, eol.Release{Name: e.Version, Label: e.Version, EOL: eol.Date{Time: e.Date.Time}, Source: e.Source})
+			p.Releases = append(p.Releases, eol.Release{Name: e.Version, Label: e.Version, EOL: eol.Date{Time: e.Date.Time}, Source: e.Source, Fix: e.Fix})
 		}
 		own[f.Product] = p
 	}

@@ -53,6 +53,7 @@ type item struct {
 	State      string   `json:"state"`
 	DaysLeft   *int     `json:"days_left"`
 	Source     string   `json:"source"`
+	Fix        *string  `json:"fix"`
 	Note       string   `json:"note"`
 }
 
@@ -77,7 +78,7 @@ func JSON(w io.Writer, systems []System, until, now time.Time, version string) e
 				System: s.Name, Product: r.Product, Label: r.Label, Cycle: r.Cycle, Value: r.Value,
 				Version: r.Version, Confidence: string(r.Confidence), Location: location{r.File, r.Line},
 				EndOfLife: r.EOL, State: State(r, until, now), DaysLeft: daysLeft(r.EOL, now),
-				Source: r.Source, Note: r.Note,
+				Source: r.Source, Fix: orNil(r.Fix), Note: r.Note,
 			})
 		}
 	}
@@ -117,4 +118,12 @@ func Where(system, file string) string {
 		return strings.TrimSuffix(strings.TrimSuffix(system, "/"), ".git") + "/" + file
 	}
 	return path.Join(filepath.ToSlash(system), file)
+}
+
+// orNil returns nil for an empty string, so the field is null in JSON.
+func orNil(s string) *string {
+	if s == "" {
+		return nil
+	}
+	return &s
 }
