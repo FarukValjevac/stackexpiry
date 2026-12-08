@@ -46,8 +46,8 @@ func TestLater(t *testing.T) {
 	until := time.Date(2027, 12, 6, 0, 0, 0, 0, time.UTC)
 	for later, want := range map[int]string{
 		0: "",
-		1: "\n1 more version ends after 2027-12-06 or has no date yet; --lookahead all lists them.\n",
-		3: "\n3 more versions end after 2027-12-06 or have no date yet; --lookahead all lists them.\n",
+		1: "\n1 more version ends after 2027-12-06 or has no end date announced; --lookahead all lists them.\n",
+		3: "\n3 more versions end after 2027-12-06 or have no end date announced; --lookahead all lists them.\n",
 	} {
 		var out bytes.Buffer
 		if err := Later(&out, later, until); err != nil || out.String() != want {

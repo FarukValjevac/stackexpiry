@@ -36,9 +36,9 @@ func Later(w io.Writer, later int, until time.Time) error {
 	if later == 0 {
 		return nil
 	}
-	line := fmt.Sprintf("%d more versions end after %s or have no date yet", later, until.Format(time.DateOnly))
+	line := fmt.Sprintf("%d more versions end after %s or have no end date announced", later, until.Format(time.DateOnly))
 	if later == 1 {
-		line = fmt.Sprintf("1 more version ends after %s or has no date yet", until.Format(time.DateOnly))
+		line = fmt.Sprintf("1 more version ends after %s or has no end date announced", until.Format(time.DateOnly))
 	}
 	_, err := fmt.Fprintf(w, "\n%s; --lookahead all lists them.\n", line)
 	return err

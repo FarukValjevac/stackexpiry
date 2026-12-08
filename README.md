@@ -86,11 +86,11 @@ End of life  Status  Uses     Found               Where     Confidence
 Sources:
   Go  https://endoflife.date/go
 
-1 more version ends after 2027-12-06 or has no date yet; --lookahead all lists them.
+1 more version ends after 2027-12-06 or has no end date announced; --lookahead all lists them.
 ```
 
 Soonest end of life first. A scan lists what has ended or ends within the next year (`--lookahead` changes the
-window) and counts the rest in the last line; `no date yet` means the vendor has not announced an end date. `range` means the file allows several versions and the row shows the lowest
+window) and counts the rest in the last line; `not announced` means the vendor has not announced an end date. `range` means the file allows several versions and the row shows the lowest
 (`go 1.24.0` in `go.mod` is a minimum); `exact` means the file pins one. A version that matches no release cycle is
 listed as `unknown` with the reason. When the source of a date says what to do, such as the runner image to move
 to, a `fix:` line follows the row. A runtime that ends within a year gets the oldest newer release that is still
@@ -202,7 +202,7 @@ Supported files:
 | Terraform | `.terraform-version` (exact when pinned; selectors like `latest` and `min-required` leave the version unknown) |
 | Several | `.tool-versions` of asdf and mise (exact): Node.js, Python, Go, Ruby and Terraform; other tools are skipped |
 | GitHub Actions runners | `runs-on` in `.github/workflows/*.yml`: GitHub-hosted labels such as `ubuntu-22.04`, also from a `matrix` in the same job, with GitHub's announced retirement date. `*-latest` labels and self-hosted runners are skipped |
-| AI models | Model IDs of Anthropic, OpenAI and Google Gemini: a quoted string in code (`.py`, `.js`, `.ts`, `.go`, `.java`, `.json` and more) or a value in configuration (`.yaml`, `.toml`, `.ini`, `.env` files), with the vendor's retirement date and replacement. Amazon Bedrock IDs of these vendors, such as `us.anthropic.claude-sonnet-4-20250514-v1:0`, get Amazon's own end-of-life date. On Google Cloud Vertex AI (a Claude ID with `@`, such as `claude-3-haiku@20240307`, or a Claude or Gemini ID in a file that uses a Vertex AI client), they get Google Cloud's date. IDs inside longer strings and in Markdown are skipped; a model without an announced date shows `no date yet` |
+| AI models | Model IDs of Anthropic, OpenAI and Google Gemini: a quoted string in code (`.py`, `.js`, `.ts`, `.go`, `.java`, `.json` and more) or a value in configuration (`.yaml`, `.toml`, `.ini`, `.env` files), with the vendor's retirement date and replacement. Amazon Bedrock IDs of these vendors, such as `us.anthropic.claude-sonnet-4-20250514-v1:0`, get Amazon's own end-of-life date. On Google Cloud Vertex AI (a Claude ID with `@`, such as `claude-3-haiku@20240307`, or a Claude or Gemini ID in a file that uses a Vertex AI client), they get Google Cloud's date. IDs inside longer strings and in Markdown are skipped; a model without an announced date shows `not announced` |
 
 Folders with other people's code are skipped: `node_modules`, `vendor`, `.git`, virtualenvs and `testdata`. To leave out more, such as test fixtures,
 add `--exclude` once per pattern. A pattern is matched against the path relative to the scanned folder, with `/` as
