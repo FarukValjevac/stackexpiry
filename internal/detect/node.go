@@ -19,7 +19,8 @@ func (nodeVersionFile) Detect(file string, data []byte) ([]Finding, error) {
 	return []Finding{pinnedFinding("nodejs", value, Pinned(value), file, line)}, nil
 }
 
-// packageJSON reads engines.node in package.json: the Node.js versions a package supports.
+// packageJSON reads engines.node in package.json, the Node.js versions a package supports, and volta.node, the one
+// version Volta runs the project with.
 type packageJSON struct{}
 
 func (packageJSON) Match(name string) bool { return name == "package.json" }
@@ -27,19 +28,23 @@ func (packageJSON) Match(name string) bool { return name == "package.json" }
 func (packageJSON) Detect(file string, data []byte) ([]Finding, error) {
 	var pkg struct {
 		Engines map[string]string `json:"engines"`
+		Volta   map[string]string `json:"volta"`
 	}
 	if err := json.Unmarshal(data, &pkg); err != nil {
 		return nil, err
 	}
-	value, ok := pkg.Engines["node"]
-	if !ok {
-		return nil, nil
+	var found []Finding
+	if value, ok := pkg.Engines["node"]; ok {
+		f := Finding{Product: "nodejs", Value: value, Version: Lowest(value), File: file, Line: keyLine(data, `"engines"`, `"node"`)}
+		if f.Version != "" {
+			f.Confidence = Range
+		}
+		found = append(found, f)
 	}
-	f := Finding{Product: "nodejs", Value: value, Version: Lowest(value), File: file, Line: keyLine(data, `"engines"`, `"node"`)}
-	if f.Version != "" {
-		f.Confidence = Range
+	if value, ok := pkg.Volta["node"]; ok {
+		found = append(found, pinnedFinding("nodejs", value, Pinned(value), file, keyLine(data, `"volta":`, `"node"`)))
 	}
-	return []Finding{f}, nil
+	return found, nil
 }
 
 // firstLine returns the first line with content, trimmed, and its line number; comments starting with # are skipped.
