@@ -13,4 +13,4 @@ Sources:
 - Anthropic model: <https://platform.claude.com/docs/en/about-claude/model-deprecations>
 - Amazon Bedrock model: <https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html>
 
-2 more versions end after 2027-12-06 or have no date yet; --lookahead all lists them.
+2 more versions end after 2027-12-06 or have no end date announced; --lookahead all lists them.

@@ -40,7 +40,7 @@ func rows(results []match.Result, now time.Time) (rs []row, sources [][2]string)
 		case r.Cycle == "":
 			uses, end, confidence = r.Label, "unknown", r.Note
 		case r.EOL.IsZero():
-			end = "no date yet" // the cycle is supported and the source sets no end yet
+			end = "not announced" // the cycle is supported and the source sets no end yet
 		}
 		rs = append(rs, row{end, Status(r.EOL, now), uses, r.Value, fmt.Sprintf("%s:%d", r.File, r.Line), confidence, r.Fix})
 		if src := [2]string{r.Label, r.Source}; r.Source != "" && !slices.Contains(sources, src) {
