@@ -166,12 +166,12 @@ jobs:
 pq-readiness exits with `1` when something needs action; `|| [ $? -eq 1 ]` keeps the job going so the report is
 still built.
 
-In GitHub Actions, the stackexpiry Action builds stackexpiry, prints the table, writes a SARIF report and fails the
-step when something has ended or ends within the window:
+In GitHub Actions, the [stackexpiry Action](https://github.com/marketplace/actions/stackexpiry) builds stackexpiry,
+prints the table, writes a SARIF report and fails the step when something has ended or ends within the window:
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: FarukValjevac/stackexpiry@main
+- uses: FarukValjevac/stackexpiry@v1.0.0
   with:
     lookahead: 90d
     upload-sarif: "true"   # code scanning alerts: an error per version that has ended, a warning per one that is due
