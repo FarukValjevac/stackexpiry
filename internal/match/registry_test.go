@@ -3,6 +3,7 @@ package match
 import (
 	"context"
 	"testing"
+	"time"
 
 	"github.com/FarukValjevac/stackexpiry/internal/detect"
 	"github.com/FarukValjevac/stackexpiry/internal/registry"
@@ -19,7 +20,7 @@ func TestWithRegistry(t *testing.T) {
 		{Product: "github-runners", Value: "ubuntu-20.04", Version: "ubuntu-20.04", Confidence: detect.Exact},
 		{Product: "github-runners", Value: "ubuntu-24.04", Version: "ubuntu-24.04", Confidence: detect.Exact},
 		{Product: "python", Value: "3.13", Version: "3.13", Confidence: detect.Exact},
-	})
+	}, time.Now())
 	want := []struct{ cycle, eol, source string }{
 		{"ubuntu-20.04", "2025-04-15", "https://github.com/actions/runner-images/issues/11101"},
 		{"ubuntu-24.04", "unknown", ""}, // no retirement announced: no date yet, not an error

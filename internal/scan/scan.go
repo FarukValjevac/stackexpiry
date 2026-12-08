@@ -6,16 +6,17 @@ import (
 	"context"
 	"io/fs"
 	"slices"
+	"time"
 
 	"github.com/FarukValjevac/stackexpiry/internal/detect"
 	"github.com/FarukValjevac/stackexpiry/internal/match"
 )
 
-// Scan returns every result in fsys, soonest end of life first, results without a date last. Problems are files
+// Scan returns every result in fsys, with fixes as of now, soonest end of life first, results without a date last. Problems are files
 // that could not be read; the scan goes on without them.
-func Scan(ctx context.Context, fsys fs.FS, products match.Products) ([]match.Result, []error) {
+func Scan(ctx context.Context, fsys fs.FS, products match.Products, now time.Time) ([]match.Result, []error) {
 	findings, problems := detect.Find(fsys)
-	results := match.Match(ctx, products, findings)
+	results := match.Match(ctx, products, findings, now)
 	Sort(results)
 	return results, problems
 }

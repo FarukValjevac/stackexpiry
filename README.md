@@ -78,7 +78,9 @@ A scan looks like this:
 $ stackexpiry scan
 End of life  Status  Uses     Found               Where     Confidence
 2026-02-10   ended   Go 1.24  go 1.24.0           go.mod:3  range
+  fix: Move to Go 1.26 or newer.
 2026-08-19   ended   Go 1.25  toolchain go1.25.3  go.mod:5  exact
+  fix: Move to Go 1.26 or newer.
 
 Sources:
   Go  https://endoflife.date/go
@@ -90,7 +92,8 @@ Soonest end of life first. A scan lists what has ended or ends within the next y
 window) and counts the rest in the last line; `no date yet` means the vendor has not announced an end date. `range` means the file allows several versions and the row shows the lowest
 (`go 1.24.0` in `go.mod` is a minimum); `exact` means the file pins one. A version that matches no release cycle is
 listed as `unknown` with the reason. When the source of a date says what to do, such as the runner image to move
-to, a `fix:` line follows the row; Markdown has a `Fix` column, and SARIF adds it to the alert.
+to, a `fix:` line follows the row. A runtime that ends within a year gets the oldest newer release that is still
+supported a year from now as its fix; Markdown has a `Fix` column, and SARIF adds it to the alert.
 
 With several systems, `Where` starts with the system, such as `api/go.mod:3`. Git URLs in a `--repos` file
 (`https://`, `git@`) are cloned with `git clone --depth 1` into a temporary folder that is removed afterwards; your

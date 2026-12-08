@@ -50,7 +50,7 @@
           "ruleId": "end-of-life/go",
           "level": "error",
           "message": {
-            "text": "Go 1.24 reached end of life on 2026-02-10 (go 1.24.0). Source: https://endoflife.date/go"
+            "text": "Go 1.24 reached end of life on 2026-02-10 (go 1.24.0). Source: https://endoflife.date/go Fix: Move to Go 1.26 or newer."
           },
           "locations": [
             {
@@ -69,7 +69,7 @@
           "ruleId": "end-of-life/go",
           "level": "error",
           "message": {
-            "text": "Go 1.25 reached end of life on 2026-08-19 (toolchain go1.25.3). Source: https://endoflife.date/go"
+            "text": "Go 1.25 reached end of life on 2026-08-19 (toolchain go1.25.3). Source: https://endoflife.date/go Fix: Move to Go 1.26 or newer."
           },
           "locations": [
             {

@@ -6,6 +6,7 @@ import (
 	"cmp"
 	"context"
 	"strings"
+	"time"
 
 	"github.com/FarukValjevac/stackexpiry/internal/detect"
 	"github.com/FarukValjevac/stackexpiry/internal/eol"
@@ -27,8 +28,9 @@ type Products interface {
 	Product(ctx context.Context, name string) (*eol.Product, error)
 }
 
-// Match returns one result per finding, in the same order. Findings that match nothing stay in the result.
-func Match(ctx context.Context, products Products, findings []detect.Finding) []Result {
+// Match returns one result per finding, in the same order. Findings that match nothing stay in the result. now is
+// the day of the scan: a cycle that ends within a year of it gets the next supported cycle as its fix.
+func Match(ctx context.Context, products Products, findings []detect.Finding, now time.Time) []Result {
 	cache := map[string]*eol.Product{}
 	errs := map[string]error{}
 	results := make([]Result, 0, len(findings))
@@ -56,6 +58,9 @@ func Match(ctx context.Context, products Products, findings []detect.Finding) []
 			case ok:
 				r.Cycle, r.EOL, r.Fix = rel.Name, rel.EOL, rel.Fix
 				r.Source = cmp.Or(rel.Source, r.Source)
+				if r.Fix == "" && !p.Partial {
+					r.Fix = nextFix(p, rel, now)
+				}
 			case p.Partial:
 				r.Cycle = f.Version // no end announced for it
 			default:
@@ -77,4 +82,29 @@ func Cycle(p *eol.Product, version string) (eol.Release, bool) {
 		}
 	}
 	return eol.Release{}, false
+}
+
+// nextFix names the oldest release cycle, not older than rel, that is still supported a year after now, when rel
+// itself ends before that. It is empty when rel lasts long enough or no cycle qualifies.
+func nextFix(p *eol.Product, rel eol.Release, now time.Time) string {
+	year := now.AddDate(1, 0, 0)
+	if rel.EOL.IsZero() || rel.EOL.After(year) {
+		return ""
+	}
+	var best eol.Release
+	for _, c := range p.Releases {
+		if c.Name == rel.Name || c.ReleaseDate.Before(rel.ReleaseDate.Time) || (!c.EOL.IsZero() && !c.EOL.After(year)) {
+			continue
+		}
+		if best.Name == "" || c.ReleaseDate.Before(best.ReleaseDate.Time) {
+			best = c
+		}
+	}
+	switch {
+	case best.Name == "":
+		return ""
+	case best.EOL.IsZero():
+		return "Move to " + p.Label + " " + best.Name + " or newer."
+	}
+	return "Move to " + p.Label + " " + best.Name + " or newer, supported until " + best.EOL.String() + "."
 }

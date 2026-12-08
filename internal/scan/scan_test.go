@@ -27,7 +27,7 @@ func TestScanSortsSoonestFirst(t *testing.T) {
 		"d/go.mod":      {Data: []byte("module d\n\ngo 1.11\n")},
 		"broken/go.mod": {Data: []byte("not a go.mod\n")},
 	}
-	results, problems := Scan(context.Background(), fsys, goOnly{})
+	results, problems := Scan(context.Background(), fsys, goOnly{}, time.Now())
 	if len(problems) != 1 {
 		t.Errorf("problems = %v, want one for broken/go.mod", problems)
 	}
