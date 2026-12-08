@@ -201,7 +201,7 @@ Supported files:
 | Python | `.python-version`, `runtime.txt`, `Pipfile` `[requires]` (exact), `pyproject.toml` `requires-python` or Poetry's `python` (range: `>=3.10,<4`, `^3.9`, `~=3.11`) |
 | Ruby | `.ruby-version` (exact, with or without the `ruby-` prefix) |
 | Terraform | `.terraform-version` (exact when pinned; selectors like `latest` and `min-required` leave the version unknown) |
-| Several | `.tool-versions` of asdf and mise (exact): Node.js, Python, Go, Ruby and Terraform; other tools are skipped |
+| Several | `.tool-versions` of asdf and mise, and the `[tools]` table of `mise.toml` (exact): Node.js, Python, Go, Ruby and Terraform; other tools are skipped |
 | GitHub Actions runners | `runs-on` in `.github/workflows/*.yml`: GitHub-hosted labels such as `ubuntu-22.04`, also from a `matrix` in the same job, with GitHub's announced retirement date. `*-latest` labels and self-hosted runners are skipped |
 | AI models | Model IDs of Anthropic, OpenAI and Google Gemini: a quoted string in code (`.py`, `.js`, `.ts`, `.go`, `.java`, `.json` and more) or a value in configuration (`.yaml`, `.toml`, `.ini`, `.env` files), with the vendor's retirement date and replacement. Amazon Bedrock IDs of these vendors, such as `us.anthropic.claude-sonnet-4-20250514-v1:0`, get Amazon's own end-of-life date. On Google Cloud Vertex AI (a Claude ID with `@`, such as `claude-3-haiku@20240307`, or a Claude or Gemini ID in a file that uses a Vertex AI client), they get Google Cloud's date. IDs inside longer strings and in Markdown are skipped; a model without an announced date shows `not announced` |
 
