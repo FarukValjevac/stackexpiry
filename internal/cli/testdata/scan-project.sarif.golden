@@ -22,6 +22,13 @@
                 "text": "Go version at or near end of life"
               },
               "helpUri": "https://endoflife.date/go"
+            },
+            {
+              "id": "end-of-life/anthropic-models",
+              "shortDescription": {
+                "text": "Anthropic model version at or near end of life"
+              },
+              "helpUri": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
             }
           ]
         }
@@ -57,6 +64,25 @@
               "physicalLocation": {
                 "artifactLocation": {
                   "uri": "testdata/scan-project/go.mod"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "end-of-life/anthropic-models",
+          "level": "error",
+          "message": {
+            "text": "Anthropic model claude-3-haiku-20240307 reached end of life on 2026-04-20 (claude-3-haiku-20240307). Source: https://platform.claude.com/docs/en/about-claude/model-deprecations Fix: Move to claude-haiku-4-5-20251001."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/scan-project/app.py"
                 },
                 "region": {
                   "startLine": 3

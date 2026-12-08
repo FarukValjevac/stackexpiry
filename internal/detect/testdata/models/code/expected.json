@@ -1,0 +1,42 @@
+[
+  {
+    "product": "anthropic-models",
+    "value": "claude-3-haiku-20240307",
+    "version": "claude-3-haiku-20240307",
+    "confidence": "exact",
+    "file": "src/app.py",
+    "line": 4
+  },
+  {
+    "product": "openai-models",
+    "value": "gpt-4o-2024-08-06",
+    "version": "gpt-4o-2024-08-06",
+    "confidence": "exact",
+    "file": "src/app.py",
+    "line": 5
+  },
+  {
+    "product": "gemini-models",
+    "value": "gemini-2.0-flash",
+    "version": "gemini-2.0-flash",
+    "confidence": "exact",
+    "file": "src/client.ts",
+    "line": 1
+  },
+  {
+    "product": "gemini-models",
+    "value": "text-embedding-004",
+    "version": "text-embedding-004",
+    "confidence": "exact",
+    "file": "src/client.ts",
+    "line": 2
+  },
+  {
+    "product": "openai-models",
+    "value": "gpt-6.2-sol",
+    "version": "gpt-6.2-sol",
+    "confidence": "exact",
+    "file": "src/client.ts",
+    "line": 3
+  }
+]

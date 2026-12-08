@@ -1,13 +1,16 @@
-End of life  Status  Uses                                     Found               Where                                             Confidence
-2025-04-15   ended   GitHub-hosted runner image ubuntu-20.04  ubuntu-20.04        testdata/scan-project/.github/workflows/ci.yml:4  exact
+End of life  Status  Uses                                     Found                    Where                                             Confidence
+2025-04-15   ended   GitHub-hosted runner image ubuntu-20.04  ubuntu-20.04             testdata/scan-project/.github/workflows/ci.yml:4  exact
   fix: Use ubuntu-latest, ubuntu-24.04 or ubuntu-26.04.
-2026-02-10   ended   Go 1.24                                  go 1.24.0           testdata/scan-project/go.mod:3                    range
+2026-02-10   ended   Go 1.24                                  go 1.24.0                testdata/scan-project/go.mod:3                    range
   fix: Move to Go 1.26 or newer.
-2026-08-19   ended   Go 1.25                                  toolchain go1.25.3  testdata/scan-project/go.mod:5                    exact
+2026-04-20   ended   Anthropic model claude-3-haiku-20240307  claude-3-haiku-20240307  testdata/scan-project/app.py:3                    exact
+  fix: Move to claude-haiku-4-5-20251001.
+2026-08-19   ended   Go 1.25                                  toolchain go1.25.3       testdata/scan-project/go.mod:5                    exact
   fix: Move to Go 1.26 or newer.
 
 Sources:
   GitHub-hosted runner image  https://github.com/actions/runner-images/issues/11101
   Go                          https://endoflife.date/go
+  Anthropic model             https://platform.claude.com/docs/en/about-claude/model-deprecations
 
 3 more versions end after 2027-12-06 or have no date yet; --lookahead all lists them.

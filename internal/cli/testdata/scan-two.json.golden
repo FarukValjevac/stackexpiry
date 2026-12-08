@@ -45,6 +45,25 @@
     },
     {
       "system": "testdata/scan-project",
+      "product": "anthropic-models",
+      "label": "Anthropic model",
+      "cycle": "claude-3-haiku-20240307",
+      "value": "claude-3-haiku-20240307",
+      "version": "claude-3-haiku-20240307",
+      "confidence": "exact",
+      "location": {
+        "file": "app.py",
+        "line": 3
+      },
+      "end_of_life": "2026-04-20",
+      "state": "ended",
+      "days_left": -230,
+      "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "fix": "Move to claude-haiku-4-5-20251001.",
+      "note": ""
+    },
+    {
+      "system": "testdata/scan-project",
       "product": "go",
       "label": "Go",
       "cycle": "1.25",

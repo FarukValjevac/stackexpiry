@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -27,6 +28,7 @@ func TestSamples(t *testing.T) {
 			if len(problems) > 0 {
 				t.Fatalf("problems: %v", problems)
 			}
+			findings = slices.DeleteFunc(findings, func(f Finding) bool { return f.File == "expected.json" }) // the golden file itself
 			if findings == nil {
 				findings = []Finding{}
 			}
