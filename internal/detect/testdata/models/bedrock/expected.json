@@ -1,0 +1,18 @@
+[
+  {
+    "product": "bedrock-models",
+    "value": "anthropic.claude-3-haiku-20240307-v1:0",
+    "version": "anthropic.claude-3-haiku-20240307-v1:0",
+    "confidence": "exact",
+    "file": "agent.py",
+    "line": 4
+  },
+  {
+    "product": "bedrock-models",
+    "value": "us.anthropic.claude-opus-4-1-20250805-v1:0",
+    "version": "anthropic.claude-opus-4-1-20250805-v1:0",
+    "confidence": "exact",
+    "file": "agent.py",
+    "line": 5
+  }
+]

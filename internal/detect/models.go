@@ -12,11 +12,13 @@ import (
 // comments rarely match.
 type models struct{}
 
-// modelVendors maps a model ID pattern to its product: the vendor's deadline file in registry/ai/.
+// modelVendors maps a model ID pattern to its product: the deadline file in registry/ai/. When the pattern has an
+// id group, that group is the version: a Bedrock ID without its cross-Region prefix, such as us. or global.
 var modelVendors = []struct {
 	product string
 	id      *regexp.Regexp
 }{
+	{"bedrock-models", regexp.MustCompile(`^(?:(?:us|eu|apac|global|us-gov|jp|au|ca)\.)?(?P<id>(?:anthropic|google|openai)\.[0-9a-z][0-9a-z.:-]*)$`)},
 	{"anthropic-models", regexp.MustCompile(`^claude-[0-9a-z][0-9a-z.-]*$`)},
 	{"gemini-models", regexp.MustCompile(`^((gemini|imagen|veo)-[0-9a-z][0-9a-z.-]*|text-embedding-004|embedding-001|embedding-gecko-001)$`)},
 	{"openai-models", regexp.MustCompile(`^(gpt-[0-9][0-9a-z.-]*|gpt-(image|realtime|audio|live)[0-9a-z.-]*|o[1-9](-[0-9a-z-]+)?|chatgpt-4o-latest|codex-mini-latest|dall-e-[23]|tts-1(-hd)?|whisper-1|text-moderation-[0-9a-z]+|(babbage|davinci)-002|computer-use-preview[0-9-]*|sora-2[0-9a-z-]*|ft-o4-mini-[0-9-]+)$`)},
@@ -63,8 +65,12 @@ func (models) Detect(file string, data []byte) ([]Finding, error) {
 		}
 		for _, v := range values {
 			for _, mv := range modelVendors {
-				if mv.id.MatchString(v) {
-					found = append(found, pinnedFinding(mv.product, v, v, file, i+1))
+				if m := mv.id.FindStringSubmatch(v); m != nil {
+					version := v
+					if g := mv.id.SubexpIndex("id"); g > 0 {
+						version = m[g]
+					}
+					found = append(found, pinnedFinding(mv.product, v, version, file, i+1))
 					break
 				}
 			}

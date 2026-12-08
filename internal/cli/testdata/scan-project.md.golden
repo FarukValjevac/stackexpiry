@@ -4,11 +4,13 @@
 | 2026-02-10 | ended | Go 1.24 | `go 1.24.0` | `go.mod:3` | range | Move to Go 1.26 or newer. |
 | 2026-04-20 | ended | Anthropic model claude-3-haiku-20240307 | `claude-3-haiku-20240307` | `app.py:3` | exact | Move to claude-haiku-4-5-20251001. |
 | 2026-08-19 | ended | Go 1.25 | `toolchain go1.25.3` | `go.mod:5` | exact | Move to Go 1.26 or newer. |
+| 2026-10-14 | ended | Amazon Bedrock model anthropic.claude-sonnet-4-20250514-v1:0 | `us.anthropic.claude-sonnet-4-20250514-v1:0` | `app.py:4` | exact | Move to a model Bedrock still offers in your Regions. Dates differ by Region; the source lists them. |
 
 Sources:
 
 - GitHub-hosted runner image: <https://github.com/actions/runner-images/issues/11101>
 - Go: <https://endoflife.date/go>
 - Anthropic model: <https://platform.claude.com/docs/en/about-claude/model-deprecations>
+- Amazon Bedrock model: <https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html>
 
 2 more versions end after 2027-12-06 or have no date yet; --lookahead all lists them.

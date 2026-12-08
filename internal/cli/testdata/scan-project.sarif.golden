@@ -29,6 +29,13 @@
                 "text": "Anthropic model version at or near end of life"
               },
               "helpUri": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+            },
+            {
+              "id": "end-of-life/bedrock-models",
+              "shortDescription": {
+                "text": "Amazon Bedrock model version at or near end of life"
+              },
+              "helpUri": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
             }
           ]
         }
@@ -105,6 +112,25 @@
                 },
                 "region": {
                   "startLine": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "end-of-life/bedrock-models",
+          "level": "error",
+          "message": {
+            "text": "Amazon Bedrock model anthropic.claude-sonnet-4-20250514-v1:0 reached end of life on 2026-10-14 (us.anthropic.claude-sonnet-4-20250514-v1:0). Source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html Fix: Move to a model Bedrock still offers in your Regions. Dates differ by Region; the source lists them."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/scan-project/app.py"
+                },
+                "region": {
+                  "startLine": 4
                 }
               }
             }
