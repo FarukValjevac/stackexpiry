@@ -55,6 +55,7 @@ deadlines:
   "items": [
     {
       "system": "example.com:443",
+      "repository": null,
       "check": "tls-key-exchange",
       "verdict": "not-ready",
       "severity": "high",
@@ -70,6 +71,12 @@ deadlines:
 ```
 
 - `system`: host:port for a domain, the path as given for a repository.
+- `repository`: the repository an item belongs to, so that the joint report lists it once. It is the git remote
+  `origin` in lowercase as `host/owner/repo`, without scheme, user info, credentials, port, trailing `.git` or `/`;
+  `git@host:owner/repo` becomes `host/owner/repo`. It is read from `.git/config` of the git root that contains a
+  scanned folder, or from the clone URL of a repository given as a URL. `null` for domains and when there is no
+  `origin` remote (another remote is not used). Both tools write lowercase, so readers compare it as is;
+  `stackexpiry report` groups items by `repository`, and by `system` when it is `null`.
 - `check`: a rule id, or `tls-key-exchange`, `certificate-chain`, `library`, `runtime`, `key-file`.
 - `verdict`: `ready`, `partly-ready`, `needs-action`, `not-ready`, `error`; `null` for repository items.
 - `severity`: `high`, `medium`, `low`. `status`: `needs-action` or `ok`.
