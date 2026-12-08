@@ -14,7 +14,8 @@ deadlines and the joint report work.
 Issues labelled [`good first issue`](https://github.com/FarukValjevac/stackexpiry/labels/good%20first%20issue) are a
 good place to start. To take an issue, comment that you take it and start working; you do not need to wait for
 permission. An issue someone has taken in a comment is theirs, so pick one nobody has claimed. If you stop working on
-an issue, say so in a comment and it becomes free again.
+an issue, say so in a comment and it becomes free again. Take an issue only when you can finish it soon: open a pull
+request within 12 hours of your comment. Without one, the issue is unassigned and becomes free again.
 
 ## Development loop
 

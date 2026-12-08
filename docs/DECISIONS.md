@@ -108,3 +108,7 @@ INTERFACES.md, C4.
 agent decides when to release and pushes the tag itself, from an up-to-date `main` with green CI, and checks the
 release, the Homebrew cask and the winget branch afterwards. This replaces D21 for tags below v1.0.0 in stackexpiry
 only. From v1.0.0 on, D21 applies again: only Faruk pushes the tag. pq-readiness is not affected.
+
+**D25, 8 Dec 2026: A taken issue is finished within 12 hours.** Decided by Faruk, for both repositories. A pull
+request is due within 12 hours of the comment that takes an issue; without one, the issue is unassigned and free
+again, with a comment saying why. This adds a time limit to D18. Agreed with pq-readiness (its D24).
