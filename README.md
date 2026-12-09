@@ -186,8 +186,9 @@ prints the table, writes a SARIF report and fails the step when something has en
 | `sarif-file` | `stackexpiry.sarif` | Where to write the SARIF report |
 | `upload-sarif` | `false` | Upload the report to GitHub code scanning |
 
-The inputs have the same names as in pq-readiness's Action. In other CI systems, run `stackexpiry scan --fail` after
-installing it; `--format sarif` writes the report.
+The inputs have the same names as in
+[pq-readiness's Action](https://github.com/marketplace/actions/pq-readiness). In other CI systems, run
+`stackexpiry scan --fail` after installing it; `--format sarif` writes the report.
 
 Exit codes: `0` done, `1` something has ended or ends within the window (only with `--fail`) or a system could not
 be read, `2` wrong usage.
