@@ -40,6 +40,7 @@ deadlines:
 - `schema_version` is an integer and goes up only for a breaking change: renaming or removing a field, changing a
   field's meaning, or renaming, reusing or removing an `id`.
 - New optional fields need no new version: stackexpiry ignores fields it does not know.
+- A new enum value is not breaking and needs no new schema_version, but is announced to the other side before merge.
 - stackexpiry refuses a `schema_version` it does not know and keeps its last good copy. It skips tags released
   before `schema_version` existed (v1.2.0 and older).
 - pq-readiness checks the file against `deadlines.schema.json` in CI.
@@ -85,6 +86,55 @@ deadlines:
 - `deadline_ids` refer to C1 ids; readers look up date, status and source there, so they are not repeated.
 - Every field is always present, `null` when empty. Values are lowercase kebab-case. `generated` is RFC 3339 in UTC.
 - Versioning works as in C1. stackexpiry's `scan --format json` uses the same top level with its own `tool`.
+
+### stackexpiry's items
+
+```json
+{
+  "schema_version": 1,
+  "tool": "stackexpiry",
+  "version": "1.0.0",
+  "generated": "2026-12-09T12:00:00Z",
+  "lookahead_until": "2027-12-09",
+  "items": [
+    {
+      "system": ".",
+      "repository": "github.com/example/app",
+      "product": "nodejs",
+      "label": "Node.js",
+      "cycle": "18",
+      "value": ">=18",
+      "version": "18",
+      "confidence": "range",
+      "location": {"file": "package.json", "line": 4},
+      "end_of_life": "2025-04-30",
+      "state": "ended",
+      "days_left": -588,
+      "source": "https://endoflife.date/nodejs",
+      "fix": "Move to Node.js 24 or newer, supported until 2028-04-30.",
+      "note": ""
+    }
+  ]
+}
+```
+
+- `system` and `repository` mean the same as above. `system` is the folder or repository as given to `scan`.
+- `lookahead_until`: the last day of the `--lookahead` window (`30d`, `8w`, `6m`, `1y`, or `all`; `scan` defaults
+  to `1y`), as YYYY-MM-DD, or `null` for `all`. The JSON lists every item whatever the window; the window only sets
+  `state`.
+- `product`: the product id, an endoflife.date id or a `registry/` file name (`nodejs`, `openai-models`). `label`:
+  its display name.
+- `cycle`: the release cycle or model ID that matched, `""` when none matched. `value`: the text as written in the
+  file. `version`: the version read from it, `""` when the file names no version (such as `lts/*`).
+- `confidence`: `exact` when the file pins a version, `range` when it allows a range and `version` is its lowest
+  version, `""` when the file names no version.
+- `location`: `{file, line}`, the file relative to `system`, `line` counted from 1.
+- `end_of_life`: YYYY-MM-DD, or `null` when there is no date. `days_left`: days from `generated` to `end_of_life`,
+  negative once it has passed, `null` when there is no date.
+- `state`: `ended` (the date has passed), `due` (it ends within the window), `later` (after the window), `no-date`
+  (the cycle has no end date announced), `unmatched` (no cycle matched; `note` says why).
+- `source`: the primary source of the date, a URL. `fix`: what to move to, or `null`. `note`: extra information,
+  `""` when there is none.
 
 ## Changing an interface
 
