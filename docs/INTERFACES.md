@@ -65,7 +65,9 @@ deadlines:
       "location": null,
       "deadline_ids": [],
       "fix": "...",
-      "status": "needs-action"
+      "status": "needs-action",
+      "purl": null,
+      "runtime_id": null
     }
   ]
 }
@@ -84,6 +86,11 @@ deadlines:
 - `component`: what the item is about (a TLS version, a certificate subject, "name version" of a library or
   runtime, the kind of key file). `location`: `{file, line}`, `line` `null` when there is none; `null` for domains.
 - `deadline_ids` refer to C1 ids; readers look up date, status and source there, so they are not repeated.
+- `purl`: for `library` items, the package URL also used in the CBOM (`pkg:npm/jsonwebtoken@9.0.2`), without
+  `@version` when the lockfile names no version; `null` on every other item.
+- `runtime_id`: for `runtime` items, the runtime's endoflife.date id where there is one (`go`, `nodejs`, `dotnet`,
+  `openssl`), the same id stackexpiry uses as `product`; `java` otherwise, since endoflife.date lists Java per
+  distribution; `null` on every other item.
 - Every field is always present, `null` when empty. Values are lowercase kebab-case. `generated` is RFC 3339 in UTC.
 - Versioning works as in C1. stackexpiry's `scan --format json` uses the same top level with its own `tool`.
 
