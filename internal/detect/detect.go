@@ -37,7 +37,7 @@ type Detector interface {
 }
 
 // Detectors are all detectors, in the order they run.
-var Detectors = []Detector{goMod{}, goVersionFile{}, nodeVersionFile{}, packageJSON{}, pythonVersionFile{}, runtimeTxt{}, pyproject{}, terraformVersionFile{}, terraformBlock{}, toolVersions{}, miseTOML{}, rubyVersionFile{}, pipfile{}, workflow{}, models{}}
+var Detectors = []Detector{goMod{}, goWork{}, goVersionFile{}, nodeVersionFile{}, packageJSON{}, pythonVersionFile{}, runtimeTxt{}, pyproject{}, terraformVersionFile{}, terraformBlock{}, toolVersions{}, miseTOML{}, rubyVersionFile{}, pipfile{}, workflow{}, models{}}
 
 // skipDirs are folders that hold other people's code, generated files or test fixtures, never the project's own
 // versions.

@@ -33,6 +33,25 @@ func (goMod) Detect(file string, data []byte) ([]Finding, error) {
 	return found, nil
 }
 
+// goWork reads the go line of go.work, the oldest Go release the workspace accepts.
+type goWork struct{}
+
+func (goWork) Match(name string) bool { return name == "go.work" }
+
+func (goWork) Detect(file string, data []byte) ([]Finding, error) {
+	f, err := modfile.ParseWork(file, data, nil)
+	if err != nil {
+		return nil, err
+	}
+	if f.Go == nil {
+		return nil, nil
+	}
+	return []Finding{{
+		Product: "go", Value: "go " + f.Go.Version, Version: f.Go.Version, Confidence: Range,
+		File: file, Line: f.Go.Syntax.Start.Line,
+	}}, nil
+}
+
 // goVersionFile reads .go-version, the Go version file used by goenv.
 type goVersionFile struct{}
 
