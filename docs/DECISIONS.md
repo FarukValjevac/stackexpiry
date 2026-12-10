@@ -153,3 +153,7 @@ repositories: "the usual PR merge process should be automated." Auto-merge is on
 requests and the scheduled data refreshes get auto-merge from a workflow; maintainer pull requests get it when they
 are opened, and pull requests from external contributors after the maintainer's review. The release pull request is
 the exception: merging it stays Faruk's go (D30).
+
+**D33, 10 Dec 2026: winget pull requests stay manual.** Decided by Faruk; amends D31. The `winget-queue` workflow
+opens no pull request in microsoft/winget-pkgs and needs no token for it. When the next version is due, it opens an
+issue here with the link that opens the pull request, filled in, and Faruk opens it by hand.

@@ -2,10 +2,8 @@ name: winget-queue
 
 # Microsoft reviews each winget pull request for about a week, so stackexpiry keeps one open at a time (D26). Every
 # day this workflow checks microsoft/winget-pkgs: while a stackexpiry pull request is open, it does nothing. When none
-# is open and the newest release (v1.0.0 or later) is not in winget yet, it opens the pull request from the winget
-# fork branch the release workflow pushed. Opening it needs the WINGET_TOKEN secret, a token allowed to open pull
-# requests in microsoft/winget-pkgs; without it, the workflow opens an issue here with a link that opens the pull
-# request, filled in.
+# is open and the newest release (v1.0.0 or later) is not in winget yet, it opens an issue here with a link that opens
+# the pull request from the winget fork branch, filled in. The maintainer opens it by hand (D33).
 on:
   schedule:
     - cron: "37 8 * * *" # every day
@@ -18,7 +16,7 @@ jobs:
   queue:
     runs-on: ubuntu-latest
     permissions:
-      issues: write # the reminder issue when WINGET_TOKEN is not set
+      issues: write # the reminder issue
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -49,19 +47,14 @@ jobs:
             exit 0
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
-      - name: Open the winget pull request
+      - name: Open a reminder issue with the link
         if: steps.next.outputs.version != ''
         env:
           VERSION: ${{ steps.next.outputs.version }}
-          WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
         run: |
-          if [ -n "$WINGET_TOKEN" ]; then
-            GH_TOKEN=$WINGET_TOKEN .github/winget-pr-link.sh "$VERSION" --create >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
           title="winget: open the pull request for $VERSION"
           if [ "$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq length)" = 0 ]; then
             link=$(.github/winget-pr-link.sh "$VERSION")
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" \
-              --body "No stackexpiry pull request is open in microsoft/winget-pkgs, and $VERSION is not in winget yet. [Open the pull request]($link): title, description and checklist are filled in. Close this issue once it is open. (Set the WINGET_TOKEN secret to let the winget-queue workflow open it by itself.)"
+              --body "No stackexpiry pull request is open in microsoft/winget-pkgs, and $VERSION is not in winget yet. [Open the pull request]($link): title, description and checklist are filled in. Close this issue once it is open."
           fi
