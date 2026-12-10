@@ -172,7 +172,7 @@ prints the table, writes a SARIF report and fails the step when something has en
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: FarukValjevac/stackexpiry@v1.0.0
+- uses: FarukValjevac/stackexpiry@v1.1.0
   with:
     lookahead: 90d
     upload-sarif: "true"   # code scanning alerts: an error per version that has ended, a warning per one that is due
