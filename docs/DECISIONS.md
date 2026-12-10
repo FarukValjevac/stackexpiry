@@ -118,3 +118,14 @@ every winget pull request for about a week, and `winget install` only needs the 
 per release piles up faster than it is reviewed. The package goes in through the one open pull request for 0.1.2;
 the next is v1.0.0. The release workflow still pushes manifests to the fork for every version, but writes the
 filled-in pull request link only from v1.0.0 on.
+
+**D27, 10 Dec 2026: Pull requests are squash merged.** Decided by Faruk, for both repositories. The repository
+settings and the `main` ruleset allow only squash merges, and the squash commit takes the pull request's title, so
+`main` gets one commit per change, `<prefix>: <subject> (#<n>)`, even when a contributor pushes several commits.
+This replaces the merge commit of D12; one commit per pull request still holds. Same rule in pq-readiness (its
+D25).
+
+**D28, 10 Dec 2026: Contributor issues are labelled `contributions welcome`.** Decided by Faruk, for both
+repositories. Every issue open to outside contributors carries `contributions welcome`, so people who have already
+contributed find work too, not only first-timers. Small, easy issues also keep `good first issue`. The label replaces
+GitHub's `help wanted`. This extends D17.

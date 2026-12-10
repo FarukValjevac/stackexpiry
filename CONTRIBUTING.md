@@ -11,8 +11,10 @@ deadlines and the joint report work.
 
 ## Picking an issue
 
-Issues labelled [`good first issue`](https://github.com/FarukValjevac/stackexpiry/labels/good%20first%20issue) are a
-good place to start. To take an issue, comment that you take it and start working; you do not need to wait for
+Every issue open to contributors, first-time or returning, is labelled
+[`contributions welcome`](https://github.com/FarukValjevac/stackexpiry/labels/contributions%20welcome). The small, easy ones also carry
+[`good first issue`](https://github.com/FarukValjevac/stackexpiry/labels/good%20first%20issue), a good place to
+start. To take an issue, comment that you take it and start working; you do not need to wait for
 permission. An issue someone has taken in a comment is theirs, so pick one nobody has claimed. If you stop working on
 an issue, say so in a comment and it becomes free again. Take an issue only when you can finish it soon: open a pull
 request within 12 hours of your comment. Without one, the issue is unassigned and becomes free again.
@@ -165,6 +167,8 @@ withdrawn entry needs an issue too, but no version bump. Adding an entry, fixing
 - Run `go test ./...` and the linter before you push. CI runs the same commands.
 - Every pull request needs green CI and the maintainer's approval before it can be merged. A push after the
   approval needs a new approval.
+- Pull requests are squash merged: your commits become one commit on `main`, titled with the pull request's
+  title, so give the pull request a prefixed title.
 
 ## Releases
 

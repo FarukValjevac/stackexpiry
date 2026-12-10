@@ -52,6 +52,11 @@ func rows(results []match.Result, now time.Time) (rs []row, sources [][2]string)
 
 // Text writes results as a table, in the order given, then the source of every date.
 func Text(w io.Writer, results []match.Result, now time.Time) error {
+	return Style{}.Text(w, results, now)
+}
+
+// Text writes results as Text does, styled for a terminal when s.On is true.
+func (s Style) Text(w io.Writer, results []match.Result, now time.Time) error {
 	if len(results) == 0 {
 		_, err := fmt.Fprintln(w, "No runtime versions found.")
 		return err
@@ -68,7 +73,7 @@ func Text(w io.Writer, results []match.Result, now time.Time) error {
 	}
 	// The fix goes under its row once the columns are aligned: a line without tabs would end the column block.
 	lines := strings.SplitAfter(table.String(), "\n")
-	fmt.Fprint(w, lines[0])
+	fmt.Fprintln(w, s.Bold(strings.TrimSuffix(lines[0], "\n")))
 	for i, r := range rs {
 		fmt.Fprint(w, lines[i+1])
 		if r.fix != "" {
@@ -77,7 +82,7 @@ func Text(w io.Writer, results []match.Result, now time.Time) error {
 	}
 	tw = tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
 	if len(sources) > 0 {
-		fmt.Fprintln(tw, "\nSources:")
+		fmt.Fprintln(tw, "\n"+s.Bold("Sources:"))
 		for _, s := range sources {
 			fmt.Fprintln(tw, "  "+s[0]+"\t"+s[1])
 		}

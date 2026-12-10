@@ -65,6 +65,7 @@ stackexpiry scan --fail              # exit code 1 if something has ended or end
 stackexpiry scan --format json       # every result as JSON, for other tools
 stackexpiry scan --format sarif      # alerts for GitHub code scanning
 stackexpiry scan --format markdown   # the table as Markdown, for issues and pull requests
+stackexpiry scan --no-color          # plain text in a terminal too (or set NO_COLOR)
 stackexpiry lookup nodejs            # every release cycle of a product, with its end of life
 stackexpiry lookup python 3.11       # one release cycle
 stackexpiry deadlines crypto         # crypto deadlines, such as Chrome's P-256 distrust, with the fix
@@ -197,10 +198,13 @@ Supported files:
 
 | What | Files |
 | --- | --- |
-| Go | `go.mod` (`go` line as a minimum, `toolchain` line as exact), `go.work` (`go` line as a minimum), `.go-version` of goenv (exact) |
+| Go | `go.mod` (`go` line as a minimum, `toolchain` line as exact), `go.work` (`go` line as a minimum, `toolchain` line as exact), `.go-version` of goenv (exact) |
 | Node.js | `.nvmrc`, `.node-version` (exact), `package.json` `engines.node` (range: `>=18`, `^20.1`, `18.x \|\| 20.x`) and `volta.node` (exact) |
 | Python | `.python-version`, `runtime.txt`, `Pipfile` `[requires]` (exact), `pyproject.toml` `requires-python` or Poetry's `python` (range: `>=3.10,<4`, `^3.9`, `~=3.11`) |
+| PHP | `composer.json` `require.php` (range: `>=8.1`, `^8.2`, `^8.2 \| ^7.4`) |
 | Ruby | `.ruby-version` (exact, with or without the `ruby-` prefix), literal `ruby` directives in `Gemfile` (exact or range) |
+| .NET | `global.json` `sdk.version` (exact) |
+| Rust | `rust-toolchain.toml` and `rust-toolchain` (`channel`, exact; `stable`, `beta` and `nightly` leave the version unknown) |
 | Terraform | `.terraform-version` (exact when pinned; selectors like `latest` and `min-required` leave the version unknown), `required_version` in the `terraform` block of `.tf` files (range: `>= 1.5`, `~> 1.5`) |
 | Several | `.tool-versions` of asdf and mise, and the `[tools]` table of `mise.toml` (exact): Node.js, Python, Go, Ruby and Terraform; other tools are skipped |
 | GitHub Actions runners | `runs-on` in `.github/workflows/*.yml`: GitHub-hosted labels such as `ubuntu-22.04`, also from a `matrix` in the same job, with GitHub's announced retirement date. `*-latest` labels and self-hosted runners are skipped |
@@ -227,7 +231,8 @@ then to the built-in data by itself.
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md): setup takes one tool (Go), and there is no database, server or API key.
-New here? Pick an issue labelled [good first issue](https://github.com/FarukValjevac/stackexpiry/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22).
+Pick an issue labelled [contributions welcome](https://github.com/FarukValjevac/stackexpiry/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22contributions%20welcome%22),
+or [good first issue](https://github.com/FarukValjevac/stackexpiry/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22) for a first change.
 Found a bug or a wrong date? [Open an issue](https://github.com/FarukValjevac/stackexpiry/issues/new/choose) and
 pick a form. Security problems are reported privately, as [SECURITY.md](SECURITY.md) describes. CI runs every check on your pull request, and Dependabot keeps the Go modules and GitHub Actions
 current with one grouped pull request a month. Working with a coding agent? Give it the
