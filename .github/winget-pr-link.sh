@@ -2,7 +2,9 @@
 # Prints a link that opens the pull request to microsoft/winget-pkgs for one release, with winget's template filled
 # in: the maintainer only clicks "Create pull request" (the release token cannot open it there). Only checklist items
 # that are true are ticked; validating and installing with winget on Windows stays with Microsoft's bot.
-# Usage: .github/winget-pr-link.sh 0.4.0
+# With --create, it opens the pull request instead, with GH_TOKEN, which must be allowed to open pull requests in
+# microsoft/winget-pkgs (the winget-queue workflow does this).
+# Usage: .github/winget-pr-link.sh 0.4.0 [--create]
 set -euo pipefail
 version=$1
 id=FarukValjevac.stackexpiry
@@ -39,5 +41,9 @@ Portable zip for x64 and arm64 from the GitHub release: https://github.com/Faruk
 - [ ] Tested manifest locally with \`winget install --manifest <path>\`
 - [$(tick test "$schema" = 1.28.0)] Manifest conforms to the [1.28 schema](https://github.com/microsoft/winget-pkgs/tree/master/doc/manifest/schema/1.28.0)"
 
+if [ "${2:-}" = --create ]; then
+  gh pr create --repo microsoft/winget-pkgs --base master --head "FarukValjevac:$branch" --title "$title" --body "$body"
+  exit
+fi
 enc() { jq -rn --arg s "$1" '$s|@uri'; }
 echo "https://github.com/microsoft/winget-pkgs/compare/master...FarukValjevac:winget-pkgs:$branch?quick_pull=1&title=$(enc "$title")&body=$(enc "$body")"

@@ -140,3 +140,10 @@ the release builds for macOS are not affected.
 D21. From the next release on, a release starts from the release pull request that release-please keeps up to date.
 Merging it is Faruk's go: it creates a draft release with the notes, and Faruk publishes the draft, which creates the
 tag and lists the Action on the Marketplace. The tag is never pushed by an agent.
+
+**D31, 10 Dec 2026: The winget queue opens the next winget pull request.** Decided by Faruk; automates D26. The
+`winget-queue` workflow checks microsoft/winget-pkgs every day. While a stackexpiry pull request is open there, it
+does nothing; when none is open and the newest release (v1.0.0 or later) is not in winget yet, it opens one from the
+fork branch the release workflow pushed. Opening it needs a token allowed to open pull requests in
+microsoft/winget-pkgs (the `WINGET_TOKEN` secret); without it, the workflow opens an issue here with the filled-in
+link instead. Only the newest version is ever proposed.
