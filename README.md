@@ -202,6 +202,7 @@ Supported files:
 | Node.js | `.nvmrc`, `.node-version` (exact), `package.json` `engines.node` (range: `>=18`, `^20.1`, `18.x \|\| 20.x`) and `volta.node` (exact) |
 | Python | `.python-version`, `runtime.txt`, `Pipfile` `[requires]` (exact), `pyproject.toml` `requires-python` or Poetry's `python` (range: `>=3.10,<4`, `^3.9`, `~=3.11`) |
 | Ruby | `.ruby-version` (exact, with or without the `ruby-` prefix) |
+| .NET | `global.json` `sdk.version` (exact) |
 | Terraform | `.terraform-version` (exact when pinned; selectors like `latest` and `min-required` leave the version unknown), `required_version` in the `terraform` block of `.tf` files (range: `>= 1.5`, `~> 1.5`) |
 | Several | `.tool-versions` of asdf and mise, and the `[tools]` table of `mise.toml` (exact): Node.js, Python, Go, Ruby and Terraform; other tools are skipped |
 | GitHub Actions runners | `runs-on` in `.github/workflows/*.yml`: GitHub-hosted labels such as `ubuntu-22.04`, also from a `matrix` in the same job, with GitHub's announced retirement date. `*-latest` labels and self-hosted runners are skipped |

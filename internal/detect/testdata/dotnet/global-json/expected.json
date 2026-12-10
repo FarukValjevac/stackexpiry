@@ -1,0 +1,10 @@
+[
+  {
+    "product": "dotnet",
+    "value": "8.0.100",
+    "version": "8.0.100",
+    "confidence": "exact",
+    "file": "global.json",
+    "line": 3
+  }
+]
