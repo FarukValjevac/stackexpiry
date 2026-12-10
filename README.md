@@ -197,7 +197,7 @@ Supported files:
 
 | What | Files |
 | --- | --- |
-| Go | `go.mod` (`go` line as a minimum, `toolchain` line as exact), `go.work` (`go` line as a minimum), `.go-version` of goenv (exact) |
+| Go | `go.mod` (`go` line as a minimum, `toolchain` line as exact), `go.work` (`go` line as a minimum, `toolchain` line as exact), `.go-version` of goenv (exact) |
 | Node.js | `.nvmrc`, `.node-version` (exact), `package.json` `engines.node` (range: `>=18`, `^20.1`, `18.x \|\| 20.x`) and `volta.node` (exact) |
 | Python | `.python-version`, `runtime.txt`, `Pipfile` `[requires]` (exact), `pyproject.toml` `requires-python` or Poetry's `python` (range: `>=3.10,<4`, `^3.9`, `~=3.11`) |
 | Ruby | `.ruby-version` (exact, with or without the `ruby-` prefix) |
