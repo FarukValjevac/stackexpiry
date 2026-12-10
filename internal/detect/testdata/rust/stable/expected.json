@@ -1,0 +1,9 @@
+[
+  {
+    "product": "rust",
+    "value": "stable",
+    "version": "",
+    "file": "rust-toolchain",
+    "line": 2
+  }
+]
