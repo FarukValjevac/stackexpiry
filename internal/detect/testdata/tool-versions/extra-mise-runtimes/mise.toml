@@ -1,0 +1,5 @@
+[tools]
+php = "8.4.1"
+rust = "1.85.0"
+dotnet = "8.0.404"
+dotnet-core = "9.0.101"

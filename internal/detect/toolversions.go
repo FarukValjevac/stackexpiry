@@ -19,6 +19,9 @@ var toolProducts = map[string]string{
 	"golang": "go", "go": "go",
 	"ruby":      "ruby",
 	"terraform": "terraform",
+	"php":       "php",
+	"rust":      "rust",
+	"dotnet":    "dotnet", "dotnet-core": "dotnet",
 }
 
 func (toolVersions) Match(name string) bool { return name == ".tool-versions" }

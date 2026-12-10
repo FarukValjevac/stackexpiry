@@ -1,0 +1,34 @@
+[
+  {
+    "product": "php",
+    "value": "8.4.1",
+    "version": "8.4.1",
+    "confidence": "exact",
+    "file": "mise.toml",
+    "line": 2
+  },
+  {
+    "product": "rust",
+    "value": "1.85.0",
+    "version": "1.85.0",
+    "confidence": "exact",
+    "file": "mise.toml",
+    "line": 3
+  },
+  {
+    "product": "dotnet",
+    "value": "8.0.404",
+    "version": "8.0.404",
+    "confidence": "exact",
+    "file": "mise.toml",
+    "line": 4
+  },
+  {
+    "product": "dotnet",
+    "value": "9.0.101",
+    "version": "9.0.101",
+    "confidence": "exact",
+    "file": "mise.toml",
+    "line": 5
+  }
+]
