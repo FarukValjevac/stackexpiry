@@ -69,6 +69,7 @@ Go downloads the toolchain pinned in `go.mod`; the linter and govulncheck are pi
   up-to-date `main` with green CI, as `git tag -a vX.Y.Z -m vX.Y.Z && git push origin vX.Y.Z`, then checks the
   release, the Homebrew cask and the winget branch. v1.0.0 and every later tag: ask Faruk to push it and wait.
 - `main` is protected: changes go through a pull request with green `test` and `lint` checks and an approval.
+- Pull requests are squash merged only (D27): the pull request title becomes the commit title on `main`.
 
 ## Definition of done
 

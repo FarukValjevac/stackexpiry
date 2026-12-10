@@ -165,6 +165,8 @@ withdrawn entry needs an issue too, but no version bump. Adding an entry, fixing
 - Run `go test ./...` and the linter before you push. CI runs the same commands.
 - Every pull request needs green CI and the maintainer's approval before it can be merged. A push after the
   approval needs a new approval.
+- Pull requests are squash merged: your commits become one commit on `main`, titled with the pull request's
+  title, so give the pull request a prefixed title.
 
 ## Releases
 
