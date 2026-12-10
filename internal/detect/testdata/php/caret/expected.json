@@ -1,0 +1,10 @@
+[
+  {
+    "product": "php",
+    "value": "^8.2",
+    "version": "8.2",
+    "confidence": "range",
+    "file": "composer.json",
+    "line": 3
+  }
+]
