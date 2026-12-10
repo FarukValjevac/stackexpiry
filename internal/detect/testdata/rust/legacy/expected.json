@@ -1,0 +1,10 @@
+[
+  {
+    "product": "rust",
+    "value": "1.79",
+    "version": "1.79",
+    "confidence": "exact",
+    "file": "rust-toolchain",
+    "line": 1
+  }
+]

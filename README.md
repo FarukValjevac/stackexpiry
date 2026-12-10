@@ -204,6 +204,7 @@ Supported files:
 | PHP | `composer.json` `require.php` (range: `>=8.1`, `^8.2`, `^8.2 \| ^7.4`) |
 | Ruby | `.ruby-version` (exact, with or without the `ruby-` prefix) |
 | .NET | `global.json` `sdk.version` (exact) |
+| Rust | `rust-toolchain.toml` and `rust-toolchain` (`channel`, exact; `stable`, `beta` and `nightly` leave the version unknown) |
 | Terraform | `.terraform-version` (exact when pinned; selectors like `latest` and `min-required` leave the version unknown), `required_version` in the `terraform` block of `.tf` files (range: `>= 1.5`, `~> 1.5`) |
 | Several | `.tool-versions` of asdf and mise, and the `[tools]` table of `mise.toml` (exact): Node.js, Python, Go, Ruby and Terraform; other tools are skipped |
 | GitHub Actions runners | `runs-on` in `.github/workflows/*.yml`: GitHub-hosted labels such as `ubuntu-22.04`, also from a `matrix` in the same job, with GitHub's announced retirement date. `*-latest` labels and self-hosted runners are skipped |
