@@ -1,9 +1,9 @@
 name: refresh-data
 
-# Once a month, refresh the endoflife.date copy and the crypto deadlines from pq-readiness built into stackexpiry and
-# propose them as a pull request, so every
-# release ships recent dates. Pull requests opened by this workflow do not start CI themselves (a GitHub rule for
-# its built-in token), so the tests run here first; close and reopen the pull request to run the full CI.
+# Once a month, refresh the endoflife.date copy built into stackexpiry and propose it as a pull request, so every
+# release ships recent dates. The crypto deadlines from pq-readiness have their own daily workflow,
+# refresh-deadlines. A pull request opened with the built-in token starts no workflows (a GitHub rule), so the tests
+# run here first and CI is started on the branch with a workflow_dispatch.
 on:
   schedule:
     - cron: "41 6 1 * *" # the 1st of every month
@@ -18,13 +18,13 @@ jobs:
     permissions:
       contents: write # push the branch
       pull-requests: write # open the pull request
+      actions: write # start CI on it
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
       - run: go generate ./internal/eol
-      - run: go generate ./internal/deadlines # keeps the current copy if no release has a readable file
       - name: Stop when nothing changed
         id: diff
         run: |
@@ -40,12 +40,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git commit -am "chore: refresh the built-in end-of-life data and crypto deadlines"
+          git commit -am "chore: refresh the built-in end-of-life data"
           git push origin "$branch"
           # Opening the pull request needs the setting "Allow GitHub Actions to create and approve pull requests".
           # Without it, the run summary links to a ready pull request form instead.
           if ! gh pr create --base main --head "$branch" \
-            --title "chore: refresh the built-in end-of-life data and crypto deadlines" \
-            --body "Monthly refresh from https://endoflife.date/api/v1/products/full/ and the latest pq-readiness release, with \`go generate ./internal/eol ./internal/deadlines\`. The tests passed in the workflow run. Close and reopen this pull request to run the full CI before merging."; then
+            --title "chore: refresh the built-in end-of-life data" \
+            --body "Monthly refresh from https://endoflife.date/api/v1/products/full/ with \`go generate ./internal/eol\`. The tests passed in the workflow run, and CI runs on this pull request."; then
             echo "New data is on branch $branch. [Open the pull request]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)" >> "$GITHUB_STEP_SUMMARY"
           fi
+          gh workflow run ci.yml --ref "$branch"

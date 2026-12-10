@@ -199,8 +199,10 @@ and publishing needs two-factor authentication and the Marketplace terms accepte
 maintainer ticks the box when publishing each release.
 
 The endoflife.date data built into stackexpiry is refreshed by the `refresh-data` workflow on the 1st of every month,
-or on demand from the Actions tab. After the tests pass, it pushes the new data to a branch
-and opens a pull request, or links to one in the run summary when Actions may not open pull requests.
+or on demand from the Actions tab. After the tests pass, it pushes the new data to a branch, opens a pull request
+and starts CI on it. The crypto deadlines come from pq-readiness: the `refresh-deadlines` workflow checks its newest
+release every day and opens a pull request, with CI, only when a deadline changed. A new release that changes nothing
+but the `# source:` line opens none.
 
 ## Good first pull requests
 

@@ -1,0 +1,58 @@
+name: refresh-deadlines
+
+# Every day, import the crypto deadlines from the newest pq-readiness release (go generate ./internal/deadlines reads
+# src/pq_readiness/deadlines.yaml at its newest published vX.Y.Z tag) and propose them as a pull request when a
+# deadline changed. A new release that changes nothing but the "# source:" line opens no pull request.
+on:
+  schedule:
+    - cron: "23 7 * * *" # every day
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the branch
+      pull-requests: write # open the pull request
+      actions: write # start CI on it
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: go generate ./internal/deadlines # keeps the current copy if no release has a readable file
+      - name: Stop unless a deadline changed
+        id: diff
+        run: |
+          if git diff --quiet -I '^# source: ' -- internal/deadlines/crypto.yaml; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "tag=$(sed -n 's/^# source: //p' internal/deadlines/crypto.yaml)" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.diff.outputs.changed == 'true'
+        run: go test -count=1 ./...
+      - if: steps.diff.outputs.changed == 'true'
+        name: Open the pull request and start CI on it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.diff.outputs.tag }}
+        run: |
+          branch="refresh-deadlines-$TAG"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            echo "Branch $branch exists already; its pull request is waiting for review." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -am "chore: import the crypto deadlines from pq-readiness $TAG"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "chore: import the crypto deadlines from pq-readiness $TAG" \
+            --body "The crypto deadlines changed in pq-readiness $TAG (https://github.com/FarukValjevac/pq-readiness/releases/tag/$TAG). Imported with \`go generate ./internal/deadlines\`; the tests passed in the workflow run, and CI runs on this pull request."
+          # A pull request opened with the built-in token starts no workflows, but a workflow_dispatch does.
+          gh workflow run ci.yml --ref "$branch"
