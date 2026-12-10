@@ -32,6 +32,7 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 	format := fs.String("format", "text", "output format: text, json, sarif or markdown")
 	repos := fs.String("repos", "", "file with one folder or Git URL per line to scan as well")
 	org := fs.String("org", "", "GitHub organisation or user whose repositories to scan as well")
+	noColor := fs.Bool("no-color", false, "plain text even in a terminal; NO_COLOR does the same")
 	var patterns patternList
 	fs.Var(&patterns, "exclude", "leave out paths that match this pattern, such as tests/fixtures; repeatable")
 	if err := fs.Parse(args); err != nil {
@@ -128,7 +129,7 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 	case "markdown":
 		err = write(stdout, shown, later, until, report.Markdown)
 	default:
-		err = write(stdout, shown, later, until, report.Text)
+		err = write(stdout, shown, later, until, report.Style{On: colorOn(*noColor, stdout)}.Text)
 	}
 	if err != nil {
 		fmt.Fprintln(stderr, err)

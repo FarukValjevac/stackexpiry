@@ -22,7 +22,7 @@ var repository = sources.Repository
 
 const usage = `Usage:
   stackexpiry scan [--offline] [--lookahead 1y] [--fail] [--format text] [--repos FILE] [--org NAME]
-                   [--exclude GLOB] [path...]
+                   [--exclude GLOB] [--no-color] [path...]
       List what the projects at the paths (default: .) use that ends within the window, in one timeline.
       --repos      file with one folder or Git URL per line; URLs are cloned shallow and removed afterwards
       --org        every repository of a GitHub organisation or user (not archived, no forks);
@@ -33,6 +33,7 @@ const usage = `Usage:
       --format     text (default), markdown, json (every result with its state, for other tools)
                    or sarif (alerts for GitHub code scanning)
       --offline    use only the endoflife.date data built into stackexpiry
+      --no-color   plain text even in a terminal; so does the NO_COLOR environment variable
 
   stackexpiry lookup [--offline] <product> [cycle]
       Show end-of-life dates from endoflife.date.
