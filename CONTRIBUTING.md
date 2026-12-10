@@ -179,13 +179,12 @@ A release starts from the release pull request (D30). The `release-please` workf
 `chore: release x.y.z` up to date with every merged `feat:` and `fix:` pull request: the next version, `CHANGELOG.md`
 and the versions in the README's examples. It also starts CI on that pull request. To release, the maintainer:
 
-1. merges the release pull request; release-please creates a draft GitHub release with the notes;
+1. merges the release pull request; release-please creates the tag and a draft GitHub release with the notes;
 2. opens the draft under Releases, ticks "Publish this Action to the GitHub Marketplace" and publishes it.
 
-Publishing creates the tag, and only the maintainer does it. A tag pushed by hand
-(`git tag -a v1.2.0 -m v1.2.0 && git push origin v1.2.0`) still works as a fallback. The tag starts the release
-workflow, which builds the
-binaries with GoReleaser (`.goreleaser.yaml`), attaches them to the GitHub release, updates the Homebrew cask in
+Publishing starts the release workflow (D34), and only the maintainer does it; pushing a tag starts nothing (the
+fallback: run the workflow from the Actions tab on the tag). The release workflow builds the binaries with GoReleaser
+(`.goreleaser.yaml`), attaches them to the GitHub release, updates the Homebrew cask in
 [homebrew-tap](https://github.com/FarukValjevac/homebrew-tap) and pushes the winget manifests to [the winget-pkgs
 fork](https://github.com/FarukValjevac/winget-pkgs). From v1.0.0 on, the `winget-queue` workflow checks
 `microsoft/winget-pkgs` every day (D31, D33): once no stackexpiry pull request is open there and the newest version

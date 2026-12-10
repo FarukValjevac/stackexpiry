@@ -4,6 +4,7 @@
     ".": {
       "release-type": "go",
       "draft": true,
+      "force-tag-creation": true,
       "pull-request-title-pattern": "chore: release ${version}",
       "changelog-path": "CHANGELOG.md",
       "extra-files": [{ "type": "generic", "path": "README.md" }]

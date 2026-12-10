@@ -1,9 +1,13 @@
 name: release
 
-# Pushing a tag like v0.1.0 builds the binaries and attaches them, with checksums, to the GitHub release.
+# Publishing a release (the draft release-please created, D34) builds the binaries and attaches them, with checksums,
+# to it. release-please creates the tag with the draft, using the built-in token, which starts no workflow; publishing
+# is the maintainer's own event. A tag push is no trigger: publishing a draft whose tag does not exist yet creates
+# the tag too, and the release would run twice.
 on:
-  push:
-    tags: ["v*"]
+  release:
+    types: [published]
+  workflow_dispatch: # fallback: run it on the tag (Use workflow from: the tag)
 
 permissions:
   contents: read
