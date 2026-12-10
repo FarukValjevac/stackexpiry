@@ -1,0 +1,63 @@
+name: winget-queue
+
+# Microsoft reviews each winget pull request for about a week, so stackexpiry keeps one open at a time (D26). Every
+# day this workflow checks microsoft/winget-pkgs: while a stackexpiry pull request is open, it does nothing. When none
+# is open and the newest release (v1.0.0 or later) is not in winget yet, it opens the pull request from the winget
+# fork branch the release workflow pushed. Opening it needs the WINGET_TOKEN secret, a token allowed to open pull
+# requests in microsoft/winget-pkgs; without it, the workflow opens an issue here with a link that opens the pull
+# request, filled in.
+on:
+  schedule:
+    - cron: "37 8 * * *" # every day
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write # the reminder issue when WINGET_TOKEN is not set
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ID: FarukValjevac.stackexpiry
+    steps:
+      - uses: actions/checkout@v7
+      - name: Find the newest release that winget does not have yet
+        id: next
+        run: |
+          prs=$(gh api -X GET search/issues -f q="repo:microsoft/winget-pkgs is:pr $ID in:title" \
+            --jq '[.items[] | {title, open: (.state == "open"), merged: (.pull_request.merged_at != null)}]')
+          if [ "$(jq '[.[] | select(.open)] | length' <<<"$prs")" != 0 ]; then
+            echo "A stackexpiry pull request is open in winget-pkgs; waiting until it is merged or closed (D26)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          version=${tag#v}
+          case $version in 0.*) echo "No winget pull requests before v1.0.0 (D26)." >> "$GITHUB_STEP_SUMMARY"; exit 0 ;; esac
+          if [ "$(jq --arg v "$version" '[.[] | select(.title | test("\\b" + ($v | gsub("\\."; "\\.")) + "$"))] | length' <<<"$prs")" != 0 ]; then
+            echo "$version had a winget pull request already; nothing to do." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if ! gh api "repos/FarukValjevac/winget-pkgs/branches/stackexpiry-$version" >/dev/null 2>&1; then
+            echo "The winget fork has no branch stackexpiry-$version; check the release run." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Open the winget pull request
+        if: steps.next.outputs.version != ''
+        env:
+          VERSION: ${{ steps.next.outputs.version }}
+          WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
+        run: |
+          if [ -n "$WINGET_TOKEN" ]; then
+            GH_TOKEN=$WINGET_TOKEN .github/winget-pr-link.sh "$VERSION" --create >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          title="winget: open the pull request for $VERSION"
+          if [ "$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq length)" = 0 ]; then
+            link=$(.github/winget-pr-link.sh "$VERSION")
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" \
+              --body "No stackexpiry pull request is open in microsoft/winget-pkgs, and $VERSION is not in winget yet. [Open the pull request]($link): title, description and checklist are filled in. Close this issue once it is open. (Set the WINGET_TOKEN secret to let the winget-queue workflow open it by itself.)"
+          fi
