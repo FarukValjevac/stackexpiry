@@ -170,6 +170,7 @@ still built.
 In GitHub Actions, the [stackexpiry Action](https://github.com/marketplace/actions/stackexpiry) builds stackexpiry,
 prints the table, writes a SARIF report and fails the step when something has ended or ends within the window:
 
+<!-- x-release-please-start-version -->
 ```yaml
 - uses: actions/checkout@v7
 - uses: FarukValjevac/stackexpiry@v1.1.0
@@ -177,6 +178,7 @@ prints the table, writes a SARIF report and fails the step when something has en
     lookahead: 90d
     upload-sarif: "true"   # code scanning alerts: an error per version that has ended, a warning per one that is due
 ```
+<!-- x-release-please-end -->
 
 | Input | Default | What it does |
 | --- | --- | --- |
@@ -198,6 +200,7 @@ be read, `2` wrong usage.
 These examples use Linux x86-64 runners. They verify the release archive before running the scan.
 Update the pinned version when you want to use a newer release.
 
+<!-- x-release-please-start-version -->
 **GitLab CI** (`.gitlab-ci.yml`):
 
 ```yaml
@@ -208,7 +211,7 @@ stackexpiry:
   script:
     - |
       set -eu
-      version=1.0.0
+      version=1.1.0
       archive="stackexpiry_${version}_linux_amd64.tar.gz"
       release="https://github.com/FarukValjevac/stackexpiry/releases/download/v${version}"
       work=$(mktemp -d)
@@ -229,7 +232,7 @@ pool:
 steps:
   - bash: |
       set -eu
-      version=1.0.0
+      version=1.1.0
       archive="stackexpiry_${version}_linux_amd64.tar.gz"
       release="https://github.com/FarukValjevac/stackexpiry/releases/download/v${version}"
       work=$(mktemp -d)
@@ -242,6 +245,8 @@ steps:
       ./stackexpiry scan --fail "$BUILD_SOURCESDIRECTORY"
     displayName: Check runtime support deadlines
 ```
+
+<!-- x-release-please-end -->
 
 Add `--format sarif` to write a SARIF report.
 

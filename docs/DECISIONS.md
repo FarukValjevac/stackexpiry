@@ -135,3 +135,8 @@ often cancelled after waiting about 15 minutes with no GitHub runner assigned, w
 although every run that got a runner passed. It is not a required check. CI now runs the Action on Ubuntu and
 Windows only. Switch macOS back on in `.github/workflows/ci.yml` when GitHub's macOS runners start reliably again;
 the release builds for macOS are not affected.
+
+**D30, 10 Dec 2026: Releases start from a release pull request.** Decided by Faruk, for both repositories; amends
+D21. From the next release on, a release starts from the release pull request that release-please keeps up to date.
+Merging it is Faruk's go: it creates a draft release with the notes, and Faruk publishes the draft, which creates the
+tag and lists the Action on the Marketplace. The tag is never pushed by an agent.
