@@ -184,6 +184,12 @@ manifests are pushed with the `PACKAGES_TOKEN` secret, a token limited to the ta
 build locally: `go run github.com/goreleaser/goreleaser/v2@v2.20.5 release --snapshot --clean` (output in `dist/`,
 which is ignored).
 
+The [Marketplace listing](https://github.com/marketplace/actions/stackexpiry) of the Action is updated only by a
+release published in the web interface with "Publish this Action to the GitHub Marketplace" ticked. GitHub
+[documents no other way](https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace),
+and publishing needs two-factor authentication and the Marketplace terms accepted, so a workflow cannot do it: the
+maintainer ticks the box when publishing each release.
+
 The endoflife.date data built into stackexpiry is refreshed by the `refresh-data` workflow on the 1st of every month,
 or on demand from the Actions tab. After the tests pass, it pushes the new data to a branch
 and opens a pull request, or links to one in the run summary when Actions may not open pull requests.
