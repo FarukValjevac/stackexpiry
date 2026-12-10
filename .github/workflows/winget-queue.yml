@@ -21,14 +21,18 @@ jobs:
       issues: write # the reminder issue when WINGET_TOKEN is not set
     env:
       GH_TOKEN: ${{ github.token }}
-      ID: FarukValjevac.stackexpiry
     steps:
       - uses: actions/checkout@v7
       - name: Find the newest release that winget does not have yet
         id: next
         run: |
-          prs=$(gh api -X GET search/issues -f q="repo:microsoft/winget-pkgs is:pr $ID in:title" \
-            --jq '[.items[] | {title, open: (.state == "open"), merged: (.pull_request.merged_at != null)}]')
+          # The search API would cover only this repository with the built-in token, so list the pull requests of
+          # each stackexpiry-* branch of the fork instead: public read access is enough.
+          prs=$(for b in $(gh api --paginate "repos/FarukValjevac/winget-pkgs/branches?per_page=100" \
+            --jq '.[].name | select(startswith("stackexpiry-"))'); do
+            gh api "repos/microsoft/winget-pkgs/pulls?head=FarukValjevac:$b&state=all" |
+              jq -c --arg b "$b" '.[] | {branch: $b, open: (.state == "open")}'
+          done | jq -s .)
           if [ "$(jq '[.[] | select(.open)] | length' <<<"$prs")" != 0 ]; then
             echo "A stackexpiry pull request is open in winget-pkgs; waiting until it is merged or closed (D26)." >> "$GITHUB_STEP_SUMMARY"
             exit 0
@@ -36,7 +40,7 @@ jobs:
           tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
           version=${tag#v}
           case $version in 0.*) echo "No winget pull requests before v1.0.0 (D26)." >> "$GITHUB_STEP_SUMMARY"; exit 0 ;; esac
-          if [ "$(jq --arg v "$version" '[.[] | select(.title | test("\\b" + ($v | gsub("\\."; "\\.")) + "$"))] | length' <<<"$prs")" != 0 ]; then
+          if [ "$(jq --arg b "stackexpiry-$version" '[.[] | select(.branch == $b)] | length' <<<"$prs")" != 0 ]; then
             echo "$version had a winget pull request already; nothing to do." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
