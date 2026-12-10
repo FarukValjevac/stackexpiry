@@ -187,13 +187,12 @@ Publishing creates the tag, and only the maintainer does it. A tag pushed by han
 workflow, which builds the
 binaries with GoReleaser (`.goreleaser.yaml`), attaches them to the GitHub release, updates the Homebrew cask in
 [homebrew-tap](https://github.com/FarukValjevac/homebrew-tap) and pushes the winget manifests to [the winget-pkgs
-fork](https://github.com/FarukValjevac/winget-pkgs). From v1.0.0 on, the `winget-queue` workflow proposes the newest version to
-`microsoft/winget-pkgs` (D31): every day, once no stackexpiry pull request is open there, it opens one from the fork
-branch, with winget's title, description and checklist filled in (`.github/winget-pr-link.sh`). Microsoft reviews
-each one for about a week, so only one is open at a time and none for 0.x releases (D26). Opening it needs the
-`WINGET_TOKEN` secret, because the fine-grained `PACKAGES_TOKEN` cannot open pull requests there; without it, the
-workflow opens an issue in this repository with the link, and the maintainer opens the pull request by hand. The
-release run's summary also has the link. The cask and the
+fork](https://github.com/FarukValjevac/winget-pkgs). From v1.0.0 on, the `winget-queue` workflow checks
+`microsoft/winget-pkgs` every day (D31, D33): once no stackexpiry pull request is open there and the newest version
+is not in winget yet, it opens an issue in this repository with a link that opens the pull request from the fork
+branch, with winget's title, description and checklist filled in (`.github/winget-pr-link.sh`). The maintainer opens
+it by hand. Microsoft reviews each one for about a week, so only one is open at a time and none for 0.x releases
+(D26). The release run's summary also has the link. The cask and the
 manifests are pushed with the `PACKAGES_TOKEN` secret, a token limited to the tap and the winget fork. To try the
 build locally: `go run github.com/goreleaser/goreleaser/v2@v2.20.5 release --snapshot --clean` (output in `dist/`,
 which is ignored).
