@@ -147,3 +147,9 @@ does nothing; when none is open and the newest release (v1.0.0 or later) is not 
 fork branch the release workflow pushed. Opening it needs a token allowed to open pull requests in
 microsoft/winget-pkgs (the `WINGET_TOKEN` secret); without it, the workflow opens an issue here with the filled-in
 link instead. Only the newest version is ever proposed.
+
+**D32, 10 Dec 2026: Pull requests merge by themselves when the required checks pass.** Decided by Faruk, for both
+repositories: "the usual PR merge process should be automated." Auto-merge is on and always squashes. Dependabot pull
+requests and the scheduled data refreshes get auto-merge from a workflow; maintainer pull requests get it when they
+are opened, and pull requests from external contributors after the maintainer's review. The release pull request is
+the exception: merging it stays Faruk's go (D30).

@@ -169,6 +169,9 @@ withdrawn entry needs an issue too, but no version bump. Adding an entry, fixing
   approval needs a new approval.
 - Pull requests are squash merged: your commits become one commit on `main`, titled with the pull request's
   title, so give the pull request a prefixed title.
+- Pull requests merge by themselves once the required checks pass (D32): the maintainer turns on auto-merge after
+  reviewing yours. Dependabot and the scheduled data refreshes turn it on themselves. The release pull request is
+  merged by hand.
 
 ## Releases
 

@@ -56,3 +56,4 @@ jobs:
             --body "The crypto deadlines changed in pq-readiness $TAG (https://github.com/FarukValjevac/pq-readiness/releases/tag/$TAG). Imported with \`go generate ./internal/deadlines\`; the tests passed in the workflow run, and CI runs on this pull request."
           # A pull request opened with the built-in token starts no workflows, but a workflow_dispatch does.
           gh workflow run ci.yml --ref "$branch"
+          gh pr merge --auto --squash "$branch" # merges once the required checks pass (D32)
