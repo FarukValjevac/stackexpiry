@@ -1,0 +1,10 @@
+[
+  {
+    "product": "ruby",
+    "value": "~> 3.2",
+    "version": "3.2",
+    "confidence": "range",
+    "file": "Gemfile",
+    "line": 1
+  }
+]
