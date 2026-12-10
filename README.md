@@ -188,11 +188,62 @@ prints the table, writes a SARIF report and fails the step when something has en
 | `upload-sarif` | `false` | Upload the report to GitHub code scanning |
 
 The inputs have the same names as in
-[pq-readiness's Action](https://github.com/marketplace/actions/pq-readiness). In other CI systems, run
-`stackexpiry scan --fail` after installing it; `--format sarif` writes the report.
+[pq-readiness's Action](https://github.com/marketplace/actions/pq-readiness).
 
 Exit codes: `0` done, `1` something has ended or ends within the window (only with `--fail`) or a system could not
 be read, `2` wrong usage.
+
+### Other CI systems
+
+These examples use Linux x86-64 runners. They verify the release archive before running the scan.
+Update the pinned version when you want to use a newer release.
+
+**GitLab CI** (`.gitlab-ci.yml`):
+
+```yaml
+stackexpiry:
+  image: debian:bookworm-slim
+  before_script:
+    - apt-get update && apt-get install -y --no-install-recommends ca-certificates curl
+  script:
+    - |
+      set -eu
+      version=1.0.0
+      archive="stackexpiry_${version}_linux_amd64.tar.gz"
+      release="https://github.com/FarukValjevac/stackexpiry/releases/download/v${version}"
+      work=$(mktemp -d)
+      trap 'rm -rf -- "$work"' EXIT
+      cd "$work"
+      curl -fsSLO "$release/$archive"
+      curl -fsSLO "$release/checksums.txt"
+      awk -v file="$archive" '$2 == file' checksums.txt | sha256sum --strict --check
+      tar -xzf "$archive" stackexpiry
+      ./stackexpiry scan --fail "$CI_PROJECT_DIR"
+```
+
+**Azure Pipelines** (`azure-pipelines.yml`):
+
+```yaml
+pool:
+  vmImage: ubuntu-latest
+steps:
+  - bash: |
+      set -eu
+      version=1.0.0
+      archive="stackexpiry_${version}_linux_amd64.tar.gz"
+      release="https://github.com/FarukValjevac/stackexpiry/releases/download/v${version}"
+      work=$(mktemp -d)
+      trap 'rm -rf -- "$work"' EXIT
+      cd "$work"
+      curl -fsSLO "$release/$archive"
+      curl -fsSLO "$release/checksums.txt"
+      awk -v file="$archive" '$2 == file' checksums.txt | sha256sum --strict --check
+      tar -xzf "$archive" stackexpiry
+      ./stackexpiry scan --fail "$BUILD_SOURCESDIRECTORY"
+    displayName: Check runtime support deadlines
+```
+
+Add `--format sarif` to write a SARIF report.
 
 Supported files:
 
