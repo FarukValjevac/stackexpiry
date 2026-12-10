@@ -172,8 +172,16 @@ withdrawn entry needs an issue too, but no version bump. Adding an entry, fixing
 
 ## Releases
 
-A release is a tag: `git tag -a v0.3.0 -m v0.3.0 && git push origin v0.3.0`. Below v1.0.0 the maintainer's coding
-agent may tag releases; v1.0.0 and later the maintainer tags them (D24). The release workflow then builds the
+A release starts from the release pull request (D30). The `release-please` workflow keeps one pull request titled
+`chore: release x.y.z` up to date with every merged `feat:` and `fix:` pull request: the next version, `CHANGELOG.md`
+and the versions in the README's examples. It also starts CI on that pull request. To release, the maintainer:
+
+1. merges the release pull request; release-please creates a draft GitHub release with the notes;
+2. opens the draft under Releases, ticks "Publish this Action to the GitHub Marketplace" and publishes it.
+
+Publishing creates the tag, and only the maintainer does it. A tag pushed by hand
+(`git tag -a v1.2.0 -m v1.2.0 && git push origin v1.2.0`) still works as a fallback. The tag starts the release
+workflow, which builds the
 binaries with GoReleaser (`.goreleaser.yaml`), attaches them to the GitHub release, updates the Homebrew cask in
 [homebrew-tap](https://github.com/FarukValjevac/homebrew-tap) and pushes the winget manifests to [the winget-pkgs
 fork](https://github.com/FarukValjevac/winget-pkgs). From v1.0.0 on, the maintainer then opens the pull request to

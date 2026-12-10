@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch: # the release-please workflow starts it on the release pull request
 
 permissions:
   contents: read
