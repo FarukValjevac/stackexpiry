@@ -227,7 +227,8 @@ then to the built-in data by itself.
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md): setup takes one tool (Go), and there is no database, server or API key.
-New here? Pick an issue labelled [good first issue](https://github.com/FarukValjevac/stackexpiry/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22).
+Pick an issue labelled [contributions welcome](https://github.com/FarukValjevac/stackexpiry/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22contributions%20welcome%22),
+or [good first issue](https://github.com/FarukValjevac/stackexpiry/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22) for a first change.
 Found a bug or a wrong date? [Open an issue](https://github.com/FarukValjevac/stackexpiry/issues/new/choose) and
 pick a form. Security problems are reported privately, as [SECURITY.md](SECURITY.md) describes. CI runs every check on your pull request, and Dependabot keeps the Go modules and GitHub Actions
 current with one grouped pull request a month. Working with a coding agent? Give it the
