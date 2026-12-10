@@ -157,3 +157,9 @@ the exception: merging it stays Faruk's go (D30).
 **D33, 10 Dec 2026: winget pull requests stay manual.** Decided by Faruk; amends D31. The `winget-queue` workflow
 opens no pull request in microsoft/winget-pkgs and needs no token for it. When the next version is due, it opens an
 issue here with the link that opens the pull request, filled in, and Faruk opens it by hand.
+
+**D34, 10 Dec 2026: release-please creates the tag with the draft release.** Decided by Faruk, for both
+repositories; replaces the tag step of D30. A draft release has no tag until it is published, so release-please did
+not find the previous release and listed the whole history as new (release pull requests #272 and #273). Merging the
+release pull request now creates the tag and the draft release; Faruk publishes the draft, which starts the release
+workflow and lists the Action on the Marketplace. The tag is never pushed by an agent.
