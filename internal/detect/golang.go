@@ -12,28 +12,36 @@ type goMod struct{}
 
 func (goMod) Match(name string) bool { return name == "go.mod" }
 
+// goFindings reports the go and toolchain lines of a go.mod or go.work file.
+// modfile.File and modfile.WorkFile carry the same *modfile.Go and
+// *modfile.Toolchain, so one helper serves both readers.
+func goFindings(goLine *modfile.Go, toolchain *modfile.Toolchain, file string) []Finding {
+	var found []Finding
+	if goLine != nil {
+		found = append(found, Finding{
+			Product: "go", Value: "go " + goLine.Version, Version: goLine.Version, Confidence: Range,
+			File: file, Line: goLine.Syntax.Start.Line,
+		})
+	}
+	if toolchain != nil {
+		found = append(found, Finding{
+			Product: "go", Value: "toolchain " + toolchain.Name, Version: strings.TrimPrefix(toolchain.Name, "go"),
+			Confidence: Exact, File: file, Line: toolchain.Syntax.Start.Line,
+		})
+	}
+	return found
+}
+
 func (goMod) Detect(file string, data []byte) ([]Finding, error) {
 	f, err := modfile.Parse(file, data, nil)
 	if err != nil {
 		return nil, err
 	}
-	var found []Finding
-	if f.Go != nil {
-		found = append(found, Finding{
-			Product: "go", Value: "go " + f.Go.Version, Version: f.Go.Version, Confidence: Range,
-			File: file, Line: f.Go.Syntax.Start.Line,
-		})
-	}
-	if f.Toolchain != nil {
-		found = append(found, Finding{
-			Product: "go", Value: "toolchain " + f.Toolchain.Name, Version: strings.TrimPrefix(f.Toolchain.Name, "go"),
-			Confidence: Exact, File: file, Line: f.Toolchain.Syntax.Start.Line,
-		})
-	}
-	return found, nil
+	return goFindings(f.Go, f.Toolchain, file), nil
 }
 
-// goWork reads the go line of go.work, the oldest Go release the workspace accepts.
+// goWork reads the go and toolchain lines of go.work. The toolchain line pins the Go release that builds the
+// workspace; the go line is the oldest release the workspace accepts.
 type goWork struct{}
 
 func (goWork) Match(name string) bool { return name == "go.work" }
@@ -43,13 +51,7 @@ func (goWork) Detect(file string, data []byte) ([]Finding, error) {
 	if err != nil {
 		return nil, err
 	}
-	if f.Go == nil {
-		return nil, nil
-	}
-	return []Finding{{
-		Product: "go", Value: "go " + f.Go.Version, Version: f.Go.Version, Confidence: Range,
-		File: file, Line: f.Go.Syntax.Start.Line,
-	}}, nil
+	return goFindings(f.Go, f.Toolchain, file), nil
 }
 
 // goVersionFile reads .go-version, the Go version file used by goenv.
