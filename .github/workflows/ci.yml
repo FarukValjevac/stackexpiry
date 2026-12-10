@@ -40,7 +40,8 @@ jobs:
   action:
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        # macos-latest is off for now (D29): its jobs were often cancelled after waiting for a GitHub runner.
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7

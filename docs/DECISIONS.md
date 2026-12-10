@@ -129,3 +129,9 @@ D25).
 repositories. Every issue open to outside contributors carries `contributions welcome`, so people who have already
 contributed find work too, not only first-timers. Small, easy issues also keep `good first issue`. The label replaces
 GitHub's `help wanted`. This extends D17.
+
+**D29, 10 Dec 2026: The macOS Action job is off for now.** Decided by Faruk. The `action (macos-latest)` job in CI was
+often cancelled after waiting about 15 minutes with no GitHub runner assigned, which marked whole runs as failed,
+although every run that got a runner passed. It is not a required check. CI now runs the Action on Ubuntu and
+Windows only. Switch macOS back on in `.github/workflows/ci.yml` when GitHub's macOS runners start reliably again;
+the release builds for macOS are not affected.
