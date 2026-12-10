@@ -65,6 +65,7 @@ stackexpiry scan --fail              # exit code 1 if something has ended or end
 stackexpiry scan --format json       # every result as JSON, for other tools
 stackexpiry scan --format sarif      # alerts for GitHub code scanning
 stackexpiry scan --format markdown   # the table as Markdown, for issues and pull requests
+stackexpiry scan --no-color          # plain text in a terminal too (or set NO_COLOR)
 stackexpiry lookup nodejs            # every release cycle of a product, with its end of life
 stackexpiry lookup python 3.11       # one release cycle
 stackexpiry deadlines crypto         # crypto deadlines, such as Chrome's P-256 distrust, with the fix
