@@ -124,3 +124,8 @@ settings and the `main` ruleset allow only squash merges, and the squash commit 
 `main` gets one commit per change, `<prefix>: <subject> (#<n>)`, even when a contributor pushes several commits.
 This replaces the merge commit of D12; one commit per pull request still holds. Same rule in pq-readiness (its
 D25).
+
+**D28, 10 Dec 2026: Contributor issues are labelled `contributions welcome`.** Decided by Faruk, for both
+repositories. Every issue open to outside contributors carries `contributions welcome`, so people who have already
+contributed find work too, not only first-timers. Small, easy issues also keep `good first issue`. The label replaces
+GitHub's `help wanted`. This extends D17.
