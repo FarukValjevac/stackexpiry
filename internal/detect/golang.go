@@ -64,5 +64,5 @@ func (goVersionFile) Detect(file string, data []byte) ([]Finding, error) {
 	if value == "" {
 		return nil, nil
 	}
-	return []Finding{pinnedFinding("go", value, Pinned(value), file, line)}, nil
+	return []Finding{pinnedFinding("go", value, Pinned(strings.TrimPrefix(value, "go")), file, line)}, nil
 }
