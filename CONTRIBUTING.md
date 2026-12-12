@@ -165,8 +165,8 @@ withdrawn entry needs an issue too, but no version bump. Adding an entry, fixing
 - Use prefixed commit messages: `feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `ci:`, `chore:`.
 - Keep the code minimal. If the same result works with less code, prefer less code.
 - Run `go test ./...` and the linter before you push. CI runs the same commands.
-- Every pull request needs green CI and the maintainer's approval before it can be merged. A push after the
-  approval needs a new approval.
+- Every pull request needs green `test` and `lint` checks before it can be merged (D36). No approval review is
+  required; the maintainer still reads every pull request from outside before turning on auto-merge.
 - Pull requests are squash merged: your commits become one commit on `main`, titled with the pull request's
   title, so give the pull request a prefixed title.
 - Pull requests merge by themselves once the required checks pass (D32): the maintainer turns on auto-merge after
