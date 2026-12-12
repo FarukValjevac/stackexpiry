@@ -13,6 +13,8 @@ func (nodeVersionFile) Match(name string) bool { return name == ".nvmrc" || name
 
 func (nodeVersionFile) Detect(file string, data []byte) ([]Finding, error) {
 	value, line := firstLine(data)
+	value, _, _ = strings.Cut(value, "#")
+	value = strings.TrimSpace(value)
 	if value == "" {
 		return nil, nil
 	}
