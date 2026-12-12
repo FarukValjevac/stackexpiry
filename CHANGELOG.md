@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/FarukValjevac/stackexpiry/compare/v1.2.0...v1.3.0) (2026-12-12)
+
+
+### Features
+
+* record the sha256 of the imported crypto deadlines ([#294](https://github.com/FarukValjevac/stackexpiry/issues/294)) ([b67525a](https://github.com/FarukValjevac/stackexpiry/commit/b67525ae12c9aef6259c4e03b58cd61145685857))
+
 ## [1.2.0](https://github.com/FarukValjevac/stackexpiry/compare/v1.1.1...v1.2.0) (2026-12-12)
 
 
