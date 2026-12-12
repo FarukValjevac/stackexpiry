@@ -163,3 +163,10 @@ repositories; replaces the tag step of D30. A draft release has no tag until it 
 not find the previous release and listed the whole history as new (release pull requests #272 and #273). Merging the
 release pull request now creates the tag and the draft release; Faruk publishes the draft, which starts the release
 workflow and lists the Action on the Marketplace. The tag is never pushed by an agent.
+
+**D35, 12 Dec 2026: A new batch of first issues, and approval only for people new to GitHub.** Decided by Faruk,
+for both repositories. Contributors went quiet when the small issues ran out: the last easy ones were taken on 9 and
+10 Dec, and the open ones are larger. Small detection and docs issues are opened again with the labels "good first
+issue" and "contributions welcome" (US-32, #277); they never touch an interface. Workflow runs from fork pull
+requests wait for the maintainer's approval only when the author is new to GitHub, not for every first-time
+contributor here.
