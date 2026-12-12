@@ -69,7 +69,8 @@ Go downloads the toolchain pinned in `go.mod`; the linter and govulncheck are pi
   keeps a `chore: release x.y.z` pull request up to date; Faruk merges it, release-please creates the tag with a
   draft release, and Faruk publishes the draft, which starts the release workflow. Never merge the release pull
   request. Afterwards, check the release, the Homebrew cask and the winget branch.
-- `main` is protected: changes go through a pull request with green `test` and `lint` checks and an approval.
+- `main` is protected: changes go through a pull request with green `test` and `lint` checks; no approval
+  review is required (D36). Merge by turning on auto-merge (`gh pr merge --auto --squash`), not with the admin bypass.
 - Pull requests are squash merged only (D27): the pull request title becomes the commit title on `main`.
 
 ## Definition of done

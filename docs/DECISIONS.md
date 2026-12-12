@@ -130,7 +130,7 @@ repositories. Every issue open to outside contributors carries `contributions we
 contributed find work too, not only first-timers. Small, easy issues also keep `good first issue`. The label replaces
 GitHub's `help wanted`. This extends D17.
 
-**D29, 10 Dec 2026: The macOS Action job is off for now.** Decided by Faruk. The `action (macos-latest)` job in CI was
+**D29, 10 Dec 2026: The macOS Action job is off for now.** Extended by D37. Decided by Faruk. The `action (macos-latest)` job in CI was
 often cancelled after waiting about 15 minutes with no GitHub runner assigned, which marked whole runs as failed,
 although every run that got a runner passed. It is not a required check. CI now runs the Action on Ubuntu and
 Windows only. Switch macOS back on in `.github/workflows/ci.yml` when GitHub's macOS runners start reliably again;
@@ -173,3 +173,16 @@ maintainer was online. The required checks need no secrets, so the risk of runni
 "Approval for running fork pull request workflows from contributors" is "Require approval for first-time
 contributors who are new to GitHub": only accounts that are new to GitHub still wait. The maintainer still reviews
 every external pull request before it merges (D32).
+
+**D36, 12 Dec 2026: Pull requests need no approving review.** Decided by Faruk, for both repositories: "Only manual
+approval if not automated process but external contributor." The `main` ruleset still requires a pull request, the
+required checks and squash merging, but no approving review, no Code Owners review and no new approval after a push.
+Pull requests from the maintainer, Dependabot and release-please merge as soon as the required checks pass, with
+nothing to bypass; the release pull request still waits for Faruk's merge, which is the go for a release. The
+maintainer reviews every external contributor's pull request before turning on its auto-merge.
+
+**D37, 12 Dec 2026: No check waits for macOS runners.** Decided by Faruk, for both repositories. GitHub's macOS
+runners were often not assigned, so jobs waited about 15 minutes and were cancelled, which marked whole runs as
+failed although every run that got a runner passed. No required check runs on macOS, and a macOS job in a release
+may fail or time out without stopping the release. Make macOS blocking again when GitHub's macOS runners start
+reliably again.
