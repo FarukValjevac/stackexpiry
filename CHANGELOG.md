@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.2.0](https://github.com/FarukValjevac/stackexpiry/compare/v1.1.1...v1.2.0) (2026-12-12)
+
+
+### Features
+
+* read .ruby-version with a patch level ([#290](https://github.com/FarukValjevac/stackexpiry/issues/290)) ([753e9ba](https://github.com/FarukValjevac/stackexpiry/commit/753e9babe7b11bb47c5b08f1b34a46736518f3bb))
+
+
+### Bug Fixes
+
+* build with Go 1.27.5 for the standard library fixes ([#286](https://github.com/FarukValjevac/stackexpiry/issues/286)) ([95f6d60](https://github.com/FarukValjevac/stackexpiry/commit/95f6d60cdcbf78b5840f17e3adf3fcef4b12536a)), closes [#285](https://github.com/FarukValjevac/stackexpiry/issues/285)
+* tag the release when release-please drafts it ([#276](https://github.com/FarukValjevac/stackexpiry/issues/276)) ([e635410](https://github.com/FarukValjevac/stackexpiry/commit/e635410be0bcfb1be8063f619c7bc5ad53dc407c)), closes [#275](https://github.com/FarukValjevac/stackexpiry/issues/275)
+
 ## [1.1.1](https://github.com/FarukValjevac/stackexpiry/compare/v1.1.0...v1.1.1) (2026-12-10)
 
 
