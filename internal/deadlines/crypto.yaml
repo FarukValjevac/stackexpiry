@@ -1,6 +1,7 @@
 # Crypto deadlines imported from pq-readiness (https://github.com/FarukValjevac/pq-readiness), which maintains them.
 # Do not edit: go generate ./internal/deadlines writes this file from the latest pq-readiness release.
 # source: v1.3.0
+# sha256: 25479ebd46d0ae378bb7a517ee34a17428aa1c07fcca1880e882497488f524af
 # Published dates after which cryptography that is acceptable today stops being acceptable.
 # Add a deadline here when a browser, standards body or regulator announces one; no code change is needed.
 # stackexpiry imports this file from pq-readiness releases: keep ids stable and see CONTRIBUTING.md before changing

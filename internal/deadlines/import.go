@@ -1,7 +1,10 @@
 package deadlines
 
 import (
+	"bytes"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -17,7 +20,9 @@ var (
 )
 
 // Import fetches deadlines.yaml from the newest pq-readiness release whose file this stackexpiry can read, and
-// returns the file and the release tag. Releases before the shared format, drafts and pre-releases are skipped.
+// returns the file and the first release with that content: it walks back through older releases while their file
+// is the same, so a release that changed nothing does not change the tag. Releases before the shared format, drafts
+// and pre-releases are skipped.
 func Import(ctx context.Context, client *http.Client) (data []byte, tag string, err error) {
 	body, err := get(ctx, client, ReleasesURL)
 	if err != nil {
@@ -36,16 +41,27 @@ func Import(ctx context.Context, client *http.Client) (data []byte, tag string, 
 		if r.Draft || r.Prerelease {
 			continue
 		}
-		data, err := get(ctx, client, fmt.Sprintf(FileURL, url.PathEscape(r.Tag)))
-		if err == nil {
-			_, err = Parse(data)
+		file, err := get(ctx, client, fmt.Sprintf(FileURL, url.PathEscape(r.Tag)))
+		if data != nil { // found: walk back while the content stays the same
+			if err != nil || !bytes.Equal(file, data) {
+				break
+			}
+			tag = r.Tag
+			continue
 		}
 		if err == nil {
-			return data, r.Tag, nil
+			_, err = Parse(file)
+		}
+		if err == nil {
+			data, tag = file, r.Tag
+			continue
 		}
 		skipped = append(skipped, fmt.Errorf("%s: %w", r.Tag, err))
 	}
-	return nil, "", fmt.Errorf("no pq-readiness release has a deadlines.yaml this stackexpiry can read: %w", errors.Join(skipped...))
+	if data == nil {
+		return nil, "", fmt.Errorf("no pq-readiness release has a deadlines.yaml this stackexpiry can read: %w", errors.Join(skipped...))
+	}
+	return data, tag, nil
 }
 
 func get(ctx context.Context, client *http.Client, u string) ([]byte, error) {
@@ -64,11 +80,14 @@ func get(ctx context.Context, client *http.Client, u string) ([]byte, error) {
 	return io.ReadAll(io.LimitReader(resp.Body, 1<<20))
 }
 
-// File is crypto.yaml as Import's result is stored: a header naming the release, then the file as pq-readiness
-// wrote it.
+// File is crypto.yaml as Import's result is stored: a header that ends with the release ("# source:") and the
+// SHA-256 of pq-readiness's file ("# sha256:"), then that file unchanged. Other copies of the file use the same two
+// lines (D38), so everything after "# sha256:" is exactly the hashed content.
 func File(data []byte, tag string) []byte {
+	sum := sha256.Sum256(data)
 	header := "# Crypto deadlines imported from pq-readiness (https://github.com/FarukValjevac/pq-readiness), which maintains them.\n" +
 		"# Do not edit: go generate ./internal/deadlines writes this file from the latest pq-readiness release.\n" +
-		"# source: " + tag + "\n"
+		"# source: " + tag + "\n" +
+		"# sha256: " + hex.EncodeToString(sum[:]) + "\n"
 	return append([]byte(header), data...)
 }

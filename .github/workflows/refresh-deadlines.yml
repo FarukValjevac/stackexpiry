@@ -2,7 +2,8 @@ name: refresh-deadlines
 
 # Every day, import the crypto deadlines from the newest pq-readiness release (go generate ./internal/deadlines reads
 # src/pq_readiness/deadlines.yaml at its newest published vX.Y.Z tag) and propose them as a pull request when a
-# deadline changed. A new release that changes nothing but the "# source:" line opens no pull request.
+# deadline changed. A new release that leaves the file unchanged opens no pull request: "# source:" names the first
+# release with this content and "# sha256:" its hash (D38), so neither changes.
 on:
   schedule:
     - cron: "23 7 * * *" # every day
