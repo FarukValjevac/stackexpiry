@@ -8,6 +8,8 @@ import (
 // rubyVersionFile reads .ruby-version (rbenv, rvm, chruby): 3.3.0, or ruby-3.3.0 with the interpreter's name.
 type rubyVersionFile struct{}
 
+var rubyPatch = regexp.MustCompile(`-p\d+$`)
+
 func (rubyVersionFile) Match(name string) bool { return name == ".ruby-version" }
 
 func (rubyVersionFile) Detect(file string, data []byte) ([]Finding, error) {
@@ -15,7 +17,8 @@ func (rubyVersionFile) Detect(file string, data []byte) ([]Finding, error) {
 	if value == "" {
 		return nil, nil
 	}
-	return []Finding{pinnedFinding("ruby", value, Pinned(strings.TrimPrefix(value, "ruby-")), file, line)}, nil
+	version := Pinned(rubyPatch.ReplaceAllString(strings.TrimPrefix(value, "ruby-"), ""))
+	return []Finding{pinnedFinding("ruby", value, version, file, line)}, nil
 }
 
 // gemfile reads a literal Ruby version or constraint from a Bundler Gemfile without evaluating Ruby.
