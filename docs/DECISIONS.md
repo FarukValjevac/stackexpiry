@@ -163,3 +163,13 @@ repositories; replaces the tag step of D30. A draft release has no tag until it 
 not find the previous release and listed the whole history as new (release pull requests #272 and #273). Merging the
 release pull request now creates the tag and the draft release; Faruk publishes the draft, which starts the release
 workflow and lists the Action on the Marketplace. The tag is never pushed by an agent.
+
+**D35, 12 Dec 2026: A new batch of first issues, and CI on a first pull request runs without approval.** Decided by
+Faruk, for both repositories. Contributors went quiet when the small issues ran out: the last easy ones were taken on
+9 and 10 Dec, and the open ones are larger. Small detection and docs issues are opened again with the labels "good
+first issue" and "contributions welcome" (US-32, #277); they never touch an interface. A contributor's first pull
+request used to wait for the maintainer to approve its workflow runs, so a newcomer saw nothing happen until the
+maintainer was online. The required checks need no secrets, so the risk of running them is low. The setting
+"Approval for running fork pull request workflows from contributors" is "Require approval for first-time
+contributors who are new to GitHub": only accounts that are new to GitHub still wait. The maintainer still reviews
+every external pull request before it merges (D32).
