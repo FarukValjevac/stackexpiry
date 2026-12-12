@@ -246,6 +246,64 @@ steps:
     displayName: Check runtime support deadlines
 ```
 
+**CircleCI** (`.circleci/config.yml`):
+
+```yaml
+version: 2.1
+jobs:
+  stackexpiry:
+    docker:
+      - image: debian:bookworm-slim
+    steps:
+      - checkout
+      - run:
+          name: Check runtime support deadlines
+          command: |
+            set -eu
+            apt-get update && apt-get install -y --no-install-recommends ca-certificates curl
+            version=1.1.1
+            archive="stackexpiry_${version}_linux_amd64.tar.gz"
+            release="https://github.com/FarukValjevac/stackexpiry/releases/download/v${version}"
+            work=$(mktemp -d)
+            trap 'rm -rf -- "$work"' EXIT
+            cd "$work"
+            curl -fsSLO "$release/$archive"
+            curl -fsSLO "$release/checksums.txt"
+            awk -v file="$archive" '$2 == file' checksums.txt | sha256sum --strict --check
+            tar -xzf "$archive" stackexpiry
+            ./stackexpiry scan --fail "$CIRCLE_WORKING_DIRECTORY"
+workflows:
+  stackexpiry:
+    jobs:
+      - stackexpiry
+```
+
+**Bitbucket Pipelines** (`bitbucket-pipelines.yml`):
+
+```yaml
+image: debian:bookworm-slim
+
+pipelines:
+  default:
+    - step:
+        name: Check runtime support deadlines
+        script:
+          - apt-get update && apt-get install -y --no-install-recommends ca-certificates curl
+          - |
+            set -eu
+            version=1.1.1
+            archive="stackexpiry_${version}_linux_amd64.tar.gz"
+            release="https://github.com/FarukValjevac/stackexpiry/releases/download/v${version}"
+            work=$(mktemp -d)
+            trap 'rm -rf -- "$work"' EXIT
+            cd "$work"
+            curl -fsSLO "$release/$archive"
+            curl -fsSLO "$release/checksums.txt"
+            awk -v file="$archive" '$2 == file' checksums.txt | sha256sum --strict --check
+            tar -xzf "$archive" stackexpiry
+            ./stackexpiry scan --fail "$BITBUCKET_CLONE_DIR"
+```
+
 <!-- x-release-please-end -->
 
 Add `--format sarif` to write a SARIF report.
