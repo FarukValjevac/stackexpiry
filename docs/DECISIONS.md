@@ -186,3 +186,10 @@ runners were often not assigned, so jobs waited about 15 minutes and were cancel
 failed although every run that got a runner passed. No required check runs on macOS, and a macOS job in a release
 may fail or time out without stopping the release. Make macOS blocking again when GitHub's macOS runners start
 reliably again.
+
+**D38, 12 Dec 2026: Copies of the crypto deadlines record their source and hash.** Decided by Faruk. pq-readiness
+keeps `deadlines.yaml`; other tools keep copies, which can drift apart. Every copy starts with its own comment lines,
+the last two being `# source: <tag>`, the first pq-readiness release with this content, and `# sha256: <hex>`, the
+SHA-256 of pq-readiness's file at that tag; the file follows unchanged. Two copies with the same `sha256` hold the
+same list. A daily job in each consumer imports the newest release and opens a pull request only when the content
+changed. No check fails a pull request on it.

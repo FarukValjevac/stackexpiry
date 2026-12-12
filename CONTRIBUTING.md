@@ -112,9 +112,10 @@ pq-readiness's [`src/pq_readiness/deadlines.yaml`](https://github.com/FarukValje
 with no code change needed to add one. Add or fix one there, in the GitHub web editor if you like; its CI checks it
 against `src/pq_readiness/deadlines.schema.json` and tells you which field is wrong.
 
-stackexpiry imports this file from the latest pq-readiness release once a month into
+stackexpiry imports this file from the latest pq-readiness release every day into
 `internal/deadlines/crypto.yaml`, a generated copy that is never edited by hand, so an entry added in pq-readiness
-reaches both tools.
+reaches both tools. Its header ends with `# source:`, the first pq-readiness release with this content, and
+`# sha256:`, the SHA-256 of pq-readiness's file, which follows unchanged (D38).
 
 The shape of an entry:
 
@@ -205,8 +206,8 @@ maintainer ticks the box when publishing each release.
 The endoflife.date data built into stackexpiry is refreshed by the `refresh-data` workflow on the 1st of every month,
 or on demand from the Actions tab. After the tests pass, it pushes the new data to a branch, opens a pull request
 and starts CI on it. The crypto deadlines come from pq-readiness: the `refresh-deadlines` workflow checks its newest
-release every day and opens a pull request, with CI, only when a deadline changed. A new release that changes nothing
-but the `# source:` line opens none.
+release every day and opens a pull request, with CI, only when a deadline changed. A new release that leaves the file
+unchanged opens none.
 
 ## Good first pull requests
 
