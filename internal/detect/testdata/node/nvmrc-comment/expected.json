@@ -1,0 +1,10 @@
+[
+  {
+    "product": "nodejs",
+    "value": "v20.11.0",
+    "version": "20.11.0",
+    "confidence": "exact",
+    "file": ".nvmrc",
+    "line": 1
+  }
+]
