@@ -261,6 +261,7 @@ jobs:
           command: |
             set -eu
             apt-get update && apt-get install -y --no-install-recommends ca-certificates curl
+            project=$PWD
             version=1.1.1
             archive="stackexpiry_${version}_linux_amd64.tar.gz"
             release="https://github.com/FarukValjevac/stackexpiry/releases/download/v${version}"
@@ -271,7 +272,7 @@ jobs:
             curl -fsSLO "$release/checksums.txt"
             awk -v file="$archive" '$2 == file' checksums.txt | sha256sum --strict --check
             tar -xzf "$archive" stackexpiry
-            ./stackexpiry scan --fail "$CIRCLE_WORKING_DIRECTORY"
+            ./stackexpiry scan --fail "$project"
 workflows:
   stackexpiry:
     jobs:
