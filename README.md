@@ -173,7 +173,7 @@ prints the table, writes a SARIF report and fails the step when something has en
 <!-- x-release-please-start-version -->
 ```yaml
 - uses: actions/checkout@v7
-- uses: FarukValjevac/stackexpiry@v1.3.0
+- uses: FarukValjevac/stackexpiry@v1.3.1
   with:
     lookahead: 90d
     upload-sarif: "true"   # code scanning alerts: an error per version that has ended, a warning per one that is due
@@ -211,7 +211,7 @@ stackexpiry:
   script:
     - |
       set -eu
-      version=1.3.0
+      version=1.3.1
       archive="stackexpiry_${version}_linux_amd64.tar.gz"
       release="https://github.com/FarukValjevac/stackexpiry/releases/download/v${version}"
       work=$(mktemp -d)
@@ -232,7 +232,7 @@ pool:
 steps:
   - bash: |
       set -eu
-      version=1.3.0
+      version=1.3.1
       archive="stackexpiry_${version}_linux_amd64.tar.gz"
       release="https://github.com/FarukValjevac/stackexpiry/releases/download/v${version}"
       work=$(mktemp -d)
@@ -262,7 +262,7 @@ jobs:
             set -eu
             apt-get update && apt-get install -y --no-install-recommends ca-certificates curl
             project=$PWD
-            version=1.3.0
+            version=1.3.1
             archive="stackexpiry_${version}_linux_amd64.tar.gz"
             release="https://github.com/FarukValjevac/stackexpiry/releases/download/v${version}"
             work=$(mktemp -d)
@@ -292,7 +292,7 @@ pipelines:
           - apt-get update && apt-get install -y --no-install-recommends ca-certificates curl
           - |
             set -eu
-            version=1.3.0
+            version=1.3.1
             archive="stackexpiry_${version}_linux_amd64.tar.gz"
             release="https://github.com/FarukValjevac/stackexpiry/releases/download/v${version}"
             work=$(mktemp -d)

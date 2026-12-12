@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.1](https://github.com/FarukValjevac/stackexpiry/compare/v1.3.0...v1.3.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **detect:** accept go-prefixed .go-version values ([#296](https://github.com/FarukValjevac/stackexpiry/issues/296)) ([afb9e51](https://github.com/FarukValjevac/stackexpiry/commit/afb9e512098130651d0decd8da76f5628d41d0f8))
+* **detect:** handle trailing comments in Node version files ([#298](https://github.com/FarukValjevac/stackexpiry/issues/298)) ([7a23d93](https://github.com/FarukValjevac/stackexpiry/commit/7a23d93094409552003545261f6341e4d0cfc87e))
+
 ## [1.3.0](https://github.com/FarukValjevac/stackexpiry/compare/v1.2.0...v1.3.0) (2026-12-12)
 
 
