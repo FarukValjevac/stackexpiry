@@ -1,0 +1,10 @@
+[
+  {
+    "product": "go",
+    "value": "go1.22.1",
+    "version": "1.22.1",
+    "confidence": "exact",
+    "file": ".go-version",
+    "line": 1
+  }
+]
