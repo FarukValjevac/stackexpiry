@@ -18,7 +18,8 @@ func (pythonVersionFile) Detect(file string, data []byte) ([]Finding, error) {
 		if value == "" || strings.HasPrefix(value, "#") {
 			continue
 		}
-		found = append(found, pinnedFinding("python", value, Pinned(value), file, i+1))
+		version, _, _ := strings.Cut(value, "/envs/")
+		found = append(found, pinnedFinding("python", value, Pinned(version), file, i+1))
 	}
 	return found, nil
 }
