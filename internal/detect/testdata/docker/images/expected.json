@@ -60,6 +60,22 @@
     "line": 14
   },
   {
+    "product": "nodejs",
+    "value": "node:22",
+    "version": "22",
+    "confidence": "exact",
+    "file": "Dockerfile",
+    "line": 17
+  },
+  {
+    "product": "python",
+    "value": "python:3.12",
+    "version": "3.12",
+    "confidence": "exact",
+    "file": "Dockerfile",
+    "line": 27
+  },
+  {
     "product": "php",
     "value": "php:8.4-fpm",
     "version": "8.4",

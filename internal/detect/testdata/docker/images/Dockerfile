@@ -13,3 +13,15 @@ FROM web
 RUN printf '%s\n' 'FROM node:19'
 FROM --platform=linux/amd64 \
     docker.io/library/ruby:3.3
+
+FROM node:22
+RUN cat <<EOF > other.Dockerfile
+FROM node:12
+EOF
+RUN echo '<<NOT_A_HEREDOC'
+COPY <<'FIRST' <<-"SECOND" /work/
+FROM node:13
+FIRST
+	FROM node:14
+	SECOND
+FROM python:3.12
