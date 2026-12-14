@@ -1,0 +1,94 @@
+[
+  {
+    "product": "nodejs",
+    "value": "docker.io/library/node:18-alpine",
+    "version": "18",
+    "confidence": "exact",
+    "file": "Dockerfile",
+    "line": 2
+  },
+  {
+    "product": "python",
+    "value": "python:3.9-slim",
+    "version": "3.9",
+    "confidence": "exact",
+    "file": "Dockerfile",
+    "line": 3
+  },
+  {
+    "product": "go",
+    "value": "golang:1.24.2-bookworm@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "version": "1.24.2",
+    "confidence": "exact",
+    "file": "Dockerfile",
+    "line": 4
+  },
+  {
+    "product": "ruby",
+    "value": "ruby:latest",
+    "version": "",
+    "file": "Dockerfile",
+    "line": 5
+  },
+  {
+    "product": "php",
+    "value": "php",
+    "version": "",
+    "file": "Dockerfile",
+    "line": 6
+  },
+  {
+    "product": "python",
+    "value": "python@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "version": "",
+    "file": "Dockerfile",
+    "line": 7
+  },
+  {
+    "product": "nodejs",
+    "value": "node:${NODE_VERSION}",
+    "version": "",
+    "file": "Dockerfile",
+    "line": 8
+  },
+  {
+    "product": "ruby",
+    "value": "docker.io/library/ruby:3.3",
+    "version": "3.3",
+    "confidence": "exact",
+    "file": "Dockerfile",
+    "line": 14
+  },
+  {
+    "product": "nodejs",
+    "value": "node:22",
+    "version": "22",
+    "confidence": "exact",
+    "file": "Dockerfile",
+    "line": 17
+  },
+  {
+    "product": "python",
+    "value": "python:3.12",
+    "version": "3.12",
+    "confidence": "exact",
+    "file": "Dockerfile",
+    "line": 27
+  },
+  {
+    "product": "php",
+    "value": "php:8.4-fpm",
+    "version": "8.4",
+    "confidence": "exact",
+    "file": "Dockerfile.dev",
+    "line": 1
+  },
+  {
+    "product": "go",
+    "value": "golang:1.23",
+    "version": "1.23",
+    "confidence": "exact",
+    "file": "build.Dockerfile",
+    "line": 1
+  }
+]
