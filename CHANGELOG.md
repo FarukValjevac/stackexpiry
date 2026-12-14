@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/FarukValjevac/stackexpiry/compare/v1.4.0...v1.5.0) (2026-12-14)
+
+
+### Features
+
+* detect runtime versions from GitHub Actions setup steps ([#303](https://github.com/FarukValjevac/stackexpiry/issues/303)) ([39920d6](https://github.com/FarukValjevac/stackexpiry/commit/39920d64508f6f4f8fcc0b2d60954685e6ca8d1a))
+
 ## [1.4.0](https://github.com/FarukValjevac/stackexpiry/compare/v1.3.2...v1.4.0) (2026-12-14)
 
 
