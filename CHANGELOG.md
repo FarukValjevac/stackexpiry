@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.2](https://github.com/FarukValjevac/stackexpiry/compare/v1.3.1...v1.3.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* detect Python versions in pyenv-virtualenv entries ([#299](https://github.com/FarukValjevac/stackexpiry/issues/299)) ([9765b63](https://github.com/FarukValjevac/stackexpiry/commit/9765b637496794b102b7bb68dc14f9d1c8ab0817))
+
 ## [1.3.1](https://github.com/FarukValjevac/stackexpiry/compare/v1.3.0...v1.3.1) (2026-12-12)
 
 
