@@ -8,15 +8,14 @@ import (
 	"go.yaml.in/yaml/v3"
 )
 
-// workflow reads the runs-on labels of GitHub Actions workflows in .github/workflows/. It reports only
-// GitHub-hosted images, which GitHub retires on announced dates; self-hosted labels name no image.
+// workflow reads GitHub-hosted runs-on labels and runtime setup steps in .github/workflows/.
 type workflow struct{}
 
 // hostedImage is a GitHub-hosted runner label such as ubuntu-22.04, windows-2022 or macos-15-xlarge. The -latest
 // labels are left out: they move to a newer image instead of being retired.
 var hostedImage = regexp.MustCompile(`^(ubuntu|windows|macos)-[0-9][0-9a-z.-]*$`)
 
-// matrixRef is a runs-on value that names one matrix key, such as ${{ matrix.os }}.
+// matrixRef names one matrix key, such as ${{ matrix.os }}.
 var matrixRef = regexp.MustCompile(`^\$\{\{\s*matrix\.([A-Za-z0-9_-]+)\s*\}\}$`)
 
 func (workflow) Match(name string) bool {
@@ -41,6 +40,36 @@ func (workflow) Detect(file string, data []byte) ([]Finding, error) {
 				found = append(found, pinnedFinding("github-runners", label.Value, label.Value, file, label.Line))
 			}
 		}
+		steps := child(job, "steps")
+		if steps == nil || steps.Kind != yaml.SequenceNode {
+			continue
+		}
+		for _, step := range steps.Content {
+			uses := child(step, "uses")
+			if uses == nil || uses.Kind != yaml.ScalarNode {
+				continue
+			}
+			action, _, ok := strings.Cut(uses.Value, "@")
+			if !ok {
+				continue
+			}
+			var product, input string
+			switch action {
+			case "actions/setup-node":
+				product, input = "nodejs", "node-version"
+			case "actions/setup-python":
+				product, input = "python", "python-version"
+			case "actions/setup-go":
+				product, input = "go", "go-version"
+			default:
+				continue
+			}
+			for _, version := range matrixValues(job, child(child(step, "with"), input)) {
+				if version.Tag != "!!null" && strings.TrimSpace(version.Value) != "" {
+					found = append(found, pinnedFinding(product, version.Value, Pinned(version.Value), file, version.Line))
+				}
+			}
+		}
 	}
 	return found, nil
 }
@@ -55,8 +84,13 @@ func labels(job *yaml.Node) []*yaml.Node {
 	if runsOn.Kind == yaml.MappingNode {
 		runsOn = child(runsOn, "labels")
 	}
+	return matrixValues(job, runsOn)
+}
+
+// matrixValues expands simple matrix lookups from the same job, preserving the value location.
+func matrixValues(job, value *yaml.Node) []*yaml.Node {
 	var out []*yaml.Node
-	for _, n := range scalars(runsOn) {
+	for _, n := range scalars(value) {
 		if m := matrixRef.FindStringSubmatch(n.Value); m != nil {
 			out = append(out, scalars(child(child(child(job, "strategy"), "matrix"), m[1]))...)
 			continue

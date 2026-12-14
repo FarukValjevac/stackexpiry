@@ -1,0 +1,55 @@
+[
+  {
+    "product": "nodejs",
+    "value": "18",
+    "version": "18",
+    "confidence": "exact",
+    "file": ".github/workflows/ci.yml",
+    "line": 12
+  },
+  {
+    "product": "nodejs",
+    "value": "lts/*",
+    "version": "",
+    "file": ".github/workflows/ci.yml",
+    "line": 12
+  },
+  {
+    "product": "nodejs",
+    "value": "20.x",
+    "version": "",
+    "file": ".github/workflows/ci.yml",
+    "line": 12
+  },
+  {
+    "product": "python",
+    "value": "3.11",
+    "version": "3.11",
+    "confidence": "exact",
+    "file": ".github/workflows/ci.yml",
+    "line": 8
+  },
+  {
+    "product": "python",
+    "value": "3.12",
+    "version": "3.12",
+    "confidence": "exact",
+    "file": ".github/workflows/ci.yml",
+    "line": 8
+  },
+  {
+    "product": "python",
+    "value": "3.13.x",
+    "version": "",
+    "file": ".github/workflows/ci.yml",
+    "line": 8
+  },
+  {
+    "product": "go",
+    "value": "1.22.1",
+    "version": "1.22.1",
+    "confidence": "exact",
+    "file": ".github/workflows/ci.yml",
+    "line": 18
+  }
+]
