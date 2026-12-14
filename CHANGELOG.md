@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/FarukValjevac/stackexpiry/compare/v1.3.2...v1.4.0) (2026-12-14)
+
+
+### Features
+
+* detect runtime versions in Docker base images ([#300](https://github.com/FarukValjevac/stackexpiry/issues/300)) ([c07d652](https://github.com/FarukValjevac/stackexpiry/commit/c07d65286784af8c07f9215f2a60137048894129))
+
 ## [1.3.2](https://github.com/FarukValjevac/stackexpiry/compare/v1.3.1...v1.3.2) (2026-12-14)
 
 
