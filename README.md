@@ -315,7 +315,7 @@ Supported files:
 | --- | --- |
 | Go | `go.mod` (`go` line as a minimum, `toolchain` line as exact), `go.work` (`go` line as a minimum, `toolchain` line as exact), `.go-version` of goenv (exact, with or without a leading `go`) |
 | Node.js | `.nvmrc`, `.node-version` (exact; trailing `#` comments ignored), `package.json` `engines.node` (range: `>=18`, `^20.1`, `18.x \|\| 20.x`) and `volta.node` (exact) |
-| Python | `.python-version`, `runtime.txt`, `Pipfile` `[requires]` (exact), `pyproject.toml` `requires-python` or Poetry's `python` (range: `>=3.10,<4`, `^3.9`, `~=3.11`) |
+| Python | `.python-version` (including pyenv-virtualenv entries like `3.12.1/envs/myenv`), `runtime.txt`, `Pipfile` `[requires]` (exact), `pyproject.toml` `requires-python` or Poetry's `python` (range: `>=3.10,<4`, `^3.9`, `~=3.11`) |
 | PHP | `composer.json` `require.php` (range: `>=8.1`, `^8.2`, `^8.2 \| ^7.4`) |
 | Ruby | `.ruby-version` (exact, with or without the `ruby-` prefix), literal `ruby` directives in `Gemfile` (exact or range) |
 | .NET | `global.json` `sdk.version` (exact) |

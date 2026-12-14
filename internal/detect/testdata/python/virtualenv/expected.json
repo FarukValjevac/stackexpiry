@@ -1,0 +1,17 @@
+[
+  {
+    "product": "python",
+    "value": "3.12.1/envs/myenv",
+    "version": "3.12.1",
+    "confidence": "exact",
+    "file": ".python-version",
+    "line": 1
+  },
+  {
+    "product": "python",
+    "value": "myenv",
+    "version": "",
+    "file": ".python-version",
+    "line": 2
+  }
+]
