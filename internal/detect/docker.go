@@ -17,8 +17,10 @@ type dockerHeredoc struct {
 	stripTabs bool
 }
 
-var dockerWords = regexp.MustCompile(`(?:[^\s"'\\]+|\\.|"(?:[^"\\]|\\.)*"|'[^']*')+`)
-var dockerHeredocWord = regexp.MustCompile(`^[0-9]*<<(-?)(?:"([^"]+)"|'([^']+)'|([^<>"'\s]+))$`)
+var (
+	dockerWords       = regexp.MustCompile(`(?:[^\s"'\\]+|\\.|"(?:[^"\\]|\\.)*"|'[^']*')+`)
+	dockerHeredocWord = regexp.MustCompile(`^[0-9]*<<(-?)(?:"([^"]+)"|'([^']+)'|([^<>"'\s]+))$`)
+)
 
 // Only RUN, COPY, and ADD can start heredocs. Tokenize quoted strings as whole
 // words so an argument such as "<<EOF" is not treated as a heredoc operator.
