@@ -178,13 +178,11 @@ withdrawn entry needs an issue too, but no version bump. Adding an entry, fixing
 
 A release starts from the release pull request (D30). The `release-please` workflow keeps one pull request titled
 `chore: release x.y.z` up to date with every merged `feat:` and `fix:` pull request: the next version, `CHANGELOG.md`
-and the versions in the README's examples. It also starts CI on that pull request. To release, the maintainer:
-
-1. merges the release pull request; release-please creates the tag and a draft GitHub release with the notes;
-2. opens the draft under Releases, ticks "Publish this Action to the GitHub Marketplace" and publishes it.
-
-Publishing starts the release workflow (D34), and only the maintainer does it; pushing a tag starts nothing (the
-fallback: run the workflow from the Actions tab on the tag). The release workflow builds the binaries with GoReleaser
+and the versions in the README's examples. It also starts CI on that pull request. To release, the maintainer merges
+the release pull request. release-please then creates the tag, publishes the GitHub release with the notes and
+starts the release workflow on the tag (D39). Nothing is published by hand, and only the maintainer merges that pull
+request; pushing a tag starts nothing (the fallback: run the workflow from the Actions tab on the tag). The release
+workflow builds the binaries with GoReleaser
 (`.goreleaser.yaml`), attaches them to the GitHub release, updates the Homebrew cask in
 [homebrew-tap](https://github.com/FarukValjevac/homebrew-tap) and pushes the winget manifests to [the winget-pkgs
 fork](https://github.com/FarukValjevac/winget-pkgs). From v1.0.0 on, the `winget-queue` workflow checks
@@ -198,10 +196,11 @@ build locally: `go run github.com/goreleaser/goreleaser/v2@v2.20.5 release --sna
 which is ignored).
 
 The [Marketplace listing](https://github.com/marketplace/actions/stackexpiry) of the Action is updated only by a
-release published in the web interface with "Publish this Action to the GitHub Marketplace" ticked. GitHub
+release saved in the web interface with "Publish this Action to the GitHub Marketplace" ticked. GitHub
 [documents no other way](https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace),
-and publishing needs two-factor authentication and the Marketplace terms accepted, so a workflow cannot do it: the
-maintainer ticks the box when publishing each release.
+and publishing needs two-factor authentication and the Marketplace terms accepted, so a workflow cannot do it: after
+a release is published, the maintainer edits it and ticks the box. Until then the release is complete everywhere
+else, but the listing shows the previous version.
 
 The endoflife.date data built into stackexpiry is refreshed by the `refresh-data` workflow on the 1st of every month,
 or on demand from the Actions tab. After the tests pass, it pushes the new data to a branch, opens a pull request

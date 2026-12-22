@@ -2,8 +2,7 @@ name: release-please
 
 # Keeps one release pull request ("chore: release x.y.z") up to date with the merged feat: and fix: commits: the
 # version, CHANGELOG.md and the versions in the README. Merging it is the maintainer's go (D30): release-please then
-# creates a draft GitHub release with the notes. The maintainer publishes the draft with "Publish this Action to the
-# GitHub Marketplace" ticked, which creates the tag; the tag starts the release workflow as before.
+# publishes the GitHub release with its tag and starts the release workflow on that tag (D39).
 on:
   push:
     branches: [main]
@@ -16,10 +15,10 @@ jobs:
   release-please:
     runs-on: ubuntu-latest
     permissions:
-      contents: write # the release pull request branch and the draft release
+      contents: write # the release pull request branch, the tag and the release
       pull-requests: write # open and update the release pull request
       issues: write # its labels
-      actions: write # start CI on the release pull request
+      actions: write # start CI on the release pull request and the release workflow
     steps:
       - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         id: release
@@ -33,3 +32,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref release-please--branches--main
+      # A release published with the built-in token starts no workflow either, so the release workflow is started
+      # here on the new tag.
+      - name: Start the release workflow on the new tag
+        if: steps.release.outputs.release_created == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag_name }}
+        run: gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref "$TAG"
