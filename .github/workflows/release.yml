@@ -1,13 +1,13 @@
 name: release
 
-# Publishing a release (the draft release-please created, D34) builds the binaries and attaches them, with checksums,
-# to it. release-please creates the tag with the draft, using the built-in token, which starts no workflow; publishing
-# is the maintainer's own event. A tag push is no trigger: publishing a draft whose tag does not exist yet creates
-# the tag too, and the release would run twice.
+# Builds the binaries and attaches them, with checksums, to the release. release-please publishes the release with
+# its tag when the release pull request is merged, using the built-in token, which starts no workflow, so
+# release-please.yml starts this workflow on the new tag (D39). A release published by hand also starts it. A tag
+# push is no trigger: the release would run twice.
 on:
   release:
     types: [published]
-  workflow_dispatch: # fallback: run it on the tag (Use workflow from: the tag)
+  workflow_dispatch: # started by release-please.yml on the new tag; by hand: Use workflow from: the tag
 
 permissions:
   contents: read

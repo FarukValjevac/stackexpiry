@@ -136,8 +136,9 @@ although every run that got a runner passed. It is not a required check. CI now 
 Windows only. Switch macOS back on in `.github/workflows/ci.yml` when GitHub's macOS runners start reliably again;
 the release builds for macOS are not affected.
 
-**D30, 10 Dec 2026: Releases start from a release pull request.** Decided by Faruk, for both repositories; amends
-D21. From the next release on, a release starts from the release pull request that release-please keeps up to date.
+**D30, 10 Dec 2026: Releases start from a release pull request.** Amended by D39. Decided by Faruk, for both
+repositories; amends D21. From the next release on, a release starts from the release pull request that
+release-please keeps up to date.
 Merging it is Faruk's go: it creates a draft release with the notes, and Faruk publishes the draft, which creates the
 tag and lists the Action on the Marketplace. The tag is never pushed by an agent.
 
@@ -158,8 +159,8 @@ the exception: merging it stays Faruk's go (D30).
 opens no pull request in microsoft/winget-pkgs and needs no token for it. When the next version is due, it opens an
 issue here with the link that opens the pull request, filled in, and Faruk opens it by hand.
 
-**D34, 10 Dec 2026: release-please creates the tag with the draft release.** Decided by Faruk, for both
-repositories; replaces the tag step of D30. A draft release has no tag until it is published, so release-please did
+**D34, 10 Dec 2026: release-please creates the tag with the draft release.** Replaced by D39. Decided by Faruk, for
+both repositories; replaces the tag step of D30. A draft release has no tag until it is published, so release-please did
 not find the previous release and listed the whole history as new (release pull requests #272 and #273). Merging the
 release pull request now creates the tag and the draft release; Faruk publishes the draft, which starts the release
 workflow and lists the Action on the Marketplace. The tag is never pushed by an agent.
@@ -193,3 +194,10 @@ the last two being `# source: <tag>`, the first pq-readiness release with this c
 SHA-256 of pq-readiness's file at that tag; the file follows unchanged. Two copies with the same `sha256` hold the
 same list. A daily job in each consumer imports the newest release and opens a pull request only when the content
 changed. No check fails a pull request on it.
+
+**D39, 22 Dec 2026: Merging the release pull request publishes the release.** Decided by Faruk, for both
+repositories; amends D30 and replaces D34. It equals pq-readiness D38. Draft releases waited for a manual publish and
+were left for ten days (v1.3.2, v1.4.0 and v1.5.0), so merged work did not reach users. release-please now publishes
+the release with its tag when the release pull request is merged, and starts the release workflow on that tag; no
+draft is created. Merging the release pull request stays Faruk's own step and is never automated or left to an agent
+(D21). The Marketplace box is ticked by hand afterwards, because GitHub offers no API for it.
