@@ -67,7 +67,8 @@ Go downloads the toolchain pinned in `go.mod`; the linter and govulncheck are pi
   burst; `gh api` REST calls and `gh run watch` keep working when it hits.
 - Releases (D21, D30, D39): the agent never pushes a tag or publishes a release. The `release-please` workflow
   keeps a `chore: release x.y.z` pull request up to date; Faruk merges it, and release-please then creates the tag,
-  publishes the release and starts the release workflow (D39). Never merge the release pull request. Afterwards, check the release, the Homebrew cask and the winget branch.
+  publishes the release and starts the release workflow (D39). Never merge the release pull request.
+  Afterwards, check the release, the Homebrew cask and the winget branch.
 - `main` is protected: changes go through a pull request with green `test` and `lint` checks; no approval
   review is required (D36). Merge by turning on auto-merge (`gh pr merge --auto --squash`), not with the admin bypass.
 - Pull requests are squash merged only (D27): the pull request title becomes the commit title on `main`.
