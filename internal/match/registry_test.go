@@ -36,3 +36,22 @@ func TestWithRegistry(t *testing.T) {
 		t.Errorf("label = %q", results[0].Label)
 	}
 }
+
+// TestDeadlineFilesMatchExactly checks that a model never gets the date of another one whose name is its beginning.
+func TestDeadlineFilesMatchExactly(t *testing.T) {
+	files, _ := registry.Load(deadlinefiles.Files)
+	for _, tc := range []struct{ product, version, eol string }{
+		{"openai-models", "gpt-5", "2026-12-11"},
+		{"openai-models", "gpt-5.2", "unknown"},             // not gpt-5
+		{"gemini-models", "veo-2.0-generate-001", "listed"}, // the v is part of the name
+		{"github-runners", "ubuntu-22.04-arm", "listed"},
+		{"vertex-models", "claude-3-haiku", "listed"},
+		{"bedrock-models", "anthropic.claude-3-haiku-20240307-v1:0", "listed"},
+	} {
+		r := Match(context.Background(), WithRegistry(files, &products{}), []detect.Finding{{Product: tc.product, Version: tc.version}}, time.Now())[0]
+		ok := r.EOL.String() == tc.eol || (tc.eol == "listed" && !r.EOL.IsZero())
+		if r.Cycle != tc.version || !ok || r.Note != "" {
+			t.Errorf("%s %s = cycle %q, EOL %s, note %q; want EOL %s", tc.product, tc.version, r.Cycle, r.EOL, r.Note, tc.eol)
+		}
+	}
+}
