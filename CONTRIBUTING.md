@@ -178,7 +178,8 @@ withdrawn entry needs an issue too, but no version bump. Adding an entry, fixing
 
 A release starts from the release pull request (D30). The `release-please` workflow keeps one pull request titled
 `chore: release x.y.z` up to date with every merged `feat:` and `fix:` pull request: the next version,
-`CHANGELOG.md` and the versions in the README's examples. It also starts CI on that pull request. To release, an
+`CHANGELOG.md` and the versions in the README's examples. Every other merge updates its branch to the newest `main`
+too; merges made by a workflow are picked up with the next one. It also starts CI on that pull request. To release, an
 agent reviews the release pull request (the version and the changelog match what was merged since the last release)
 and squash-merges it once every check on its newest commit is green (D41). The maintainer's approval is the other
 way: the `release-approval` workflow waits for CI on the approved commit and merges it (D40), and a change before
