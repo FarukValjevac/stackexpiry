@@ -37,6 +37,26 @@ func TestWithRegistry(t *testing.T) {
 	}
 }
 
+// TestAzureBareNames checks that a bare model name gets no end date when Azure has a newer version of the model
+// without a published one, while its retired versions keep theirs.
+func TestAzureBareNames(t *testing.T) {
+	files, _ := registry.Load(deadlinefiles.Files)
+	for version, eol := range map[string]string{
+		"gpt-35-turbo":                       "unknown",
+		"gpt-35-turbo-0613":                  "2025-02-13",
+		"gpt-4":                              "unknown",
+		"gpt-4-0613":                         "2025-06-06",
+		"gpt-4o-realtime-preview":            "unknown",
+		"gpt-4o-realtime-preview-2024-10-01": "2025-03-26",
+	} {
+		finding := detect.Finding{Product: "azure-openai-models", Value: version, Version: version, Confidence: detect.Exact}
+		r := Match(context.Background(), WithRegistry(files, &products{}), []detect.Finding{finding}, time.Now())[0]
+		if r.Cycle != version || r.EOL.String() != eol || r.Note != "" {
+			t.Errorf("%s: cycle %q, EOL %s, note %q; want its own cycle and EOL %s", version, r.Cycle, r.EOL, r.Note, eol)
+		}
+	}
+}
+
 // TestDeadlineFilesMatchExactly checks that a model never gets the date of another one whose name is its beginning.
 func TestDeadlineFilesMatchExactly(t *testing.T) {
 	files, _ := registry.Load(deadlinefiles.Files)

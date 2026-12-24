@@ -100,6 +100,7 @@ Rules for every entry:
 - **The date is the one the source states.** If the source only gives a month or a quarter, use the first day and
   say so in `fix`.
 - **`fix` says what to do**, in one or two short sentences.
+- **`version` is matched exactly.** Every version or variant with a date needs its own entry.
 
 If the product fits [endoflife.date](https://endoflife.date), contribute it there instead. stackexpiry reads
 endoflife.date directly, so everyone benefits, not only stackexpiry users.

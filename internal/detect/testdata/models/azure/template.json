@@ -1,0 +1,4 @@
+{
+  "type": "Microsoft.CognitiveServices/accounts/deployments",
+  "properties": { "model": { "format": "OpenAI", "name": "gpt-4o-mini" } }
+}

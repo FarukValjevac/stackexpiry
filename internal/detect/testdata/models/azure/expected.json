@@ -1,0 +1,218 @@
+[
+  {
+    "product": "azure-openai-models",
+    "value": "gpt-4o-mini",
+    "version": "gpt-4o-mini",
+    "confidence": "exact",
+    "file": ".env.example",
+    "line": 2
+  },
+  {
+    "product": "azure-openai-models",
+    "value": "gpt-4.1-mini",
+    "version": "gpt-4.1-mini",
+    "confidence": "exact",
+    "file": "Program.cs",
+    "line": 2
+  },
+  {
+    "product": "azure-openai-models",
+    "value": "gpt-5-mini",
+    "version": "gpt-5-mini",
+    "confidence": "exact",
+    "file": "ai-sdk.ts",
+    "line": 2
+  },
+  {
+    "product": "azure-openai-models",
+    "value": "gpt-4o-2024-08-06",
+    "version": "gpt-4o-2024-08-06",
+    "confidence": "exact",
+    "file": "app.py",
+    "line": 4
+  },
+  {
+    "product": "azure-openai-models",
+    "value": "gpt-35-turbo",
+    "version": "gpt-35-turbo",
+    "confidence": "exact",
+    "file": "app.py",
+    "line": 5
+  },
+  {
+    "product": "anthropic-models",
+    "value": "claude-3-haiku-20240307",
+    "version": "claude-3-haiku-20240307",
+    "confidence": "exact",
+    "file": "app.py",
+    "line": 6
+  },
+  {
+    "product": "azure-openai-models",
+    "value": "gpt-4",
+    "version": "gpt-4",
+    "confidence": "exact",
+    "file": "app.py",
+    "line": 7
+  },
+  {
+    "product": "azure-openai-models",
+    "value": "gpt-4o-realtime-preview",
+    "version": "gpt-4o-realtime-preview",
+    "confidence": "exact",
+    "file": "app.py",
+    "line": 8
+  },
+  {
+    "product": "openai-models",
+    "value": "gpt-3.5-turbo",
+    "version": "gpt-3.5-turbo",
+    "confidence": "exact",
+    "file": "both.py",
+    "line": 4
+  },
+  {
+    "product": "openai-models",
+    "value": "gpt-5-chat-latest",
+    "version": "gpt-5-chat-latest",
+    "confidence": "exact",
+    "file": "both.py",
+    "line": 4
+  },
+  {
+    "product": "openai-models",
+    "value": "codex-mini-latest",
+    "version": "codex-mini-latest",
+    "confidence": "exact",
+    "file": "both.py",
+    "line": 4
+  },
+  {
+    "product": "openai-models",
+    "value": "tts-1-hd",
+    "version": "tts-1-hd",
+    "confidence": "exact",
+    "file": "both.py",
+    "line": 4
+  },
+  {
+    "product": "openai-models",
+    "value": "whisper-1",
+    "version": "whisper-1",
+    "confidence": "exact",
+    "file": "both.py",
+    "line": 4
+  },
+  {
+    "product": "openai-models",
+    "value": "text-moderation-007",
+    "version": "text-moderation-007",
+    "confidence": "exact",
+    "file": "both.py",
+    "line": 4
+  },
+  {
+    "product": "azure-openai-models",
+    "value": "gpt-4o",
+    "version": "gpt-4o",
+    "confidence": "exact",
+    "file": "both.py",
+    "line": 5
+  },
+  {
+    "product": "azure-openai-models",
+    "value": "gpt-5-chat",
+    "version": "gpt-5-chat",
+    "confidence": "exact",
+    "file": "both.py",
+    "line": 5
+  },
+  {
+    "product": "azure-openai-models",
+    "value": "gpt-4o",
+    "version": "gpt-4o",
+    "confidence": "exact",
+    "file": "chain.py",
+    "line": 2
+  },
+  {
+    "product": "azure-openai-models",
+    "value": "o3-mini",
+    "version": "o3-mini",
+    "confidence": "exact",
+    "file": "client.ts",
+    "line": 2
+  },
+  {
+    "product": "azure-openai-models",
+    "value": "o1",
+    "version": "o1",
+    "confidence": "exact",
+    "file": "cognitive.yaml",
+    "line": 2
+  },
+  {
+    "product": "azure-openai-models",
+    "value": "gpt-5",
+    "version": "gpt-5",
+    "confidence": "exact",
+    "file": "foundry.py",
+    "line": 2
+  },
+  {
+    "product": "azure-openai-models",
+    "value": "gpt-4-0613",
+    "version": "gpt-4-0613",
+    "confidence": "exact",
+    "file": "legacy.py",
+    "line": 2
+  },
+  {
+    "product": "azure-openai-models",
+    "value": "gpt-5.1",
+    "version": "gpt-5.1",
+    "confidence": "exact",
+    "file": "main.go",
+    "line": 5
+  },
+  {
+    "product": "azure-openai-models",
+    "value": "gpt-4o",
+    "version": "gpt-4o",
+    "confidence": "exact",
+    "file": "main.tf",
+    "line": 4
+  },
+  {
+    "product": "azure-openai-models",
+    "value": "gpt-4o",
+    "version": "gpt-4o",
+    "confidence": "exact",
+    "file": "openai.go",
+    "line": 5
+  },
+  {
+    "product": "azure-openai-models",
+    "value": "gpt-4.1",
+    "version": "gpt-4.1",
+    "confidence": "exact",
+    "file": "openai_v0.go",
+    "line": 5
+  },
+  {
+    "product": "azure-openai-models",
+    "value": "gpt-35-turbo-0613",
+    "version": "gpt-35-turbo-0613",
+    "confidence": "exact",
+    "file": "settings.yaml",
+    "line": 2
+  },
+  {
+    "product": "azure-openai-models",
+    "value": "gpt-4o-mini",
+    "version": "gpt-4o-mini",
+    "confidence": "exact",
+    "file": "template.json",
+    "line": 3
+  }
+]
