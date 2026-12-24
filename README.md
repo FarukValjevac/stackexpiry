@@ -50,6 +50,16 @@ With `go install`, the binary lands in `$(go env GOPATH)/bin`, usually `~/go/bin
 then open a new terminal). To try it without installing, run `go run ./cmd/stackexpiry <command>` in a clone of this
 repository.
 
+The Homebrew cask also installs tab completion for commands and flags; your shell must be
+[set up for Homebrew's completions](https://docs.brew.sh/Shell-Completion). For any other installation, add one line to
+your shell's startup file and open a new terminal:
+
+| Shell | Line |
+| --- | --- |
+| bash (`~/.bashrc`) | `eval "$(stackexpiry completion bash)"` |
+| zsh (`~/.zshrc`, after `autoload -Uz compinit && compinit`) | `eval "$(stackexpiry completion zsh)"` |
+| fish (`~/.config/fish/config.fish`) | `stackexpiry completion fish \| source` |
+
 Basic commands:
 
 ```bash
@@ -70,6 +80,7 @@ stackexpiry lookup nodejs            # every release cycle of a product, with it
 stackexpiry lookup python 3.11       # one release cycle
 stackexpiry deadlines crypto         # crypto deadlines, such as Chrome's P-256 distrust, with the fix
 stackexpiry report a.json b.json     # one report from scan and pq-readiness JSON results
+stackexpiry completion zsh           # tab completion script for bash, zsh or fish
 stackexpiry help                     # all commands and flags
 stackexpiry --version                # the installed version
 ```
