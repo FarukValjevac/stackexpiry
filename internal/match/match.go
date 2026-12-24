@@ -73,8 +73,12 @@ func Match(ctx context.Context, products Products, findings []detect.Finding, no
 }
 
 // Cycle returns the release cycle a version belongs to: the cycle whose name is the longest leading part of the
-// version. 3.10.4 belongs to Python 3.10, 20.11.0 to Node.js 20, 1.24.0 to Go 1.24.
+// version. 3.10.4 belongs to Python 3.10, 20.11.0 to Node.js 20, 1.24.0 to Go 1.24. A Partial product, one from a
+// deadline file, matches only the exact name: gpt-5.2 is another model than gpt-5, not a version of it.
 func Cycle(p *eol.Product, version string) (eol.Release, bool) {
+	if p.Partial {
+		return p.Release(version)
+	}
 	parts := strings.Split(strings.TrimPrefix(version, "v"), ".")
 	for n := len(parts); n > 0; n-- {
 		if r, ok := p.Release(strings.Join(parts[:n], ".")); ok {
