@@ -3,7 +3,8 @@ name: refresh-data
 # Once a month, refresh the endoflife.date copy built into stackexpiry and propose it as a pull request, so every
 # release ships recent dates. The crypto deadlines from pq-readiness have their own daily workflow,
 # refresh-deadlines. A pull request opened with the built-in token starts no workflows (a GitHub rule), so the tests
-# run here first and CI is started on the branch with a workflow_dispatch.
+# run here first and CI is started on the branch with a workflow_dispatch; ci.yml reports its results as commit
+# statuses, which count for the pull request.
 on:
   schedule:
     - cron: "41 6 1 * *" # the 1st of every month

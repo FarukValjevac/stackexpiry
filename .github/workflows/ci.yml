@@ -4,7 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
-  workflow_dispatch: # the release-please workflow starts it on the release pull request
+  workflow_dispatch: # release-please, refresh-data and refresh-deadlines start it on their pull requests
 
 permissions:
   contents: read
@@ -72,16 +72,20 @@ jobs:
 
   # GitHub does not count the checks of a run started by hand for a pull request, so this reports
   # each result as a commit status of the same name, which the rule on main accepts.
-  # Only for the open release pull request.
+  # Only for the open pull requests of release-please, refresh-data and refresh-deadlines.
   report:
     needs: [test, lint]
-    if: always() && github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/release-please--')
+    if: >-
+      always() && github.event_name == 'workflow_dispatch' &&
+      (startsWith(github.ref, 'refs/heads/release-please--') ||
+      startsWith(github.ref, 'refs/heads/refresh-data-') ||
+      startsWith(github.ref, 'refs/heads/refresh-deadlines-'))
     runs-on: ubuntu-latest
     permissions:
-      pull-requests: read # find the release pull request
+      pull-requests: read # find the pull request
       statuses: write # report the result
     steps:
-      - name: Report the result on the release pull request
+      - name: Report the result on the pull request
         env:
           GH_TOKEN: ${{ github.token }}
           RESULTS: |
@@ -91,7 +95,7 @@ jobs:
           number=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" --jq '.[]
             | select(.head.sha == env.GITHUB_SHA and .head.ref == env.GITHUB_REF_NAME
               and .head.repo.full_name == env.GITHUB_REPOSITORY and .user.login == "github-actions[bot]") | .number')
-          [ -n "$number" ] || { echo "$GITHUB_SHA is not the newest commit of an open release pull request"; exit 0; }
+          [ -n "$number" ] || { echo "$GITHUB_SHA is not the newest commit of an open pull request from github-actions"; exit 0; }
           while IFS='=' read -r name result; do
             [ -n "$name" ] || continue
             [ "$result" = success ] && state=success || state=failure
