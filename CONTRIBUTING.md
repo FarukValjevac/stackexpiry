@@ -188,7 +188,8 @@ starts the release workflow on the tag (D39). Nothing is published by hand. One 
 be run on a tag from the Actions tab; pushing a tag starts nothing. The release workflow builds the binaries and
 the `.deb` and `.rpm` packages with GoReleaser (`.goreleaser.yaml`), attaches them to the GitHub release,
 updates the Homebrew cask in [homebrew-tap](https://github.com/FarukValjevac/homebrew-tap) and pushes the winget
-manifests to [the winget-pkgs fork](https://github.com/FarukValjevac/winget-pkgs). From v1.0.0 on, the `winget-queue` workflow checks
+manifests to [the winget-pkgs fork](https://github.com/FarukValjevac/winget-pkgs). From v1.0.0 on,
+the `winget-queue` workflow checks
 `microsoft/winget-pkgs` every day (D31, D33): once no stackexpiry pull request is open there and the newest version
 is not in winget yet, it opens an issue in this repository with a link that opens the pull request from the fork
 branch, with winget's title, description and checklist filled in (`.github/winget-pr-link.sh`). The maintainer opens
