@@ -79,14 +79,17 @@ func (models) Detect(file string, data []byte) ([]Finding, error) {
 var vertexSDK = regexp.MustCompile(`vertexai|aiplatform|AnthropicVertex|vertex_ai|google-vertex`)
 
 // azureSDK finds an Azure OpenAI client, endpoint or deployment in a file: OpenAI IDs in it use Microsoft's dates.
-var azureSDK = regexp.MustCompile(`(?i)azure(chat|\.ai\.|[/_-])?openai|openai\.azure\.com|azopenai|@ai-sdk/azure|azurerm_cognitive_deployment|Microsoft\.CognitiveServices/accounts/deployments`)
+var azureSDK = regexp.MustCompile(`(?i)azure(chat|\.ai\.|[/_-])?openai|openai\.azure\.com|azopenai|@ai-sdk/azure|azurerm_cognitive_deployment|Microsoft\.CognitiveServices/accounts/deployments|openai-go(/v[0-9]+)?/azure|(services\.ai|cognitiveservices)\.azure\.com/openai|api_type\s*=\s*["']?azure`)
+
+// openaiOnly matches names that Azure does not use, such as gpt-3.5-turbo, which is gpt-35-turbo there.
+var openaiOnly = regexp.MustCompile(`^gpt-3\.5|-latest$|^(tts|whisper)-1|^text-moderation-`)
 
 // vertexDate is the @version suffix of a Claude model ID on Vertex AI, such as @20240307.
 var vertexDate = regexp.MustCompile(`^[0-9]{8}$`)
 
 // model returns the finding for a value that is a model ID. A Claude ID with an @version suffix, or a Claude or
 // Gemini ID in a file that uses a Vertex AI client, belongs to Vertex AI; its version is the ID without the suffix.
-// An OpenAI ID in a file that uses Azure OpenAI belongs to Azure.
+// An OpenAI ID in a file that uses Azure OpenAI belongs to Azure, unless only OpenAI uses the name.
 func model(v string, vertex, azure bool) (Finding, bool) {
 	id, suffix, at := strings.Cut(v, "@")
 	if at && !vertexDate.MatchString(suffix) {
@@ -107,7 +110,7 @@ func model(v string, vertex, azure bool) (Finding, bool) {
 			product = "vertex-models"
 		case at:
 			return Finding{}, false
-		case azure && product == "openai-models":
+		case azure && product == "openai-models" && !openaiOnly.MatchString(id):
 			product = "azure-openai-models"
 		}
 		return pinnedFinding(product, v, version, "", 0), true
