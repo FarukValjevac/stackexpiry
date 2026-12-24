@@ -1,6 +1,7 @@
 # Retirement dates of OpenAI models on Azure OpenAI, from Microsoft's model retirement schedule and its list of retired
 # models. Public cloud and base models only. After the date, requests for the model fail. A name without a version, such
-# as gpt-4o, has the date its last version retires.
+# as gpt-4o, has the date its last version retires. The bare names gpt-35-turbo, gpt-4 and
+# gpt-4o-realtime-preview are left out because they have newer versions for which Microsoft's pages give no date.
 product: azure-openai-models
 title: Azure OpenAI model
 match:
@@ -141,12 +142,9 @@ match:
   - "sora-2-2025-12-08"
   - "o1-preview"
   - "gpt-4.5-preview"
-  - "gpt-4o-realtime-preview"
   - "gpt-4o-realtime-preview-2024-10-01"
-  - "gpt-35-turbo"
   - "gpt-35-turbo-0301"
   - "gpt-35-turbo-0613"
-  - "gpt-4"
   - "gpt-4-0314"
   - "gpt-4-32k"
   - "gpt-4-32k-0314"
@@ -980,23 +978,11 @@ entries:
     source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
     fix: "Move to gpt-4.1."
     last_verified: 2026-12-24
-  - version: "gpt-4o-realtime-preview"
-    date: 2025-03-26
-    status: retirement
-    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
-    fix: "Move to a model Azure still offers; Microsoft's model retirement schedule lists them."
-    last_verified: 2026-12-24
   - version: "gpt-4o-realtime-preview-2024-10-01"
     date: 2025-03-26
     status: retirement
     source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
     fix: "Move to a model Azure still offers; Microsoft's model retirement schedule lists them."
-    last_verified: 2026-12-24
-  - version: "gpt-35-turbo"
-    date: 2025-02-13
-    status: retirement
-    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
-    fix: "Move to gpt-4o-mini."
     last_verified: 2026-12-24
   - version: "gpt-35-turbo-0301"
     date: 2025-02-13
@@ -1009,12 +995,6 @@ entries:
     status: retirement
     source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
     fix: "Move to gpt-4o-mini."
-    last_verified: 2026-12-24
-  - version: "gpt-4"
-    date: 2025-06-06
-    status: retirement
-    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
-    fix: "Move to gpt-4o."
     last_verified: 2026-12-24
   - version: "gpt-4-0314"
     date: 2025-06-06

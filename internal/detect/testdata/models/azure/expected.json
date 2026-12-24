@@ -49,6 +49,22 @@
   },
   {
     "product": "azure-openai-models",
+    "value": "gpt-4",
+    "version": "gpt-4",
+    "confidence": "exact",
+    "file": "app.py",
+    "line": 7
+  },
+  {
+    "product": "azure-openai-models",
+    "value": "gpt-4o-realtime-preview",
+    "version": "gpt-4o-realtime-preview",
+    "confidence": "exact",
+    "file": "app.py",
+    "line": 8
+  },
+  {
+    "product": "azure-openai-models",
     "value": "gpt-4o",
     "version": "gpt-4o",
     "confidence": "exact",
