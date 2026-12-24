@@ -17,13 +17,13 @@ _stackexpiry() {
       --format) words="text json sarif markdown" ;;
       --lookahead) words="30d 8w 6m 1y all" ;;
       --exclude | --repos | --org) ;;
-      registry) words="check" ;;
       *)
         case ${COMP_WORDS[1]}:$cur in
           scan:-*) words="--offline --lookahead --fail --format --repos --org --exclude --no-color" ;;
           lookup:-*) words="--offline" ;;
           deadlines:-* | report:-*) words="--lookahead" ;;
           deadlines:*) words="crypto" ;;
+          registry:*) ((COMP_CWORD == 2)) && words="check" ;;
           completion:*) words="bash zsh fish" ;;
         esac
         ;;
