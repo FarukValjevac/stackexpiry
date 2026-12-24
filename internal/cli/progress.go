@@ -1,12 +1,16 @@
 package cli
 
-import "io"
+import (
+	"io"
+	"strings"
+)
 
 // progress shows what a scan is waiting for in one line that the next one replaces. It wraps stderr: everything
 // written through it clears the line first. When stderr is not a terminal, it shows nothing.
 type progress struct {
-	w         io.Writer
-	on, shown bool
+	w     io.Writer
+	on    bool
+	width int // of the line on screen, 0 if there is none; texts are ASCII
 }
 
 func newProgress(stderr io.Writer) *progress {
@@ -20,14 +24,15 @@ func (p *progress) show(text string) {
 	}
 	p.clear()
 	_, _ = io.WriteString(p.w, text)
-	p.shown = true
+	p.width = len(text)
 }
 
-// clear removes the line; call it before writing to stdout, which may be the same terminal.
+// clear overwrites the line with spaces, so the output stays plain text without escape codes. Call it before writing to
+// stdout, which may be the same terminal.
 func (p *progress) clear() {
-	if p.shown {
-		_, _ = io.WriteString(p.w, "\r\x1b[K")
-		p.shown = false
+	if p.width > 0 {
+		_, _ = io.WriteString(p.w, "\r"+strings.Repeat(" ", p.width)+"\r")
+		p.width = 0
 	}
 }
 
