@@ -1,0 +1,1078 @@
+# Retirement dates of OpenAI models on Azure OpenAI, from Microsoft's model retirement schedule and its list of retired
+# models. Public cloud and base models only. After the date, requests for the model fail. A name without a version, such
+# as gpt-4o, has the date its last version retires.
+product: azure-openai-models
+title: Azure OpenAI model
+match:
+  - "gpt-4.1"
+  - "gpt-4.1-2025-04-14"
+  - "gpt-4.1-mini"
+  - "gpt-4.1-mini-2025-04-14"
+  - "gpt-4.1-nano"
+  - "gpt-4.1-nano-2025-04-14"
+  - "gpt-4o"
+  - "gpt-4o-2024-05-13"
+  - "gpt-4o-2024-08-06"
+  - "gpt-4o-2024-11-20"
+  - "gpt-4o-mini"
+  - "gpt-4o-mini-2024-07-18"
+  - "gpt-4o-mini-transcribe"
+  - "gpt-4o-mini-transcribe-2025-03-20"
+  - "gpt-4o-mini-transcribe-2025-12-15"
+  - "gpt-4o-mini-tts"
+  - "gpt-4o-mini-tts-2025-03-20"
+  - "gpt-4o-mini-tts-2025-12-15"
+  - "gpt-4o-transcribe"
+  - "gpt-4o-transcribe-2025-03-20"
+  - "gpt-4o-transcribe-diarize"
+  - "gpt-4o-transcribe-diarize-2025-10-15"
+  - "gpt-5"
+  - "gpt-5-2025-08-07"
+  - "gpt-5-codex"
+  - "gpt-5-codex-2025-09-15"
+  - "gpt-5-mini"
+  - "gpt-5-mini-2025-08-07"
+  - "gpt-5-nano"
+  - "gpt-5-nano-2025-08-07"
+  - "gpt-5-pro"
+  - "gpt-5-pro-2025-10-06"
+  - "gpt-5.1"
+  - "gpt-5.1-2025-11-13"
+  - "gpt-5.1-codex"
+  - "gpt-5.1-codex-2025-11-13"
+  - "gpt-5.1-codex-max"
+  - "gpt-5.1-codex-max-2025-12-04"
+  - "gpt-5.1-codex-mini"
+  - "gpt-5.1-codex-mini-2025-11-13"
+  - "gpt-5.2"
+  - "gpt-5.2-2025-12-11"
+  - "gpt-5.2-codex"
+  - "gpt-5.2-codex-2026-01-14"
+  - "gpt-5.3-codex"
+  - "gpt-5.3-codex-2026-02-24"
+  - "gpt-5.4"
+  - "gpt-5.4-2026-03-05"
+  - "gpt-5.4-mini"
+  - "gpt-5.4-mini-2026-03-17"
+  - "gpt-5.4-nano"
+  - "gpt-5.4-nano-2026-03-17"
+  - "gpt-5.4-pro"
+  - "gpt-5.4-pro-2026-03-05"
+  - "gpt-5.5"
+  - "gpt-5.5-2026-04-24"
+  - "gpt-5.6-luna"
+  - "gpt-5.6-luna-2026-07-09"
+  - "gpt-5.6-sol"
+  - "gpt-5.6-sol-2026-07-09"
+  - "gpt-5.6-terra"
+  - "gpt-5.6-terra-2026-07-09"
+  - "gpt-6-astra"
+  - "gpt-6-astra-2026-09-03"
+  - "gpt-6-luna"
+  - "gpt-6-luna-2026-09-22"
+  - "gpt-6-sol"
+  - "gpt-6-sol-2026-09-22"
+  - "gpt-6.1-sol"
+  - "gpt-6.1-sol-2026-09-29"
+  - "gpt-6.1-terra"
+  - "gpt-6.1-terra-2026-10-26"
+  - "gpt-audio"
+  - "gpt-audio-2025-08-28"
+  - "gpt-audio-1.5"
+  - "gpt-audio-1.5-2026-02-23"
+  - "gpt-audio-mini"
+  - "gpt-audio-mini-2025-10-06"
+  - "gpt-audio-mini-2025-12-15"
+  - "gpt-image-1"
+  - "gpt-image-1-2025-04-15"
+  - "gpt-image-1-mini"
+  - "gpt-image-1-mini-2025-10-06"
+  - "gpt-image-1.5"
+  - "gpt-image-1.5-2025-12-16"
+  - "gpt-image-2"
+  - "gpt-image-2-2026-04-21"
+  - "gpt-image-2.5-flare"
+  - "gpt-image-2.5-flare-2026-09-09"
+  - "gpt-image-2.5-sunburst"
+  - "gpt-image-2.5-sunburst-2026-09-09"
+  - "gpt-image-2.6-flare"
+  - "gpt-image-2.6-flare-2026-11-04"
+  - "gpt-image-2.6-sunburst"
+  - "gpt-image-2.6-sunburst-2026-11-04"
+  - "gpt-live-transcribe"
+  - "gpt-live-transcribe-2026-07-28"
+  - "gpt-realtime"
+  - "gpt-realtime-2025-08-28"
+  - "gpt-realtime-2"
+  - "gpt-realtime-2-2026-05-06"
+  - "gpt-realtime-mini"
+  - "gpt-realtime-mini-2025-10-06"
+  - "gpt-realtime-mini-2025-12-15"
+  - "gpt-realtime-translate"
+  - "gpt-realtime-translate-2026-05-06"
+  - "gpt-realtime-whisper"
+  - "gpt-realtime-whisper-2026-05-06"
+  - "o1"
+  - "o1-2024-12-17"
+  - "o1-pro"
+  - "o1-pro-2025-03-19"
+  - "o3"
+  - "o3-2025-04-16"
+  - "o3-deep-research"
+  - "o3-deep-research-2025-06-26"
+  - "o3-mini"
+  - "o3-mini-2025-01-31"
+  - "o3-pro"
+  - "o3-pro-2025-06-10"
+  - "o4-mini"
+  - "o4-mini-2025-04-16"
+  - "gpt-5-chat"
+  - "gpt-5-chat-2025-08-07"
+  - "gpt-5-chat-2025-10-03"
+  - "gpt-5.1-chat"
+  - "gpt-5.1-chat-2025-11-13"
+  - "gpt-5.2-chat"
+  - "gpt-5.2-chat-2025-12-11"
+  - "gpt-5.2-chat-2026-02-10"
+  - "gpt-5.3-chat"
+  - "gpt-5.3-chat-2026-03-03"
+  - "sora-2"
+  - "sora-2-2025-10-06"
+  - "sora-2-2025-12-08"
+  - "o1-preview"
+  - "gpt-4.5-preview"
+  - "gpt-4o-realtime-preview"
+  - "gpt-4o-realtime-preview-2024-10-01"
+  - "gpt-35-turbo"
+  - "gpt-35-turbo-0301"
+  - "gpt-35-turbo-0613"
+  - "gpt-4"
+  - "gpt-4-0314"
+  - "gpt-4-32k"
+  - "gpt-4-32k-0314"
+  - "gpt-4-0613"
+  - "gpt-4-32k-0613"
+  - "gpt-35-turbo-16k"
+  - "gpt-35-turbo-16k-0613"
+  - "babbage-002"
+  - "davinci-002"
+  - "dall-e-2"
+entries:
+  - version: "gpt-4.1"
+    date: 2027-04-14
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-4.1-2025-04-14"
+    date: 2027-04-14
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-4.1-mini"
+    date: 2027-04-14
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-6-luna, or to gpt-5-mini for a Regional deployment."
+    last_verified: 2026-12-24
+  - version: "gpt-4.1-mini-2025-04-14"
+    date: 2027-04-14
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-6-luna, or to gpt-5-mini for a Regional deployment."
+    last_verified: 2026-12-24
+  - version: "gpt-4.1-nano"
+    date: 2027-04-14
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-4.1-nano-2025-04-14"
+    date: 2027-04-14
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-4o"
+    date: 2027-04-14
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-6-luna, or to gpt-5.1 for a Regional deployment. Some versions retire earlier: check the version of your deployment."
+    last_verified: 2026-12-24
+  - version: "gpt-4o-2024-05-13"
+    date: 2027-01-14
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-5.1."
+    last_verified: 2026-12-24
+  - version: "gpt-4o-2024-08-06"
+    date: 2027-04-14
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-6-luna, or to gpt-5.1 for a Regional deployment."
+    last_verified: 2026-12-24
+  - version: "gpt-4o-2024-11-20"
+    date: 2027-04-14
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-6-luna, or to gpt-5.1 for a Regional deployment."
+    last_verified: 2026-12-24
+  - version: "gpt-4o-mini"
+    date: 2027-04-14
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-6-luna, or to gpt-5-mini for a Regional deployment."
+    last_verified: 2026-12-24
+  - version: "gpt-4o-mini-2024-07-18"
+    date: 2027-04-14
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-6-luna, or to gpt-5-mini for a Regional deployment."
+    last_verified: 2026-12-24
+  - version: "gpt-4o-mini-transcribe"
+    date: 2027-06-15
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-transcribe or gpt-live-transcribe. Some versions retire earlier: check the version of your deployment."
+    last_verified: 2026-12-24
+  - version: "gpt-4o-mini-transcribe-2025-03-20"
+    date: 2027-01-20
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-live-transcribe or gpt-transcribe."
+    last_verified: 2026-12-24
+  - version: "gpt-4o-mini-transcribe-2025-12-15"
+    date: 2027-06-15
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-transcribe or gpt-live-transcribe."
+    last_verified: 2026-12-24
+  - version: "gpt-4o-mini-tts"
+    date: 2027-06-15
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to Azure Text to speech. Some versions retire earlier: check the version of your deployment."
+    last_verified: 2026-12-24
+  - version: "gpt-4o-mini-tts-2025-03-20"
+    date: 2027-01-20
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to Azure Text to speech."
+    last_verified: 2026-12-24
+  - version: "gpt-4o-mini-tts-2025-12-15"
+    date: 2027-06-15
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to Azure Text to speech."
+    last_verified: 2026-12-24
+  - version: "gpt-4o-transcribe"
+    date: 2027-02-26
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-transcribe or gpt-live-transcribe."
+    last_verified: 2026-12-24
+  - version: "gpt-4o-transcribe-2025-03-20"
+    date: 2027-02-26
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-transcribe or gpt-live-transcribe."
+    last_verified: 2026-12-24
+  - version: "gpt-4o-transcribe-diarize"
+    date: 2027-04-15
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to Azure Transcribe."
+    last_verified: 2026-12-24
+  - version: "gpt-4o-transcribe-diarize-2025-10-15"
+    date: 2027-04-15
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to Azure Transcribe."
+    last_verified: 2026-12-24
+  - version: "gpt-5"
+    date: 2027-02-09
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5-2025-08-07"
+    date: 2027-02-09
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5-codex"
+    date: 2027-03-17
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5-codex-2025-09-15"
+    date: 2027-03-17
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5-mini"
+    date: 2027-07-13
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5-mini-2025-08-07"
+    date: 2027-07-13
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5-nano"
+    date: 2027-02-09
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5-nano-2025-08-07"
+    date: 2027-02-09
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5-pro"
+    date: 2027-04-07
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5-pro-2025-10-06"
+    date: 2027-04-07
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.1"
+    date: 2027-07-13
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.1-2025-11-13"
+    date: 2027-07-13
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.1-codex"
+    date: 2027-05-15
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.1-codex-2025-11-13"
+    date: 2027-05-15
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.1-codex-max"
+    date: 2027-05-18
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.1-codex-max-2025-12-04"
+    date: 2027-05-18
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.1-codex-mini"
+    date: 2027-05-15
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.1-codex-mini-2025-11-13"
+    date: 2027-05-15
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.2"
+    date: 2027-06-08
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.2-2025-12-11"
+    date: 2027-06-08
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.2-codex"
+    date: 2027-07-13
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.2-codex-2026-01-14"
+    date: 2027-07-13
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.3-codex"
+    date: 2027-08-24
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.3-codex-2026-02-24"
+    date: 2027-08-24
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.4"
+    date: 2027-09-02
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.4-2026-03-05"
+    date: 2027-09-02
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.4-mini"
+    date: 2027-09-21
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.4-mini-2026-03-17"
+    date: 2027-09-21
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.4-nano"
+    date: 2027-09-21
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.4-nano-2026-03-17"
+    date: 2027-09-21
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.4-pro"
+    date: 2027-09-07
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.4-pro-2026-03-05"
+    date: 2027-09-07
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.5"
+    date: 2027-10-26
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.5-2026-04-24"
+    date: 2027-10-26
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.6-luna"
+    date: 2028-01-11
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.6-luna-2026-07-09"
+    date: 2028-01-11
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.6-sol"
+    date: 2028-01-11
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.6-sol-2026-07-09"
+    date: 2028-01-11
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.6-terra"
+    date: 2028-01-11
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-5.6-terra-2026-07-09"
+    date: 2028-01-11
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-6-astra"
+    date: 2028-01-11
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-6-astra-2026-09-03"
+    date: 2028-01-11
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-6-luna"
+    date: 2028-03-11
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-6-luna-2026-09-22"
+    date: 2028-03-11
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-6-sol"
+    date: 2028-03-11
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-6-sol-2026-09-22"
+    date: 2028-03-11
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-6.1-sol"
+    date: 2028-03-11
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-6.1-sol-2026-09-29"
+    date: 2028-03-11
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-6.1-terra"
+    date: 2027-10-26
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-6.1-terra-2026-10-26"
+    date: 2027-10-26
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-audio"
+    date: 2027-03-02
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-audio-1.5."
+    last_verified: 2026-12-24
+  - version: "gpt-audio-2025-08-28"
+    date: 2027-03-02
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-audio-1.5."
+    last_verified: 2026-12-24
+  - version: "gpt-audio-1.5"
+    date: 2027-08-24
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-audio-1.5-2026-02-23"
+    date: 2027-08-24
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-audio-mini"
+    date: 2027-06-15
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-audio-1.5. Some versions retire earlier: check the version of your deployment."
+    last_verified: 2026-12-24
+  - version: "gpt-audio-mini-2025-10-06"
+    date: 2027-04-06
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-audio-1.5."
+    last_verified: 2026-12-24
+  - version: "gpt-audio-mini-2025-12-15"
+    date: 2027-06-15
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-audio-1.5."
+    last_verified: 2026-12-24
+  - version: "gpt-image-1"
+    date: 2026-10-28
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-image-1-2025-04-15"
+    date: 2026-10-28
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-image-1-mini"
+    date: 2027-03-01
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-image-2.6-flare."
+    last_verified: 2026-12-24
+  - version: "gpt-image-1-mini-2025-10-06"
+    date: 2027-03-01
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-image-2.6-flare."
+    last_verified: 2026-12-24
+  - version: "gpt-image-1.5"
+    date: 2027-03-01
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-image-2.6-flare."
+    last_verified: 2026-12-24
+  - version: "gpt-image-1.5-2025-12-16"
+    date: 2027-03-01
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-image-2.6-flare."
+    last_verified: 2026-12-24
+  - version: "gpt-image-2"
+    date: 2027-03-01
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-image-2.6-flare or gpt-image-2.6-sunburst."
+    last_verified: 2026-12-24
+  - version: "gpt-image-2-2026-04-21"
+    date: 2027-03-01
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-image-2.6-flare or gpt-image-2.6-sunburst."
+    last_verified: 2026-12-24
+  - version: "gpt-image-2.5-flare"
+    date: 2027-09-09
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-image-2.5-flare-2026-09-09"
+    date: 2027-09-09
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-image-2.5-sunburst"
+    date: 2027-09-09
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-image-2.5-sunburst-2026-09-09"
+    date: 2027-09-09
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-image-2.6-flare"
+    date: 2027-11-04
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-image-2.6-flare-2026-11-04"
+    date: 2027-11-04
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-image-2.6-sunburst"
+    date: 2027-11-04
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-image-2.6-sunburst-2026-11-04"
+    date: 2027-11-04
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-live-transcribe"
+    date: 2028-02-01
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-live-transcribe-2026-07-28"
+    date: 2028-02-01
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-realtime"
+    date: 2027-03-02
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-realtime-2.1."
+    last_verified: 2026-12-24
+  - version: "gpt-realtime-2025-08-28"
+    date: 2027-03-02
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-realtime-2.1."
+    last_verified: 2026-12-24
+  - version: "gpt-realtime-2"
+    date: 2027-01-20
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-realtime-2.1."
+    last_verified: 2026-12-24
+  - version: "gpt-realtime-2-2026-05-06"
+    date: 2027-01-20
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-realtime-2.1."
+    last_verified: 2026-12-24
+  - version: "gpt-realtime-mini"
+    date: 2027-06-15
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-realtime-2.1-mini. Some versions retire earlier: check the version of your deployment."
+    last_verified: 2026-12-24
+  - version: "gpt-realtime-mini-2025-10-06"
+    date: 2027-04-06
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-realtime-2.1-mini."
+    last_verified: 2026-12-24
+  - version: "gpt-realtime-mini-2025-12-15"
+    date: 2027-06-15
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-realtime-2.1-mini."
+    last_verified: 2026-12-24
+  - version: "gpt-realtime-translate"
+    date: 2027-11-09
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-realtime-translate-2026-05-06"
+    date: 2027-11-09
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-realtime-whisper"
+    date: 2027-11-09
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-realtime-whisper-2026-05-06"
+    date: 2027-11-09
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to a model Azure still offers; the source lists them."
+    last_verified: 2026-12-24
+  - version: "o1"
+    date: 2026-11-19
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-24
+  - version: "o1-2024-12-17"
+    date: 2026-11-19
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-24
+  - version: "o1-pro"
+    date: 2026-11-19
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-24
+  - version: "o1-pro-2025-03-19"
+    date: 2026-11-19
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-24
+  - version: "o3"
+    date: 2026-11-19
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-24
+  - version: "o3-2025-04-16"
+    date: 2026-11-19
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-24
+  - version: "o3-deep-research"
+    date: 2026-11-19
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-24
+  - version: "o3-deep-research-2025-06-26"
+    date: 2026-11-19
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-24
+  - version: "o3-mini"
+    date: 2026-11-19
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-5.6-terra."
+    last_verified: 2026-12-24
+  - version: "o3-mini-2025-01-31"
+    date: 2026-11-19
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-5.6-terra."
+    last_verified: 2026-12-24
+  - version: "o3-pro"
+    date: 2026-11-19
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-24
+  - version: "o3-pro-2025-06-10"
+    date: 2026-11-19
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-5.6-sol."
+    last_verified: 2026-12-24
+  - version: "o4-mini"
+    date: 2026-11-19
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-5.6-terra."
+    last_verified: 2026-12-24
+  - version: "o4-mini-2025-04-16"
+    date: 2026-11-19
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule
+    fix: "Move to gpt-5.6-terra."
+    last_verified: 2026-12-24
+  - version: "gpt-5-chat"
+    date: 2026-06-29
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-chat-latest."
+    last_verified: 2026-12-24
+  - version: "gpt-5-chat-2025-08-07"
+    date: 2026-06-29
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-chat-latest."
+    last_verified: 2026-12-24
+  - version: "gpt-5-chat-2025-10-03"
+    date: 2026-06-29
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-chat-latest."
+    last_verified: 2026-12-24
+  - version: "gpt-5.1-chat"
+    date: 2026-06-29
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-chat-latest."
+    last_verified: 2026-12-24
+  - version: "gpt-5.1-chat-2025-11-13"
+    date: 2026-06-29
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-chat-latest."
+    last_verified: 2026-12-24
+  - version: "gpt-5.2-chat"
+    date: 2026-06-29
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-chat-latest."
+    last_verified: 2026-12-24
+  - version: "gpt-5.2-chat-2025-12-11"
+    date: 2026-06-29
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-chat-latest."
+    last_verified: 2026-12-24
+  - version: "gpt-5.2-chat-2026-02-10"
+    date: 2026-06-29
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-chat-latest."
+    last_verified: 2026-12-24
+  - version: "gpt-5.3-chat"
+    date: 2026-06-29
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-chat-latest."
+    last_verified: 2026-12-24
+  - version: "gpt-5.3-chat-2026-03-03"
+    date: 2026-06-29
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-chat-latest."
+    last_verified: 2026-12-24
+  - version: "sora-2"
+    date: 2026-11-02
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to a model Azure still offers; Microsoft's model retirement schedule lists them."
+    last_verified: 2026-12-24
+  - version: "sora-2-2025-10-06"
+    date: 2026-07-15
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to a model Azure still offers; Microsoft's model retirement schedule lists them."
+    last_verified: 2026-12-24
+  - version: "sora-2-2025-12-08"
+    date: 2026-11-02
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to a model Azure still offers; Microsoft's model retirement schedule lists them."
+    last_verified: 2026-12-24
+  - version: "o1-preview"
+    date: 2025-07-28
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to a model Azure still offers; Microsoft's model retirement schedule lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-4.5-preview"
+    date: 2025-07-14
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-4.1."
+    last_verified: 2026-12-24
+  - version: "gpt-4o-realtime-preview"
+    date: 2025-03-26
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to a model Azure still offers; Microsoft's model retirement schedule lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-4o-realtime-preview-2024-10-01"
+    date: 2025-03-26
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to a model Azure still offers; Microsoft's model retirement schedule lists them."
+    last_verified: 2026-12-24
+  - version: "gpt-35-turbo"
+    date: 2025-02-13
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-4o-mini."
+    last_verified: 2026-12-24
+  - version: "gpt-35-turbo-0301"
+    date: 2025-02-13
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-4o-mini."
+    last_verified: 2026-12-24
+  - version: "gpt-35-turbo-0613"
+    date: 2025-02-13
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-4o-mini."
+    last_verified: 2026-12-24
+  - version: "gpt-4"
+    date: 2025-06-06
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-4o."
+    last_verified: 2026-12-24
+  - version: "gpt-4-0314"
+    date: 2025-06-06
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-4o."
+    last_verified: 2026-12-24
+  - version: "gpt-4-32k"
+    date: 2025-06-06
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-4o."
+    last_verified: 2026-12-24
+  - version: "gpt-4-32k-0314"
+    date: 2025-06-06
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-4o."
+    last_verified: 2026-12-24
+  - version: "gpt-4-0613"
+    date: 2025-06-06
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-4o."
+    last_verified: 2026-12-24
+  - version: "gpt-4-32k-0613"
+    date: 2025-06-06
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-4o."
+    last_verified: 2026-12-24
+  - version: "gpt-35-turbo-16k"
+    date: 2025-04-30
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-4.1-mini."
+    last_verified: 2026-12-24
+  - version: "gpt-35-turbo-16k-0613"
+    date: 2025-04-30
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to gpt-4.1-mini."
+    last_verified: 2026-12-24
+  - version: "babbage-002"
+    date: 2025-01-27
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to a model Azure still offers; Microsoft's model retirement schedule lists them."
+    last_verified: 2026-12-24
+  - version: "davinci-002"
+    date: 2025-01-27
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to a model Azure still offers; Microsoft's model retirement schedule lists them."
+    last_verified: 2026-12-24
+  - version: "dall-e-2"
+    date: 2025-01-27
+    status: retirement
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+    fix: "Move to a model Azure still offers; Microsoft's model retirement schedule lists them."
+    last_verified: 2026-12-24
