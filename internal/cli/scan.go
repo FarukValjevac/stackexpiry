@@ -86,7 +86,11 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 		return 1
 	}
 	defer func() { _ = os.RemoveAll(tmp) }()
-	srcs, errs := sources.Fetch(ctx, entries, tmp)
+	status := newProgress(stderr)
+	stderr = status
+	srcs, errs := sources.Fetch(ctx, entries, tmp, func(n, total int) {
+		status.show(fmt.Sprintf("fetching %d/%d repositories", n, total))
+	})
 	for _, e := range errs {
 		fmt.Fprintln(stderr, "warning:", e)
 	}
@@ -104,6 +108,9 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 	var systems []report.System
 	var all []match.Result
 	for _, src := range srcs {
+		if !*offline {
+			status.show("reading endoflife.date")
+		}
 		results, problems := scan.Scan(ctx, os.DirFS(src.Dir), products, now(), exclude)
 		for _, p := range problems {
 			fmt.Fprintln(stderr, "warning:", src.Name+":", p)
@@ -116,6 +123,7 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 			all = append(all, r)
 		}
 	}
+	status.clear()
 	scan.Sort(all)
 	shown, later := all, []match.Result(nil)
 	if !until.IsZero() {

@@ -11,7 +11,12 @@ func colorOn(noColor bool, stdout io.Writer) bool {
 	if noColor || os.Getenv("NO_COLOR") != "" {
 		return false
 	}
-	f, ok := stdout.(*os.File)
+	return terminal(stdout)
+}
+
+// terminal reports whether w is a terminal that understands ANSI escape codes; tests replace it.
+var terminal = func(w io.Writer) bool {
+	f, ok := w.(*os.File)
 	if !ok {
 		return false
 	}

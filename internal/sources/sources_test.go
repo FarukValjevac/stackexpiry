@@ -29,9 +29,15 @@ func TestIsGit(t *testing.T) {
 
 func TestFetch(t *testing.T) {
 	repo := "file://" + testkit.GitRepo(t, "../cli/testdata/scan-project")
-	srcs, errs := Fetch(context.Background(), []string{".", repo, "nothing-here"}, t.TempDir())
-	if len(srcs) != 2 || srcs[0].Dir != "." || srcs[1].Name != repo || len(errs) != 1 {
+	var calls [][2]int
+	srcs, errs := Fetch(context.Background(), []string{".", repo, "nothing-here", repo}, t.TempDir(), func(n, total int) {
+		calls = append(calls, [2]int{n, total})
+	})
+	if len(srcs) != 3 || srcs[0].Dir != "." || srcs[1].Name != repo || len(errs) != 1 {
 		t.Fatalf("srcs %+v, errs %v", srcs, errs)
+	}
+	if want := [][2]int{{1, 2}, {2, 2}}; !slices.Equal(calls, want) {
+		t.Errorf("progress calls %v, want %v: only Git URLs count", calls, want)
 	}
 }
 
