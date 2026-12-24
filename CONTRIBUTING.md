@@ -171,20 +171,21 @@ withdrawn entry needs an issue too, but no version bump. Adding an entry, fixing
 - Pull requests are squash merged: your commits become one commit on `main`, titled with the pull request's
   title, so give the pull request a prefixed title.
 - Pull requests merge by themselves once the required checks pass (D32): the maintainer turns on auto-merge after
-  reviewing yours. Dependabot and the scheduled data refreshes turn it on themselves. The release pull request is
-  merged by hand.
+  reviewing yours. Dependabot and the scheduled data refreshes turn it on themselves. The release pull request
+  merges once the maintainer has approved it and CI is green (D40).
 
 ## Releases
 
 A release starts from the release pull request (D30). The `release-please` workflow keeps one pull request titled
 `chore: release x.y.z` up to date with every merged `feat:` and `fix:` pull request: the next version, `CHANGELOG.md`
-and the versions in the README's examples. It also starts CI on that pull request. To release, the maintainer merges
-the release pull request. release-please then creates the tag, publishes the GitHub release with the notes and
-starts the release workflow on the tag (D39). Nothing is published by hand, and only the maintainer merges that pull
-request; pushing a tag starts nothing (the fallback: run the workflow from the Actions tab on the tag). The release
-workflow builds the binaries with GoReleaser
-(`.goreleaser.yaml`), attaches them to the GitHub release, updates the Homebrew cask in
-[homebrew-tap](https://github.com/FarukValjevac/homebrew-tap) and pushes the winget manifests to [the winget-pkgs
+and the versions in the README's examples. It also starts CI on that pull request. To release, the maintainer approves
+the release pull request (Files changed, Review changes, Approve). The `release-approval` workflow waits for CI on the
+approved commit and merges it (D40). If the pull request changes before that, it needs a new approval. release-please
+then creates the tag, publishes the GitHub release with the notes and starts the release workflow on the tag (D39).
+Nothing is published by hand. Two fallbacks: the maintainer can merge the release pull request by hand, and the
+release workflow can be run on a tag from the Actions tab; pushing a tag starts nothing. The release workflow
+builds the binaries with GoReleaser (`.goreleaser.yaml`), attaches them to the GitHub release, updates the Homebrew cask
+in [homebrew-tap](https://github.com/FarukValjevac/homebrew-tap) and pushes the winget manifests to [the winget-pkgs
 fork](https://github.com/FarukValjevac/winget-pkgs). From v1.0.0 on, the `winget-queue` workflow checks
 `microsoft/winget-pkgs` every day (D31, D33): once no stackexpiry pull request is open there and the newest version
 is not in winget yet, it opens an issue in this repository with a link that opens the pull request from the fork
