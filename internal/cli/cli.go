@@ -49,6 +49,9 @@ const usage = `Usage:
   stackexpiry registry check [dir]
       Validate the deadline files (default: registry).
 
+  stackexpiry completion bash|zsh|fish
+      Print a script that completes commands, flags and their values with the Tab key.
+
   stackexpiry --version
       Print the version.
 `
@@ -82,6 +85,8 @@ func Run(args []string, stdout, stderr io.Writer) int {
 		return deadlinesCmd(args[1:], stdout, stderr)
 	case "report":
 		return reportCmd(args[1:], stdout, stderr)
+	case "completion":
+		return completion(args[1:], stdout, stderr)
 	case "scan":
 		return scanCmd(args[1:], stdout, stderr)
 	}

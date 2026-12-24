@@ -49,6 +49,12 @@ func TestRun(t *testing.T) {
 		{"registry problem count", []string{"registry", "check", "testdata/registry-broken"}, 1, "2 problems", ""},
 		{"registry missing folder", []string{"registry", "check", "testdata/nothing-here"}, 1, "", "no registry folder"},
 		{"registry without check", []string{"registry"}, 2, "", "Usage:"},
+		{"completion bash", []string{"completion", "bash"}, 0, "text json sarif markdown", ""},
+		{"completion zsh", []string{"completion", "zsh"}, 0, "text json sarif markdown", ""},
+		{"completion fish", []string{"completion", "fish"}, 0, "text json sarif markdown", ""},
+		{"completion without shell", []string{"completion"}, 2, "", "Usage:"},
+		{"completion for unknown shell", []string{"completion", "tcsh"}, 2, "", "Usage:"},
+		{"completion for two shells", []string{"completion", "bash", "zsh"}, 2, "", "Usage:"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

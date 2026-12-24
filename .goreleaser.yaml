@@ -45,9 +45,13 @@ homebrew_casks:
       name: github-actions[bot]
       email: 41898282+github-actions[bot]@users.noreply.github.com
     commit_msg_template: "chore: stackexpiry {{ .Tag }}"
-    # The binaries are not signed by Apple; without this, macOS refuses to run a downloaded one.
+    # Runs "stackexpiry completion bash" (then zsh and fish) on install and puts the scripts where each shell looks.
+    generate_completions_from_executable:
+      args: [completion]
+    # The binaries are not signed by Apple; without this, macOS refuses to run a downloaded one. It runs before the
+    # installation, because Homebrew runs the binary for the completions before any "post" step.
     hooks:
-      post:
+      pre:
         install_steps: |
           on_macos do
             run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/stackexpiry"]
