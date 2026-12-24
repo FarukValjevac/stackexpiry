@@ -1,9 +1,9 @@
 name: release-please
 
 # Keeps one release pull request ("chore: release x.y.z") up to date with the merged feat: and fix: commits: the
-# version, CHANGELOG.md and the versions in the README. The maintainer's approval of it is the go for a release (D40):
-# release-approval.yml merges it and starts this workflow again, which publishes the GitHub release with its tag and
-# starts the release workflow on that tag (D39).
+# version, CHANGELOG.md and the versions in the README. Merging it is the go for a release: this
+# workflow then publishes the GitHub release with its tag and starts the release workflow on that tag (D39). An agent
+# merges it after a review (D41), or release-approval.yml does after the maintainer's approval (D40).
 on:
   push:
     branches: [main]

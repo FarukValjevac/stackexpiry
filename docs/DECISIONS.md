@@ -207,3 +207,8 @@ D30, D36 and D39. His approving review on GitHub is the go for a release: the `r
 on the approved commit, merges it and starts release-please, which publishes as in D39. There is no second approval.
 Only the approved commit is merged, so a release pull request that changed afterwards needs a new approval. Approving
 stays Faruk's own step and is never left to an agent (D21). `main` still requires a pull request and green checks.
+
+**D41, 24 Dec 2026: An agent merges the reviewed release pull request.** Decided by Faruk; amends D21, D30, D39 and
+D40. A finished release no longer waits for Faruk: an agent merges the release pull request once it has been reviewed
+and every check on its newest commit is green. release-please then publishes as in D39. Faruk's approving review still
+merges it too (D40). Nobody pushes a tag or publishes a release by hand.
