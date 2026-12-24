@@ -1,0 +1,47 @@
+name: release-approval
+
+# The maintainer's approving review on the release pull request is the go for a release (D40). This workflow waits
+# for CI on the approved commit, merges it and starts release-please, which publishes the release. If the pull
+# request changes after the approval, nothing is merged and the new version needs its own approval.
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  contents: read
+
+jobs:
+  merge:
+    if: >-
+      github.event.review.state == 'approved' &&
+      github.event.review.user.login == github.repository_owner &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.ref == 'release-please--branches--main' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # merge
+      pull-requests: write # merge
+      actions: write # read the CI run and start release-please
+      checks: read # gh run watch reads the annotations of the CI run
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.review.commit_id }}
+    steps:
+      # release-please.yml starts CI on the release pull request with a workflow_dispatch.
+      - name: Wait for CI on the approved commit
+        run: |
+          for _ in $(seq 30); do
+            run=$(gh run list --workflow ci.yml --event workflow_dispatch --commit "$SHA" --limit 1 --json databaseId --jq '.[].databaseId')
+            [ -n "$run" ] && break
+            sleep 10
+          done
+          [ -n "$run" ] || { echo "::error::No CI run for $SHA: run the ci workflow on the release branch, then re-run this job."; exit 1; }
+          gh run watch "$run" --exit-status --interval 30
+      - name: Merge the approved commit
+        run: gh pr merge "$PR" --squash --match-head-commit "$SHA"
+      # A merge with the built-in token starts no workflow, but a workflow_dispatch does.
+      - name: Start release-please, which publishes the release
+        run: gh workflow run release-please.yml --ref main

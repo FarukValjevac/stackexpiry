@@ -65,9 +65,11 @@ Go downloads the toolchain pinned in `go.mod`; the linter and govulncheck are pi
   only by `*/*.yaml`, so keep files at `registry/<area>/<product>.yaml`.
 - GitHub's GraphQL API (`gh project`, `gh pr checks`) has a secondary rate limit: don't move many board items in a
   burst; `gh api` REST calls and `gh run watch` keep working when it hits.
-- Releases (D21, D30, D39): the agent never pushes a tag or publishes a release. The `release-please` workflow
-  keeps a `chore: release x.y.z` pull request up to date; Faruk merges it, and release-please then creates the tag,
-  publishes the release and starts the release workflow (D39). Never merge the release pull request.
+- Releases (D21, D30, D39, D40): the agent never pushes a tag or publishes a release. The `release-please` workflow
+  keeps a `chore: release x.y.z` pull request up to date. Faruk's approving review on it starts everything: the
+  `release-approval` workflow merges it once CI is green, and release-please then creates the tag, publishes the
+  release and starts the release workflow. Never approve or merge the release pull request, also not when you are
+  signed in with Faruk's account: an approval from it publishes.
   Afterwards, check the release, the Homebrew cask and the winget branch.
 - `main` is protected: changes go through a pull request with green `test` and `lint` checks; no approval
   review is required (D36). Merge by turning on auto-merge (`gh pr merge --auto --squash`), not with the admin bypass.

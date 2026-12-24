@@ -201,3 +201,9 @@ were left for ten days (v1.3.2, v1.4.0 and v1.5.0), so merged work did not reach
 the release with its tag when the release pull request is merged, and starts the release workflow on that tag; no
 draft is created. Merging the release pull request stays Faruk's own step and is never automated or left to an agent
 (D21). The Marketplace box is ticked by hand afterwards, because GitHub offers no API for it.
+
+**D40, 24 Dec 2026: Faruk's approval of the release pull request merges and publishes it.** Decided by Faruk; amends
+D30, D36 and D39. His approving review on GitHub is the go for a release: the `release-approval` workflow waits for CI
+on the approved commit, merges it and starts release-please, which publishes as in D39. There is no second approval.
+Only the approved commit is merged, so a release pull request that changed afterwards needs a new approval. Approving
+stays Faruk's own step and is never left to an agent (D21). `main` still requires a pull request and green checks.
