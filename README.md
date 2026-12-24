@@ -46,13 +46,13 @@ You can also download a binary for Linux, macOS or Windows from the
 folder on your `PATH`. `checksums.txt` on the release page lists the SHA-256 of every file.
 
 Releases after v1.5.0 also have `.deb` and `.rpm` packages for Linux. Download the one for your system from the same
-page and run the line below in the download folder; on ARM, use `arm64` instead of `amd64`. To update, install the
-package of a newer release the same way.
+page and run the line below in the download folder, with the version you downloaded; on ARM, use `arm64` instead of
+`amd64`. To update, install the package of a newer release the same way.
 
 | System | Command |
 | --- | --- |
-| Debian, Ubuntu | `sudo dpkg -i stackexpiry_*_linux_amd64.deb` |
-| Fedora, RHEL, openSUSE | `sudo rpm -U stackexpiry_*_linux_amd64.rpm` |
+| Debian, Ubuntu | `sudo dpkg -i stackexpiry_<version>_linux_amd64.deb` |
+| Fedora, RHEL | `sudo dnf install ./stackexpiry_<version>_linux_amd64.rpm` |
 
 With `go install`, the binary lands in `$(go env GOPATH)/bin`, usually `~/go/bin`. If your shell then says
 `command not found`, add that folder to your `PATH` (for zsh: `echo 'export PATH="$HOME/go/bin:$PATH"' >> ~/.zshrc`,
