@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.6.0](https://github.com/FarukValjevac/stackexpiry/compare/v1.5.0...v1.6.0) (2026-12-24)
+
+
+### Features
+
+* .deb and .rpm packages for Linux ([#320](https://github.com/FarukValjevac/stackexpiry/issues/320)) ([9f4344e](https://github.com/FarukValjevac/stackexpiry/commit/9f4344e724106933a63b22ac569afcd9760cd616))
+* group, colour and sum up the scan report in a terminal ([#316](https://github.com/FarukValjevac/stackexpiry/issues/316)) ([535c7bc](https://github.com/FarukValjevac/stackexpiry/commit/535c7bcf9c8fb3a406f1ec9f005b3fc35321addb))
+* retirement dates of OpenAI models on Azure OpenAI ([#321](https://github.com/FarukValjevac/stackexpiry/issues/321)) ([60eaf72](https://github.com/FarukValjevac/stackexpiry/commit/60eaf72ff9a151701c3a8f4fba7ef52b50d0e711))
+* shell completion for bash, zsh and fish ([#319](https://github.com/FarukValjevac/stackexpiry/issues/319)) ([8a610ba](https://github.com/FarukValjevac/stackexpiry/commit/8a610ba05ac197a20f87d6f074b9934d9c657e4f))
+* show progress in a terminal while a scan loads its data ([#318](https://github.com/FarukValjevac/stackexpiry/issues/318)) ([77d83e4](https://github.com/FarukValjevac/stackexpiry/commit/77d83e4a6ba126392b395de46a770c4d40f86d30))
+
+
+### Bug Fixes
+
+* match versions in deadline files exactly ([#322](https://github.com/FarukValjevac/stackexpiry/issues/322)) ([a6edac2](https://github.com/FarukValjevac/stackexpiry/commit/a6edac2cd1c0401c67aef73391cb2cd927e2502e))
+
 ## [1.5.0](https://github.com/FarukValjevac/stackexpiry/compare/v1.4.0...v1.5.0) (2026-12-14)
 
 
