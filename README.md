@@ -74,7 +74,9 @@ stackexpiry help                     # all commands and flags
 stackexpiry --version                # the installed version
 ```
 
-A scan looks like this:
+In a terminal, `scan` groups the rows by state (ended, due, later, no date, unmatched), marks ended, due and later with
+a colour and a symbol, and ends with a summary that also counts the versions outside the window. Pipes, files and CI
+logs get the plain table, which looks like this:
 
 ```
 $ stackexpiry scan

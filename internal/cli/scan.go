@@ -127,9 +127,12 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 	case "sarif":
 		err = report.SARIF(stdout, systems, until, now(), currentVersion())
 	case "markdown":
-		err = write(stdout, shown, later, until, report.Markdown)
+		err = write(stdout, shown, later, until, report.Style{}, report.Markdown)
 	default:
-		err = write(stdout, shown, later, until, report.Style{On: colorOn(*noColor, stdout)}.Text)
+		style := report.Style{On: colorOn(*noColor, stdout)}
+		err = write(stdout, shown, later, until, style, func(w io.Writer, results []match.Result, now time.Time) error {
+			return style.Text(w, results, until, now)
+		})
 	}
 	if err != nil {
 		fmt.Fprintln(stderr, err)
@@ -151,8 +154,10 @@ func readList(name string) ([]string, error) {
 	return sources.ReadList(f)
 }
 
-// write prints the rows in the window, then one line for the rest.
-func write(w io.Writer, shown, later []match.Result, until time.Time, table func(io.Writer, []match.Result, time.Time) error) error {
+// write prints the rows in the window, the summary when style is on, then one line for the rest.
+func write(w io.Writer, shown, later []match.Result, until time.Time, style report.Style,
+	table func(io.Writer, []match.Result, time.Time) error,
+) error {
 	if len(shown) == 0 && len(later) > 0 {
 		if _, err := fmt.Fprintf(w, "Nothing ends by %s.\n", until.Format(time.DateOnly)); err != nil {
 			return err
@@ -160,6 +165,7 @@ func write(w io.Writer, shown, later []match.Result, until time.Time, table func
 	} else if err := table(w, shown, now()); err != nil {
 		return err
 	}
+	style.Summary(w, slices.Concat(shown, later), until, now())
 	return report.Later(w, len(later), until)
 }
 

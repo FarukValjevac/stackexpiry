@@ -52,39 +52,44 @@ func rows(results []match.Result, now time.Time) (rs []row, sources [][2]string)
 
 // Text writes results as a table, in the order given, then the source of every date.
 func Text(w io.Writer, results []match.Result, now time.Time) error {
-	return Style{}.Text(w, results, now)
-}
-
-// Text writes results as Text does, styled for a terminal when s.On is true.
-func (s Style) Text(w io.Writer, results []match.Result, now time.Time) error {
 	if len(results) == 0 {
 		_, err := fmt.Fprintln(w, "No runtime versions found.")
 		return err
 	}
 	rs, sources := rows(results, now)
-	var table strings.Builder
-	tw := tabwriter.NewWriter(&table, 0, 0, 2, ' ', 0)
-	fmt.Fprintln(tw, "End of life\tStatus\tUses\tFound\tWhere\tConfidence")
-	for _, r := range rs {
-		fmt.Fprintf(tw, "%s\t%s\t%s\t%s\t%s\t%s\n", r.end, r.status, r.uses, r.found, r.where, r.confidence)
-	}
-	if err := tw.Flush(); err != nil {
+	lines, err := table(rs)
+	if err != nil {
 		return err
 	}
-	// The fix goes under its row once the columns are aligned: a line without tabs would end the column block.
-	lines := strings.SplitAfter(table.String(), "\n")
-	fmt.Fprintln(w, s.Bold(strings.TrimSuffix(lines[0], "\n")))
+	fmt.Fprintln(w, lines[0])
 	for i, r := range rs {
-		fmt.Fprint(w, lines[i+1])
+		fmt.Fprintln(w, lines[i+1])
 		if r.fix != "" {
 			fmt.Fprintln(w, "  fix: "+r.fix)
 		}
 	}
-	tw = tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
+	return writeSources(w, sources, Style{})
+}
+
+// table aligns the columns and returns the header line, then one line per row. The fix is left out: it goes under its
+// row once the columns are aligned, because a line without tabs would end the column block.
+func table(rs []row) ([]string, error) {
+	var b strings.Builder
+	tw := tabwriter.NewWriter(&b, 0, 0, 2, ' ', 0)
+	fmt.Fprintln(tw, "End of life\tStatus\tUses\tFound\tWhere\tConfidence")
+	for _, r := range rs {
+		fmt.Fprintf(tw, "%s\t%s\t%s\t%s\t%s\t%s\n", r.end, r.status, r.uses, r.found, r.where, r.confidence)
+	}
+	err := tw.Flush()
+	return strings.Split(b.String(), "\n"), err
+}
+
+func writeSources(w io.Writer, sources [][2]string, style Style) error {
+	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
 	if len(sources) > 0 {
-		fmt.Fprintln(tw, "\n"+s.Bold("Sources:"))
+		fmt.Fprintln(tw, "\n"+style.Bold("Sources:"))
 		for _, s := range sources {
-			fmt.Fprintln(tw, "  "+s[0]+"\t"+s[1])
+			fmt.Fprintln(tw, "  "+s[0]+"\t"+style.Dim(s[1]))
 		}
 	}
 	return tw.Flush()
