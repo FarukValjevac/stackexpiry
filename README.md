@@ -75,8 +75,9 @@ stackexpiry --version                # the installed version
 ```
 
 In a terminal, `scan` groups the rows by state (ended, due, later, no date, unmatched), marks ended, due and later with
-a colour and a symbol, and ends with a summary that also counts the versions outside the window. Pipes, files and CI
-logs get the plain table, which looks like this:
+a colour and a symbol, and ends with a summary that also counts the versions outside the window. While it clones
+repositories or reads endoflife.date, one line on stderr says so and disappears before the results. Pipes, files and CI
+logs get the plain table and no such line:
 
 ```
 $ stackexpiry scan

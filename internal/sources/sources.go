@@ -39,8 +39,15 @@ func IsGit(entry string) bool {
 }
 
 // Fetch makes every entry available as a local folder. Git URLs are cloned shallow into tmp; folders are used as
-// they are. An entry that fails is returned in errs and left out; the others go on.
-func Fetch(ctx context.Context, entries []string, tmp string) (srcs []Source, errs []error) {
+// they are. An entry that fails is returned in errs and left out; the others go on. Before each clone, cloning gets its
+// number and how many Git URLs there are.
+func Fetch(ctx context.Context, entries []string, tmp string, cloning func(n, total int)) (srcs []Source, errs []error) {
+	n, total := 0, 0
+	for _, e := range entries {
+		if IsGit(e) {
+			total++
+		}
+	}
 	for i, e := range entries {
 		if !IsGit(e) {
 			if info, err := os.Stat(e); err != nil || !info.IsDir() {
@@ -50,6 +57,8 @@ func Fetch(ctx context.Context, entries []string, tmp string) (srcs []Source, er
 			srcs = append(srcs, Source{Name: e, Dir: e}) // Repository: the caller reads it with Repository(Dir)
 			continue
 		}
+		n++
+		cloning(n, total)
 		dir := filepath.Join(tmp, strconv.Itoa(i))
 		// The URL is the user's own input and is passed after "--", so git cannot read it as an option.
 		cmd := exec.CommandContext(ctx, "git", "clone", "--depth", "1", "--quiet", "--", e, dir) //nolint:gosec // see above
