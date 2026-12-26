@@ -18,4 +18,6 @@ for _ in $(seq 30); do
 done
 [ -n "$run" ] || { echo "::error::No CI run for $sha, so $branch was not merged."; exit 1; }
 gh run watch "$run" --exit-status --interval 30
-gh pr merge "$branch" --squash --match-head-commit "$sha"
+# GitHub does not delete the branch by itself after a merge with the built-in token. --repo keeps gh from switching
+# branches in the local clone.
+gh pr merge "$branch" --repo "$GITHUB_REPOSITORY" --squash --delete-branch --match-head-commit "$sha"
