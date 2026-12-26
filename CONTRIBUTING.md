@@ -169,8 +169,8 @@ withdrawn entry needs an issue too, but no version bump. Adding an entry, fixing
 - Run `go test ./...` and the linter before you push. CI runs the same commands.
 - Every pull request needs green `test` and `lint` checks before it can be merged (D36). No approval review is
   required; the maintainer still reads every pull request from outside before turning on auto-merge.
-- When an agent has reviewed a new pull request, it posts that review before the merge, as a comment that starts with
-  "Automated review" (D42). It is not the maintainer's own review.
+- When an agent has reviewed a new pull request, it posts a short review on it before the merge, as a pull request
+  review of type "comment" (D42). It is not the maintainer's own review.
 - Pull requests are squash merged: your commits become one commit on `main`, titled with the pull request's
   title, so give the pull request a prefixed title.
 - Pull requests merge by themselves once the required checks pass (D32): the maintainer turns on auto-merge after

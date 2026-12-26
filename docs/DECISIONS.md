@@ -213,8 +213,9 @@ D40. A finished release no longer waits for Faruk: an agent merges the release p
 and every check on its newest commit is green. release-please then publishes as in D39. Faruk's approving review still
 merges it too (D40). Nobody pushes a tag or publishes a release by hand.
 
-**D42, 26 Dec 2026: Automated reviews are posted on the pull request.** Decided by Faruk. Agents review pull requests
+**D42, 26 Dec 2026: Agents post their reviews on the pull request.** Decided by Faruk. Agents review pull requests
 here, but the findings were not visible on GitHub. The review of a new pull request is now posted on it before
-merging, as a pull request review of type "comment". It starts with "Automated review" and gives the real findings and
-what was fixed, or says that nothing was found. It is never worded as if Faruk had reviewed the code, and a review
-that didn't happen is never posted. Older pull requests are not covered, and merging works as before (D36, D41).
+merging, as a pull request review of type "comment". It is short and clear: what was found and fixed, or that nothing
+was found. It never claims that Faruk did the review, and a review that didn't happen is never posted. Older pull
+requests are not covered. Merging works as before (D32, D36, D41), except that auto-merge on a reviewed pull request
+is turned on only after its review is posted.

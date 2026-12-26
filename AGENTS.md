@@ -72,9 +72,9 @@ Go downloads the toolchain pinned in `go.mod`; the linter and govulncheck are pi
   Afterwards, check the release, the Homebrew cask and the winget branch.
 - `main` is protected: changes go through a pull request with green `test` and `lint` checks; no approval
   review is required (D36). Merge by turning on auto-merge (`gh pr merge --auto --squash`), not with the admin bypass.
-- Reviews (D42): post your review of a new pull request on it before you merge it or turn on auto-merge, as a pull
-  request review of type "comment" that starts with "Automated review". List the real findings and what was fixed, or
-  say that nothing was found. Never word it as Faruk's own review, and never post a review that didn't happen.
+- Reviews (D42): when an agent has reviewed a new pull request, post that review on it before you merge it or turn on
+  auto-merge, as a pull request review of type "comment". Keep it short and clear: what was found and fixed, or that
+  nothing was found. Never claim that Faruk did the review, and never post a review that didn't happen.
 - Pull requests are squash merged only (D27): the pull request title becomes the commit title on `main`.
 
 ## Definition of done
