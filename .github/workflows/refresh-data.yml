@@ -17,9 +17,10 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     permissions:
-      contents: write # push the branch
-      pull-requests: write # open the pull request
-      actions: write # start CI on it
+      contents: write # push the branch and merge
+      pull-requests: write # open the pull request and merge it
+      actions: write # start CI on it and read the run
+      checks: read # gh run watch reads the annotations of the CI run
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -33,7 +34,7 @@ jobs:
       - if: steps.diff.outputs.changed == 'true'
         run: go test -count=1 ./...
       - if: steps.diff.outputs.changed == 'true'
-        name: Open the pull request
+        name: Open the pull request and merge it once CI is green
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -50,5 +51,4 @@ jobs:
             --body "Monthly refresh from https://endoflife.date/api/v1/products/full/ with \`go generate ./internal/eol\`. The tests passed in the workflow run, and CI runs on this pull request."; then
             echo "New data is on branch $branch. [Open the pull request]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)" >> "$GITHUB_STEP_SUMMARY"
           fi
-          gh workflow run ci.yml --ref "$branch"
-          gh pr merge --auto --squash "$branch" # merges once the required checks pass (D32)
+          .github/merge-when-green.sh "$branch"

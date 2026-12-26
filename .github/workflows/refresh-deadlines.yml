@@ -16,9 +16,10 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     permissions:
-      contents: write # push the branch
-      pull-requests: write # open the pull request
-      actions: write # start CI on it
+      contents: write # push the branch and merge
+      pull-requests: write # open the pull request and merge it
+      actions: write # start CI on it and read the run
+      checks: read # gh run watch reads the annotations of the CI run
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -37,7 +38,7 @@ jobs:
       - if: steps.diff.outputs.changed == 'true'
         run: go test -count=1 ./...
       - if: steps.diff.outputs.changed == 'true'
-        name: Open the pull request and start CI on it
+        name: Open the pull request and merge it once CI is green
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.diff.outputs.tag }}
@@ -55,7 +56,4 @@ jobs:
           gh pr create --base main --head "$branch" \
             --title "chore: import the crypto deadlines from pq-readiness $TAG" \
             --body "The crypto deadlines changed in pq-readiness $TAG (https://github.com/FarukValjevac/pq-readiness/releases/tag/$TAG). Imported with \`go generate ./internal/deadlines\`; the tests passed in the workflow run, and CI runs on this pull request."
-          # A pull request opened with the built-in token starts no workflows, but a workflow_dispatch does. Its checks
-          # do not count for the pull request, so ci.yml reports the results as commit statuses.
-          gh workflow run ci.yml --ref "$branch"
-          gh pr merge --auto --squash "$branch" # merges once the required checks pass (D32)
+          .github/merge-when-green.sh "$branch"
