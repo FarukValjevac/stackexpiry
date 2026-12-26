@@ -172,8 +172,9 @@ withdrawn entry needs an issue too, but no version bump. Adding an entry, fixing
 - Pull requests are squash merged: your commits become one commit on `main`, titled with the pull request's
   title, so give the pull request a prefixed title.
 - Pull requests merge by themselves once the required checks pass (D32): the maintainer turns on auto-merge after
-  reviewing yours. Dependabot and the scheduled data refreshes turn it on themselves. An agent merges
-  the release pull request once it is reviewed and green (D41); the maintainer's approval merges it too (D40).
+  reviewing yours. Dependabot pull requests turn it on themselves, and the scheduled data refreshes merge once
+  their whole CI run is green. An agent merges the release pull request once it is reviewed and green (D41); the
+  maintainer's approval merges it too (D40).
 
 ## Releases
 
@@ -209,9 +210,10 @@ else, but the listing shows the previous version.
 
 The endoflife.date data built into stackexpiry is refreshed by the `refresh-data` workflow on the 1st of every month,
 or on demand from the Actions tab. After the tests pass, it pushes the new data to a branch, opens a pull request
-and starts CI on it. The crypto deadlines come from pq-readiness: the `refresh-deadlines` workflow checks its newest
-release every day and opens a pull request, with CI, only when a deadline changed. A new release that leaves the file
-unchanged opens none.
+and starts CI on it. It merges the pull request when every CI job passed (`.github/merge-when-green.sh`);
+otherwise the pull request stays open and the workflow run fails. The crypto deadlines come from pq-readiness: the
+`refresh-deadlines` workflow checks its newest release every day and does the same, but only when a deadline changed.
+A new release that leaves the file unchanged opens no pull request.
 
 ## Good first pull requests
 
