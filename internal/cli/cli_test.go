@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -82,7 +83,9 @@ func TestLookupGolden(t *testing.T) {
 	if code := Run([]string{"lookup", "--offline", "nodejs", "18"}, &stdout, &stderr); code != 0 {
 		t.Fatalf("exit code %d: %s", code, stderr.String())
 	}
-	testkit.Golden(t, "testdata/lookup-nodejs-18.golden", stdout.Bytes())
+	// The date of the built-in data changes with every refresh.
+	got := regexp.MustCompile(`as of \d{4}-\d{2}-\d{2}`).ReplaceAll(stdout.Bytes(), []byte("as of YYYY-MM-DD"))
+	testkit.Golden(t, "testdata/lookup-nodejs-18.golden", got)
 }
 
 func TestScanGolden(t *testing.T) {
