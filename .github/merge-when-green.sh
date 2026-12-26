@@ -7,8 +7,8 @@ set -euo pipefail
 branch=$1
 sha=$(git rev-parse HEAD)
 
-# A pull request opened with the built-in token starts no workflows, but a workflow_dispatch does. Its checks do not
-# count for the pull request, so ci.yml reports the results as commit statuses.
+# A pull request opened with the built-in token runs no checks by itself, but a workflow_dispatch does, so this CI run
+# is the only one to wait for. Its checks do not count for the pull request; ci.yml reports them as commit statuses.
 gh workflow run ci.yml --ref "$branch"
 run=""
 for _ in $(seq 30); do

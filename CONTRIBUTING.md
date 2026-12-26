@@ -211,9 +211,9 @@ else, but the listing shows the previous version.
 The endoflife.date data built into stackexpiry is refreshed by the `refresh-data` workflow on the 1st of every month,
 or on demand from the Actions tab. After the tests pass, it pushes the new data to a branch, opens a pull request
 and starts CI on it. It merges the pull request when every CI job passed (`.github/merge-when-green.sh`);
-otherwise the pull request stays open and the workflow run fails. The crypto deadlines come from pq-readiness: the
-`refresh-deadlines` workflow checks its newest release every day and does the same, but only when a deadline changed.
-A new release that leaves the file unchanged opens no pull request.
+otherwise the workflow run fails and the pull request stays open until someone fixes and merges it by hand. The
+crypto deadlines come from pq-readiness: the `refresh-deadlines` workflow checks its newest release every day and does
+the same, but only when a deadline changed. A new release that leaves the file unchanged opens no pull request.
 
 ## Good first pull requests
 
